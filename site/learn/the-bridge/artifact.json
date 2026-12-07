@@ -1,0 +1,26 @@
+{
+  "id": "the-bridge",
+  "version": 1,
+  "title": "The Bridge: a theory for ethical agentic collaboration",
+  "summary": "Explore the know-ledge, the five stages of learning, and how a person and an AI agent build trust. By Janus Hughes, B.A.M.M! SERVICES INC.",
+  "track": "use",
+  "kind": "interactive",
+  "status": "published",
+  "approvedBy": "Janus Hughes",
+  "approvedAt": "2026-12-06",
+  "sources": [
+    {
+      "claim": "The author's words, from his recordings and whiteboards"
+    },
+    {
+      "claim": "Symmathesy, coined by Nora Bateson (ISSS, 2015)"
+    },
+    {
+      "claim": "Five learning strategies: Bäck (1996), after Michalski"
+    },
+    {
+      "claim": "Sync scores from the first trial, 6 December 2026"
+    }
+  ],
+  "url": "https://janussanders.github.io/bamm-installers/learn/the-bridge/v1/"
+}

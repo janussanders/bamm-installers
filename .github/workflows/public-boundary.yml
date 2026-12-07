@@ -1,0 +1,23 @@
+name: public-boundary
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Only site/, docs, workflows and the guard may change
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --depth 1 origin "${{ github.base_ref }}"
+          bad=$(git diff --name-only "origin/${{ github.base_ref }}"...HEAD \
+            | grep -v -E '^(site/|scripts/check-public-boundary\.mjs$|scripts/build-learn-index\.mjs$|\.github/|README\.md$|PUBLIC_BOUNDARY\.md$)' || true)
+          if [ -n "$bad" ]; then echo "Files outside the public boundary:"; echo "$bad"; exit 1; fi
+      - name: Guard
+        run: node scripts/check-public-boundary.mjs site
