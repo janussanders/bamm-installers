@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="bamm-artifact" content="the-bridge@1">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://janussanders.github.io/bamm-installers/learn/the-bridge/v1/">
+<meta property="og:image" content="https://janussanders.github.io/bamm-installers/learn/the-bridge/v1/media/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bridge · Symmathesy</title>
+<meta name="description" content="An interactive companion to The Bridge: V.O.I.C.E., Symmathesy, H.I.L.S. and Cultural Quantum Theory. A theory for ethical agentic collaboration.">
+<meta property="og:title" content="The Bridge: a theory for ethical agentic collaboration">
+<meta property="og:description" content="Learning together, measured. By Janus Hughes, B.A.M.M! SERVICES INC.">
+<style>
+/* VOICE: the founder's: warm, plain, inspiring; engineering underneath.
+   IDEA: a bridge between two cliffs, the mathematics and everyday life.
+   PICTURE: the night bridge from BAMM's first film, which changes as the reader climbs the five stages.
+   COLOUR and TYPE: night ink, BAMM yellow for what matters, teal for engineering; system sans, mono for maths.
+   LAYOUT: one column, a sticky row of section links, each section one idea. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#0e1116);--panel:light-dark(#ffffff,#161b22);--line:light-dark(#dcd7cc,#262d36);--ink:light-dark(#1b1f24,#e8edf2);--muted:light-dark(#5d6670,#9aa6b2);--sun:#ffd166;--sun-ink:light-dark(#8a5a00,#ffd166);--teal:light-dark(#1f7f75,#3fb6a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 14px;max-width:66ch}
+.muted{color:var(--muted)}
+.scroll{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px}
+.scroll a:hover,.scroll a:focus-visible{border-color:var(--sun-ink)}
+button,input{font:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun-ink);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+blockquote{margin:16px 0;padding:6px 0 6px 18px;border-left:4px solid var(--sun);font-size:19px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#0e1116;color:#e8edf2}
+.hero .muted{color:#9aa6b2}
+.scene{width:100%;height:auto;display:block;border-radius:14px;margin:18px 0 10px}
+.stagepick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.stagepick button{background:#161b22;color:#e8edf2;border-color:#2f3842}
+.stagepick button[aria-pressed=true]{background:#ffd166;color:#1a1405;border-color:#ffd166;font-weight:700}
+.stageinfo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.stageinfo .card{background:#161b22;border-color:#2f3842}
+.label{font-size:13px;text-transform:none;color:#9aa6b2;margin-bottom:4px}
+.role{font-size:22px;font-weight:800;color:#ffd166}
+@media(max-width:600px){.stageinfo{grid-template-columns:minmax(0,1fr)}}
+.sc *{transition:opacity .5s ease}
+</style>
+<header class="band hero" id="bridge">
+  <div class="wrap">
+    <p class="muted">B.A.M.M! SERVICES INC. · Janus Hughes · 2026</p>
+    <h1>The Bridge</h1>
+    <p>A theory for ethical agentic collaboration: a person and an AI agent learning together, and a way to know when the bridge will hold.</p>
+    <blockquote>“It’s the bridge that takes one strength and allows that scaffolding to lower the barrier of complication for another.” <span class="muted">Janus Hughes</span></blockquote>
+    <svg class="scene sc" id="scene" viewBox="0 0 1080 620" role="img" aria-label="A bridge between the mathematics and everyday life, changing with the stage of learning">
+      <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd166" stop-opacity=".55"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a44"/><stop offset="1" stop-color="#0e1116"/></linearGradient></defs>
+      <rect width="1080" height="620" fill="#0f141a"/>
+      <rect y="470" width="1080" height="150" fill="url(#sea)"/>
+      <g fill="#3fb6a8" font-family="Courier New,monospace" font-weight="700" font-size="34" opacity=".85">
+        <text x="30" y="150">λv = Av</text><text x="110" y="215">V = IR</text><text x="20" y="280">∫ f(t) dt</text><text x="200" y="90">Σ</text>
+      </g>
+      <path d="M0 330 L300 330 L285 400 L300 470 L0 470 Z" fill="#2a3541"/><path d="M0 330 L300 330 L294 352 L0 352 Z" fill="#3b4856"/>
+      <path d="M780 330 L1080 330 L1080 470 L790 470 L775 400 Z" fill="#2a3541"/><path d="M780 330 L1080 330 L1080 352 L786 352 Z" fill="#3b4856"/>
+      <circle id="g-glow" cx="955" cy="275" r="0" fill="url(#glow)"/>
+      <path d="M880 330 L880 250 L955 195 L1030 250 L1030 330 Z" fill="#c9d3dc"/>
+      <path d="M868 254 L955 185 L1042 254" fill="none" stroke="#e8edf2" stroke-width="10" stroke-linejoin="round"/>
+      <rect id="g-win" x="935" y="260" width="40" height="36" rx="4" fill="#3b4856"/>
+      <rect x="800" y="262" width="62" height="68" rx="8" fill="#e8edf2"/><rect x="800" y="262" width="62" height="18" rx="6" fill="#f0a35e"/>
+      <text x="831" y="312" text-anchor="middle" font-weight="800" font-size="20" fill="#1a1405">PAY</text>
+      <path id="g-arch" d="M300 470 Q540 210 780 470" fill="none" stroke="#ffd166" stroke-width="9" stroke-linecap="round"/>
+      <g id="g-scaf" stroke="#6b7785" stroke-width="5"></g>
+      <g id="g-deck" fill="#c9d3dc"></g>
+      <g id="g-coin"><circle r="26" fill="#ffd166"/><text y="11" text-anchor="middle" font-weight="900" font-size="32" fill="#1a1405">$</text></g>
+    </svg>
+    <p class="label">Choose a stage of learning (Cultural Quantum Theory, Postulate 1; definitions from Bäck, 1996, after Michalski). No stage is skipped.</p>
+    <div class="stagepick" role="group" aria-label="Stage of learning" id="stagepick"></div>
+    <div class="stageinfo">
+      <div class="card"><div class="label">The stage</div><div id="s-name" style="font-size:22px;font-weight:800"></div><p id="s-def" class="muted" style="margin:6px 0 0"></p></div>
+      <div class="card"><div class="label">What the agent does</div><div class="role" id="s-role"></div><p id="s-life" style="margin:6px 0 0"></p></div>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#bridge">The bridge</a><a href="#symmathesy">Symmathesy</a><a href="#know-ledge">The know-ledge</a><a href="#hierarchy">Hierarchy</a><a href="#contract">The contract</a><a href="#ladder">V.O.I.C.E. + S</a><a href="#sync">Measuring trust</a><a href="#maths">Go deeper</a><a href="#share">Share</a>
+</nav>
+
+<section class="band" id="symmathesy"><div class="wrap">
+  <h2>Symmathesy is a bridge, not a debate</h2>
+  <p>Nora Bateson coined the word in 2015 for the mutual learning of living systems: <em>sym</em>, together, and <em>mathesi</em>, to learn. Here it meets something new: a person and an AI agent.</p>
+  <blockquote>“One of my least favorite things is learning through argument. I love inspiration. I love inspiring people. I love being creative. And I love when solutions to difficult problems just emerge from the interaction.”</blockquote>
+  <blockquote>“You don’t control what goes across the bridge, but we receive it. And how you receive it dictates the success.”</blockquote>
+  <p>The sign that it worked is ownership on both sides: “that becomes theirs. And what you love about that becomes yours.”</p>
+</div></section>
+
+
+<style>
+.kl svg{width:100%;height:auto;display:block;background:#0f141a;border-radius:14px}
+.phases{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.phases button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.klrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin:8px 0}
+#gap{width:100%;accent-color:var(--sun-ink);height:44px}
+.big{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums}
+.toggle{display:flex;align-items:center;gap:10px;font-size:16px;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--sun-ink)}
+</style>
+<section class="band kl" id="know-ledge"><div class="wrap">
+  <h2>The know-ledge: where knowing ends and understanding begins</h2>
+  <p>“Where there is a gap between knowing and understanding. This is the landscape. Always shifting, increasing the cost of reaching the cliff.” Look, leap, land, launch.</p>
+  <svg id="klfig" viewBox="0 0 1000 420" role="img" aria-label="Two cliffs with a gap between them; a bridge can span it"></svg>
+  <div class="phases" role="group" aria-label="Phase" id="klphases"></div>
+  <p id="klphase" style="min-height:3em"></p>
+  <div class="klrow"><label for="gap">How far the landscape has shifted (the gap)</label><span id="gapv" class="muted"></span></div>
+  <input type="range" id="gap" min="80" max="420" step="5" value="200" aria-describedby="gapv">
+  <label class="toggle"><input type="checkbox" id="klbridge"> Build the bridge (scaffolding tuned to the person)</label>
+  <div class="card" style="margin-top:10px"><div class="label muted">Chance of crossing without a fall, R = e^(−t / MTBF)</div><div class="big" id="rval"></div><p class="muted" id="rnote" style="margin:4px 0 0"></p></div>
+  <p class="muted" style="margin-top:10px">Example values: MTBF 2 without a bridge, 6 with one. A reading of the author’s whiteboard, for him to confirm.</p>
+</div></section>
+
+<style>
+.stack{display:grid;gap:6px;margin:12px 0}
+.layer{display:grid;grid-template-columns:minmax(0,1fr);text-align:left;border-radius:10px;padding:12px 14px;min-height:44px}
+.layer[aria-pressed=true]{background:var(--sun);color:#1a1405;border-color:var(--sun);font-weight:700}
+.layer.base{opacity:.75}
+</style>
+<section class="band" id="hierarchy"><div class="wrap">
+  <h2>Finely tuned bridges: the hierarchy of information</h2>
+  <p>Physics carries biology, biology chemistry, chemistry neurology. Neurology lifts information through five layers: the author’s <em>neuromorphic memetic intelligence</em> (whiteboard, 25 February 2023). Tap a layer to see how a bridge meets someone there.</p>
+  <div class="stack" id="stack" role="group" aria-label="Layers of information"></div>
+  <div class="card"><p id="layerinfo" style="margin:0"></p></div>
+  <p class="muted" style="margin-top:10px">The landscape these layers cross is fractal (Weierstrass–Mandelbrot): rough at every scale. Zoom in and there are more cliffs. A kindred model: Ray Kurzweil’s <em>How to Create a Mind</em> (2012), a hierarchy of some 300 million pattern recognizers that each of us builds from our own thoughts.</p>
+</div></section>
+
+<style>
+.contract{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:10px}
+.contract h3{margin:0 0 8px;font-size:18px}
+.contract ul{margin:0;padding-left:20px}
+.contract li{margin:6px 0}
+.fail{margin-top:14px;border-left:4px solid #e2574c;padding:4px 0 4px 14px}
+@media(max-width:600px){.contract{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contract"><div class="wrap">
+  <h2>Recommend, never direct</h2>
+  <blockquote>“Agentic support is not about agreeing or disagreeing. It’s about balance.”</blockquote>
+  <div class="contract">
+    <div class="card"><h3>The person owns</h3><ul><li>The decision</li><li>Its consequences</li><li>The right to say “that isn’t me”</li></ul></div>
+    <div class="card"><h3>The agent owns</h3><ul><li>The quality of the recommendation</li><li>The best sources it can find</li><li>Saying how uncertain it is</li></ul></div>
+  </div>
+  <p class="fail"><strong>Critical failure:</strong> steering someone astray. A weak or missing source, a hidden doubt, or a decision made for the person. Stop, say so, correct it.</p>
+</div></section>
+
+<style>
+.modes{display:flex;gap:6px;margin:6px 0 14px}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.rungs{display:grid;gap:8px}
+.rung{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+.rung .k{font-size:30px;font-weight:900;color:var(--sun-ink);text-align:center;line-height:1.1}
+.rung .k.s{color:var(--teal)}
+.rung b{display:block}
+.bridge-s{margin-top:16px}
+</style>
+<section class="band" id="ladder"><div class="wrap">
+  <h2>V.O.I.C.E. + S: one ladder, two modes</h2>
+  <p>Six tests, in order. Switch modes to see how the same rung reads to an engineer and to a person in need.</p>
+  <div class="modes" role="group" aria-label="Mode"><button type="button" id="m-pub" aria-pressed="true">Public mode</button><button type="button" id="m-eng" aria-pressed="false">Engineering mode</button></div>
+  <div class="rungs" id="rungs"></div>
+  <div class="card bridge-s"><div class="label muted">The bridge sentence: an engineering word carrying its meaning for people</div><p style="margin:0;font-size:19px">“It’s really about <strong>scalability</strong> in the sense that <strong>this is what people want</strong>.”</p></div>
+</div></section>
+
+<style>
+.fig{position:relative;min-height:260px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<section class="band" id="sync"><div class="wrap">
+  <h2>Trust rose from 4.0 to 5.0 in three rounds</h2>
+  <p>Before each answer the agent sealed a prediction of what the author would say. The author scored it from 1 (“not me”) to 5 (“I’d say that”). The bar is 4.0 two rounds in a row, with applied answers agreed and a useful teach-back. Rounds 2 and 3 met it. First trial: 6 December 2026, one person, one agent.</p>
+  <div class="card"><div class="fig"><svg id="syncfig" role="img" aria-label="Average prediction score by round: 4.0, 4.5, 5.0, against a bar of 4.0"></svg></div></div>
+  <p class="muted" style="margin-top:10px">The agent’s biggest lesson: the author answers the question beneath the question. Four of seven times he began, in effect, “It’s not about that.”</p>
+</div></section>
+
+<style>
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:10px 0}
+.ctl label{display:block;font-size:15px}
+.ctl input[type=range]{width:100%;accent-color:var(--teal);height:44px}
+.bars{display:grid;gap:10px;margin-top:6px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:15px}
+.track{height:18px;background:var(--line);border-radius:9px;overflow:hidden}
+.fill{height:100%;background:var(--teal);border-radius:9px}
+.fill.base{background:var(--muted)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:"Courier New",monospace;font-size:15px;overflow-x:auto;white-space:nowrap;padding:10px;background:var(--bg);border-radius:8px;border:1px solid var(--line)}
+@media(max-width:600px){.ctl{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:110px minmax(0,1fr) 50px}}
+</style>
+<section class="band" id="maths"><div class="wrap">
+  <h2>Go deeper: how context bends a choice</h2>
+  <p>For those who want the complexity. Cultural Quantum Theory models a choice between two outcomes, each with an amplitude ψ. Context adds an influence α. Move it and watch the odds change. In phase, context pushes an outcome up; out of phase, it pulls it down. That cross term is the interference.</p>
+  <div class="eq">P₀ = |ψ₀ + α₀|² / ( |ψ₀ + α₀|² + |ψ₁|² ),   |ψ₀ + α₀|² = |ψ₀|² + |α₀|² + 2·Re(ψ₀*·α₀)</div>
+  <div class="ctl">
+    <label>Strength of context |α₀|: <strong id="v-mag"></strong><input type="range" id="mag" min="0" max="0.7" step="0.01" value="0.35"></label>
+    <label>Phase of context: <strong id="v-ph"></strong><input type="range" id="ph" min="0" max="360" step="1" value="0"></label>
+  </div>
+  <div class="bars" aria-live="polite">
+    <div class="bar"><span>Outcome 0, no context</span><div class="track"><div class="fill base" style="width:50%"></div></div><span class="num">50%</span></div>
+    <div class="bar"><span>Outcome 0, with context</span><div class="track"><div class="fill" id="b0"></div></div><span class="num" id="n0"></span></div>
+    <div class="bar"><span>Outcome 1, with context</span><div class="track"><div class="fill" id="b1"></div></div><span class="num" id="n1"></span></div>
+  </div>
+  <p class="muted" style="margin-top:12px">A model of how people decide, not a claim that culture is subatomic. Example values: ψ₀ = ψ₁ = 1/√2.</p>
+</div></section>
+
+<section class="band" id="share" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Pass it on</h2>
+  <p>This page grows with the theory. Share a link to any section: each heading above has its own address.</p>
+  <p><button type="button" id="copy">Copy link to this page</button> <span id="copied" class="muted" aria-live="polite"></span></p>
+  <p class="muted">Janus Hughes (formerly Sanders), with Sandeep Swadia, after Nora Bateson; drafted with Claude Opus 5.5. © 2026 B.A.M.M! SERVICES INC. Incorporates Cultural Quantum Theory, © 2024 Janus Innovations LLC.</p>
+  <p><a href="https://store.bammservice.com/?utm_source=learn&amp;utm_medium=learn&amp;utm_campaign=the-bridge%401" target="_top" rel="noopener" style="color:var(--sun-ink);font-weight:700">Visit the BAMM store →</a></p>
+  <p style="font-size:22px;font-weight:800">You’re not alone. We get you.</p>
+</div></section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const STAGES=[
+ {k:'A',name:'A · Rote',def:'Direct implantation of knowledge; no inference.',role:'Shows',life:'“Having a tutorial, something we can learn from, a basis.”'},
+ {k:'B',name:'B · Instruction',def:'Knowledge from a teacher or an organized source, joined to what is known.',role:'Mentors',life:'“Someone who can actually show us the right way, considering our personal needs.”'},
+ {k:'C',name:'C · Deduction',def:'Truth-preserving inference; useful conclusions kept.',role:'Asks more, tells less',life:'“What’s true about who we are? … What do we want to see out of life?”'},
+ {k:'D',name:'D · Analogy',def:'Existing knowledge transformed for a new situation.',role:'Asks, and steps back',life:'“How do we go from where we are to where we want to go in that goal?”'},
+ {k:'E',name:'E · Induction',def:'General rules from examples, and by observation without a teacher.',role:'The scaffolding comes down',life:'“Use that data … to test against your assumptions. A moving landscape that we can now navigate.”'}
+];
+const N=12,X0=300,W=40,DECK=330,scaf=document.getElementById('g-scaf'),deck=document.getElementById('g-deck');
+const posts=[],planks=[];
+for(let i=0;i<N;i++){const cx=X0+i*W+W/2;
+ const p=document.createElementNS(NS,'line');p.setAttribute('x1',cx);p.setAttribute('x2',cx);p.setAttribute('y1',DECK+16);p.setAttribute('y2',470);scaf.appendChild(p);
+ if(i<N-1){const b=document.createElementNS(NS,'line');b.setAttribute('x1',cx);b.setAttribute('y1',DECK+40);b.setAttribute('x2',cx+W);b.setAttribute('y2',450);scaf.appendChild(b);posts.push([p,b]);}else posts.push([p]);
+ const r=document.createElementNS(NS,'rect');r.setAttribute('x',X0+i*W+1);r.setAttribute('y',DECK);r.setAttribute('width',W-2);r.setAttribute('height',16);r.setAttribute('rx',3);deck.appendChild(r);planks.push(r);}
+const arch=document.getElementById('g-arch'),coin=document.getElementById('g-coin'),win=document.getElementById('g-win'),glow=document.getElementById('g-glow');
+const pick=document.getElementById('stagepick');
+STAGES.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s.k;b.setAttribute('aria-label','Stage '+s.name);b.addEventListener('click',()=>setStage(i));pick.appendChild(b);});
+function setStage(i){
+ const s=STAGES[i];
+ [...pick.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));
+ document.getElementById('s-name').textContent=s.name;document.getElementById('s-def').textContent=s.def;
+ document.getElementById('s-role').textContent=s.role;document.getElementById('s-life').textContent=s.life;
+ const built=i===0?5:N, scafOp=[1,1,.75,.4,0][i];
+ planks.forEach((r,j)=>r.style.opacity=j<built?1:.12);
+ posts.forEach(ls=>ls.forEach(l=>l.style.opacity=scafOp));
+ arch.style.opacity=[0,0,.35,1,1][i];arch.setAttribute('stroke-dasharray',i===2?'14 12':'none');
+ const lit=i>=1;win.setAttribute('fill',lit?'#ffd166':'#3b4856');glow.setAttribute('r',i===4?130:lit?70:0);
+ const cx=[230,560,700,820,930][i];coin.setAttribute('transform',`translate(${cx} ${DECK-34})`);
+}
+setStage(0);
+
+const RUNGS=[
+ ['V','Verified','Every claim traces to something shipped or a published source; never an invented number.','Every number traces to a source or a QA session.'],
+ ['O','Ownership','Both sides: could the reader say it back in their own words?','The author’s expert voice, explaining to a client.'],
+ ['I','Insights','Questions answered in the order a person has them.','Questions answered simple to complex: parts, modes, interactions.'],
+ ['C','Clear','Everyday words, short lines, one idea at a time.','Plain engineering language; “shall” only where it binds.'],
+ ['E','Engaging','Care first: “you’re not alone”, then one idea, then one step.','One idea that gives the owner immediate value.'],
+ ['S','Symmathesy','What does the reader do, what stage does it reach, what do we learn back?','What did the agent learn from the author, and offer back?']
+];
+const rungs=document.getElementById('rungs');let mode='pub';
+function drawRungs(){rungs.textContent='';RUNGS.forEach(([k,n,pub,eng])=>{const d=document.createElement('div');d.className='rung card';
+ const kk=document.createElement('div');kk.className='k'+(k==='S'?' s':'');kk.textContent=k;
+ const t=document.createElement('div');const b=document.createElement('b');b.textContent=n;const p=document.createElement('span');p.textContent=mode==='pub'?pub:eng;t.append(b,p);d.append(kk,t);rungs.appendChild(d);});}
+const mp=document.getElementById('m-pub'),me=document.getElementById('m-eng');
+mp.onclick=()=>{mode='pub';mp.setAttribute('aria-pressed','true');me.setAttribute('aria-pressed','false');drawRungs();};
+me.onclick=()=>{mode='eng';me.setAttribute('aria-pressed','true');mp.setAttribute('aria-pressed','false');drawRungs();};
+drawRungs();
+
+const SYNC=[{r:'Round 1',v:4.0,note:'5 · 4 · 3'},{r:'Round 2',v:4.5,note:'4 · 5'},{r:'Round 3',v:5.0,note:'5 · 5'}];
+const sf=document.getElementById('syncfig');
+function drawSync(){const Wd=sf.clientWidth||600,H=sf.clientHeight||260,l=40,r=16,t=20,b=44;const y=v=>t+(H-t-b)*(1-(v-1)/4);const bw=Math.min(110,(Wd-l-r)/SYNC.length*.55);
+ const css=getComputedStyle(document.documentElement);const ink=css.getPropertyValue('--ink'),muted=css.getPropertyValue('--muted'),line=css.getPropertyValue('--line');
+ let s=`<line x1="${l}" x2="${Wd-r}" y1="${y(4)}" y2="${y(4)}" stroke="#e2574c" stroke-dasharray="6 5" stroke-width="2"/><text x="${Wd-r}" y="${y(4)-8}" text-anchor="end" font-size="13" fill="${muted}">bar: 4.0</text>`;
+ [1,2,3,4,5].forEach(v=>{s+=`<line x1="${l}" x2="${Wd-r}" y1="${y(v)}" y2="${y(v)}" stroke="${line}"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="${muted}">${v}</text>`;});
+ SYNC.forEach((d,i)=>{const cx=l+(Wd-l-r)*(i+.5)/SYNC.length;const top=y(d.v);
+  s+=`<rect x="${cx-bw/2}" y="${top}" width="${bw}" height="${y(1)-top}" rx="6" fill="${i===2?'#ffd166':'#3fb6a8'}" opacity="${i===2?1:.8}"/>`;
+  s+=`<text x="${cx}" y="${top-8}" text-anchor="middle" font-size="15" font-weight="700" fill="${ink}">${d.v.toFixed(1)}</text>`;
+  s+=`<text x="${cx}" y="${H-24}" text-anchor="middle" font-size="13" fill="${ink}">${d.r}</text><text x="${cx}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="${muted}">scores ${d.note}</text>`;});
+ sf.setAttribute('viewBox',`0 0 ${Wd} ${H}`);sf.innerHTML=s;}
+const ro=new ResizeObserver(drawSync);ro.observe(sf);drawSync();
+
+const mag=document.getElementById('mag'),ph=document.getElementById('ph');
+function interf(){const a=+mag.value,th=(+ph.value)*Math.PI/180,p=Math.SQRT1_2;
+ const re=p+a*Math.cos(th),im=a*Math.sin(th);const u0=re*re+im*im,u1=.5,P0=u0/(u0+u1);
+ document.getElementById('v-mag').textContent=a.toFixed(2);document.getElementById('v-ph').textContent=(+ph.value)+'°';
+ document.getElementById('b0').style.width=(P0*100).toFixed(1)+'%';document.getElementById('b1').style.width=((1-P0)*100).toFixed(1)+'%';
+ document.getElementById('n0').textContent=Math.round(P0*100)+'%';document.getElementById('n1').textContent=Math.round((1-P0)*100)+'%';}
+mag.addEventListener('input',interf);ph.addEventListener('input',interf);interf();
+
+
+const PH=[['Look','Standing at the edge of what you know. Uncertainty. The agent shows the gap honestly: what is known, what is not.'],['Leap','The quantum leap across the gap. Search. The agent builds the bridge, so the leap becomes a crossing.'],['Land','Understanding holds on the far side. Proficiency. The agent checks it held: can they say it back in their own words?'],['Launch','Moving on, on new ground. The agent steps back. The scaffolding comes down.']];
+const klfig=document.getElementById('klfig'),gap=document.getElementById('gap'),br=document.getElementById('klbridge'),klph=document.getElementById('klphases');let phase=0;
+PH.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p[0];b.addEventListener('click',()=>{phase=i;drawKL();});klph.appendChild(b);});
+function drawKL(){const g=+gap.value,L=300,R=L+g,on=br.checked,mtbf=on?6:2,t=g/100,rel=Math.exp(-t/mtbf);
+ let s='<rect width="1000" height="420" fill="#0f141a"/><rect y="330" width="1000" height="90" fill="#16303a"/>';
+ s+=`<path d="M0 200 L${L} 200 L${L-14} 270 L${L} 330 L0 330Z" fill="#2a3541"/><path d="M${R} 200 L1000 200 L1000 330 L${R+12} 330 L${R-6} 260Z" fill="#2a3541"/>`;
+ s+=`<text x="${L/2}" y="235" text-anchor="middle" font-size="20" fill="#3fb6a8" font-family="Courier New,monospace" font-weight="700">knowing</text><text x="${(R+1000)/2}" y="235" text-anchor="middle" font-size="20" fill="#ffd166" font-weight="700">understanding</text>`;
+ s+=`<text x="${(L+R)/2}" y="300" text-anchor="middle" font-size="18" fill="#9aa6b2">MTBF ${mtbf}</text>`;
+ if(on){const n=Math.max(3,Math.round(g/40));for(let i=0;i<n;i++){const x=L+(i+.5)*g/n;s+=`<line x1="${x}" x2="${x}" y1="214" y2="330" stroke="#6b7785" stroke-width="4" opacity="${phase===3?.15:1}"/>`;}s+=`<rect x="${L}" y="200" width="${g}" height="12" rx="3" fill="#c9d3dc"/>`;}
+ const fx=[L-40,(L+R)/2,R+40,R+170][phase],fy=phase===1?(on?182:120):182;
+ if(phase===1&&!on)s+=`<path d="M${L-20} 190 Q${(L+R)/2} 60 ${R+20} 190" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="8 8"/>`;
+ s+=`<circle cx="${fx}" cy="${fy}" r="14" fill="#ffd166"/>`;
+ if(phase===3)s+=`<path d="M${R+200} 182 h60" stroke="#ffd166" stroke-width="4"/><path d="M${R+258} 174 l12 8 l-12 8z" fill="#ffd166"/>`;
+ klfig.innerHTML=s;[...klph.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===phase?'true':'false'));
+ document.getElementById('klphase').textContent=PH[phase][1];
+ document.getElementById('gapv').textContent='t = '+t.toFixed(1);
+ document.getElementById('rval').textContent=Math.round(rel*100)+'%';
+ document.getElementById('rnote').textContent=on?'With the bridge, the same span fails less often.':'A leap. Widen the gap and watch the chance fall.';}
+gap.addEventListener('input',drawKL);br.addEventListener('change',drawKL);drawKL();
+const LAY=[['Technology','The agent lives here, among tools and systems. A bridge from here must come down several layers to reach most people.'],['Knowledge','Organized understanding. Mentorship (stage B) meets people here.'],['Thought','Reasoning about what is true for me (stage C). The agent asks more, tells less.'],['Symbols','Numbers, words, charts. A tutorial works here: example numbers, one picture.'],['Basic language','Where a person in need often meets the problem. The bridge sentence speaks here: “You’re not alone. We get you.”']];
+const stack=document.getElementById('stack');
+function pickLayer(i){[...stack.querySelectorAll('.layer:not(.base)')].forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));document.getElementById('layerinfo').textContent=LAY[i][1];}
+LAY.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.className='layer';b.textContent=l[0];b.addEventListener('click',()=>pickLayer(i));stack.appendChild(b);});
+['Neurology','Chemistry','Biology','Physics'].forEach(n=>{const d=document.createElement('div');d.className='layer card base';d.textContent=n;stack.appendChild(d);});
+pickLayer(4);
+
+document.getElementById('copy').addEventListener('click',async()=>{const out=document.getElementById('copied');
+ try{await navigator.clipboard.writeText(location.href.split('#')[0]);out.textContent='Copied.';}catch(e){out.textContent='Copy this address from your browser: '+location.href.split('#')[0];}});
+}
+</script>
+</body>
+</html>
