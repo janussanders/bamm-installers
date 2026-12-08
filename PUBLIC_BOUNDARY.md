@@ -9,7 +9,7 @@ Every pull request runs `scripts/check-public-boundary.mjs` (workflow **public-b
 
 ## Allowed in `site/`
 
-Finished HTML pages with their inline CSS and JS, images, video, captions, fonts, and each page's `artifact.json`.
+Finished HTML pages with their inline CSS and JS, images, video, captions, fonts, finished PDF documents (such as a white paper), and each page's `artifact.json`.
 
 ## Never allowed
 
