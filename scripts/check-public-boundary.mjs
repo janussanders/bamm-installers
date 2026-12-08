@@ -17,6 +17,7 @@ import { join, relative, extname, basename, sep } from 'node:path';
 const ALLOWED_EXT = new Set([
   '.html', '.css', '.js', '.json', '.svg', '.png', '.jpg', '.jpeg', '.webp',
   '.gif', '.mp4', '.webm', '.vtt', '.woff2', '.txt', '.ico',
+  '.pdf', // finished documents (e.g. a white paper), never source
 ]);
 const ALLOWED_BARE = new Set(['CNAME', '.nojekyll']);
 const REFUSED_NAMES = [

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="bamm-artifact" content="the-bridge@2">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://janussanders.github.io/bamm-installers/learn/the-bridge/v2/">
+<meta property="og:image" content="https://janussanders.github.io/bamm-installers/learn/the-bridge/v2/media/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>The Bridge · Symmathesy</title>
+<meta name="description" content="An interactive companion to The Bridge: V.O.I.C.E., Symmathesy, H.I.L.S. and Cultural Quantum Theory. A theory for ethical agentic collaboration.">
+<meta property="og:title" content="The Bridge: a theory for ethical agentic collaboration">
+<meta property="og:description" content="Learning together, measured. By Janus Hughes, B.A.M.M! SERVICES INC.">
+<style>
+/* VOICE: the founder's: warm, plain, inspiring; engineering underneath.
+   IDEA: a bridge between two cliffs, the mathematics and everyday life.
+   PICTURE: the night bridge from BAMM's first film, which changes as the reader climbs the five stages.
+   COLOUR and TYPE: night ink, BAMM yellow for what matters, teal for engineering; system sans, mono for maths.
+   LAYOUT: one column, a sticky row of section links, each section one idea. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#0e1116);--panel:light-dark(#ffffff,#161b22);--line:light-dark(#dcd7cc,#262d36);--ink:light-dark(#1b1f24,#e8edf2);--muted:light-dark(#5d6670,#9aa6b2);--sun:#ffd166;--sun-ink:light-dark(#8a5a00,#ffd166);--teal:light-dark(#1f7f75,#3fb6a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 14px;max-width:66ch}
+.muted{color:var(--muted)}
+.scroll{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px}
+.scroll a:hover,.scroll a:focus-visible{border-color:var(--sun-ink)}
+button,input{font:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun-ink);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+blockquote{margin:16px 0;padding:6px 0 6px 18px;border-left:4px solid var(--sun);font-size:19px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#0e1116;color:#e8edf2}
+.hero .muted{color:#9aa6b2}
+.scene{width:100%;height:auto;display:block;border-radius:14px;margin:18px 0 10px}
+.stagepick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.stagepick button{background:#161b22;color:#e8edf2;border-color:#2f3842}
+.stagepick button[aria-pressed=true]{background:#ffd166;color:#1a1405;border-color:#ffd166;font-weight:700}
+.stageinfo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.stageinfo .card{background:#161b22;border-color:#2f3842}
+.label{font-size:13px;text-transform:none;color:#9aa6b2;margin-bottom:4px}
+.role{font-size:22px;font-weight:800;color:#ffd166}
+@media(max-width:600px){.stageinfo{grid-template-columns:minmax(0,1fr)}}
+.sc *{transition:opacity .5s ease}
+.sc .rain *{transition:none}
+.eqf{font-family:"STIX Two Math","Cambria Math","Times New Roman","DejaVu Serif",serif;font-style:italic}
+</style>
+<header class="band hero" id="bridge">
+  <div class="wrap">
+    <p class="muted">B.A.M.M! SERVICES INC. · Janus Hughes · 2026</p>
+    <h1>The Bridge</h1>
+    <p>A theory for ethical agentic collaboration: a person and an AI agent learning together, and a way to know when the bridge will hold.</p>
+    <blockquote>“It’s the bridge that takes one strength and allows that scaffolding to lower the barrier of complication for another.” <span class="muted">Janus Hughes</span></blockquote>
+    <svg class="scene sc" id="scene" viewBox="0 0 1080 620" role="img" aria-label="A bridge between the mathematics and everyday life, changing with the stage of learning">
+      <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd166" stop-opacity=".55"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a44"/><stop offset="1" stop-color="#0e1116"/></linearGradient></defs>
+      <rect width="1080" height="620" fill="#0f141a"/>
+      <rect y="470" width="1080" height="150" fill="url(#sea)"/>
+      <g id="h-rain" class="rain" fill="#3fb6a8"></g>
+      <path d="M0 330 L300 330 L285 400 L300 470 L0 470 Z" fill="#2a3541"/><path d="M0 330 L300 330 L294 352 L0 352 Z" fill="#3b4856"/>
+      <path d="M780 330 L1080 330 L1080 470 L790 470 L775 400 Z" fill="#2a3541"/><path d="M780 330 L1080 330 L1080 352 L786 352 Z" fill="#3b4856"/>
+      <circle id="g-glow" cx="955" cy="275" r="0" fill="url(#glow)"/>
+      <path d="M880 330 L880 250 L955 195 L1030 250 L1030 330 Z" fill="#c9d3dc"/>
+      <path d="M868 254 L955 185 L1042 254" fill="none" stroke="#e8edf2" stroke-width="10" stroke-linejoin="round"/>
+      <rect id="g-win" x="935" y="260" width="40" height="36" rx="4" fill="#3b4856"/>
+      <rect x="800" y="262" width="62" height="68" rx="8" fill="#e8edf2"/><rect x="800" y="262" width="62" height="18" rx="6" fill="#f0a35e"/>
+      <text x="831" y="312" text-anchor="middle" font-weight="800" font-size="20" fill="#1a1405">PAY</text>
+      <path id="g-arch" d="M300 470 Q540 210 780 470" fill="none" stroke="#ffd166" stroke-width="9" stroke-linecap="round"/>
+      <g id="g-scaf" stroke="#6b7785" stroke-width="5"></g>
+      <g id="g-deck" fill="#c9d3dc"></g>
+      <g id="g-coin"><circle r="26" fill="#ffd166"/><text y="11" text-anchor="middle" font-weight="900" font-size="32" fill="#1a1405">$</text></g>
+    </svg>
+    <p class="label">Choose a stage of learning (Cultural Quantum Theory, Postulate 1; definitions from Bäck, 1996, after Michalski). No stage is skipped.</p>
+    <div class="stagepick" role="group" aria-label="Stage of learning" id="stagepick"></div>
+    <div class="stageinfo">
+      <div class="card"><div class="label">The stage</div><div id="s-name" style="font-size:22px;font-weight:800"></div><p id="s-def" class="muted" style="margin:6px 0 0"></p></div>
+      <div class="card"><div class="label">What the agent does</div><div class="role" id="s-role"></div><p id="s-life" style="margin:6px 0 0"></p></div>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#bridge">The bridge</a><a href="#symmathesy">Symmathesy</a><a href="#know-ledge">The know-ledge</a><a href="#hierarchy">Hierarchy</a><a href="#contract">The contract</a><a href="#ladder">V.O.I.C.E. + S</a><a href="#sync">Measuring trust</a><a href="#maths">Context matters</a><a href="#field">The field</a><a href="#share">Share</a>
+</nav>
+
+<section class="band" id="symmathesy"><div class="wrap">
+  <h2>Symmathesy is a bridge, not a debate</h2>
+  <p>Nora Bateson coined the word in 2015 for the mutual learning of living systems: <em>sym</em>, together, and <em>mathesi</em>, to learn. Here it meets something new: a person and an AI agent.</p>
+  <blockquote>“One of my least favorite things is learning through argument. I love inspiration. I love inspiring people. I love being creative. And I love when solutions to difficult problems just emerge from the interaction.”</blockquote>
+  <blockquote>“You don’t control what goes across the bridge, but we receive it. And how you receive it dictates the success.”</blockquote>
+  <p>The sign that it worked is ownership on both sides: “that becomes theirs. And what you love about that becomes yours.”</p>
+</div></section>
+
+
+<style>
+.kl svg{width:100%;height:auto;display:block;background:#0f141a;border-radius:14px}
+.phases{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.phases button:disabled{cursor:not-allowed;color:var(--muted);border-style:dashed;background:repeating-linear-gradient(135deg,transparent 0 8px,color-mix(in srgb,#6b7785 22%,transparent) 8px 10px),var(--panel)}
+.phases button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.klrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin:8px 0}
+#gap{width:100%;accent-color:var(--sun-ink);height:44px}
+.big{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums}
+.toggle{display:flex;align-items:center;gap:10px;font-size:16px;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--sun-ink)}
+</style>
+<section class="band kl" id="know-ledge"><div class="wrap">
+  <h2>The know-ledge: where knowing ends and understanding begins</h2>
+  <p>“Where there is a gap between knowing and understanding. This is the landscape. Always shifting, increasing the cost of reaching the cliff.” Look, leap, land, launch.</p>
+  <svg id="klfig" viewBox="0 0 1000 420" role="img" aria-label="Two cliffs with a gap between them; a bridge can span it"></svg>
+  <div class="phases" role="group" aria-label="Phase" id="klphases"></div>
+  <p id="klphase" style="min-height:3em"></p>
+  <div class="klrow"><label for="gap">How far the landscape has shifted (the gap)</label><span id="gapv" class="muted"></span></div>
+  <input type="range" id="gap" min="80" max="420" step="5" value="200" aria-describedby="gapv">
+  <label class="toggle"><input type="checkbox" id="klbridge"> Build the bridge (scaffolding tuned to the person)</label>
+  <div class="card" style="margin-top:10px"><div class="label muted">Chance of crossing without a fall, R = e^(−t / MTBF)</div><div class="big" id="rval"></div><p class="muted" id="rnote" style="margin:4px 0 0"></p></div>
+  <p class="muted" style="margin-top:10px">Example values: MTBF 2 without a bridge, 6 with one. A reading of the author’s whiteboard, for him to confirm.</p>
+</div></section>
+
+<style>
+.stack{display:grid;gap:6px;margin:12px 0}
+.layer{display:grid;grid-template-columns:minmax(0,1fr);text-align:left;border-radius:10px;padding:12px 14px;min-height:44px}
+.layer{border-bottom:5px solid var(--line)}
+.layer:not(.base){display:block}
+.layer b{font-weight:800}
+.layer[aria-pressed=true]{background:var(--sun);color:#1a1405;border-color:var(--sun)}
+.layer.base{position:relative;padding:14px;border:0;--sc:color-mix(in srgb,#6b7785 32%,transparent);border-top:3px solid var(--sc);border-bottom:3px solid var(--sc);border-radius:4px;color:var(--ink);
+ background:repeating-linear-gradient(90deg,transparent 0 54px,var(--sc) 54px 57px),repeating-linear-gradient(135deg,transparent 0 38px,color-mix(in srgb,#6b7785 18%,transparent) 38px 40px),var(--bg)}
+.layer.base span{justify-self:start;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:15px}
+
+</style>
+<section class="band" id="hierarchy"><div class="wrap">
+  <h2>Finely tuned bridges: the hierarchy of information</h2>
+  <p>Physics carries biology, biology chemistry, chemistry neurology. Neurology lifts information through five layers: the author’s <em>neuromorphic memetic intelligence</em> (whiteboard, 25 February 2023). Tap a bridge to see how it meets someone there. Beneath them, the scaffolding every bridge stands on.</p>
+  <div class="stack" id="stack" role="group" aria-label="Layers of information"></div>
+  <div class="card"><p id="layerinfo" style="margin:0"></p></div>
+  <p class="muted" style="margin-top:10px">The landscape these layers cross is fractal (Weierstrass–Mandelbrot): rough at every scale. Zoom in and there are more cliffs. A kindred model: Ray Kurzweil’s <em>How to Create a Mind</em> (2012), a hierarchy of some 300 million pattern recognizers that each of us builds from our own thoughts.</p>
+</div></section>
+
+<style>
+.contract{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:10px}
+.contract h3{margin:0 0 8px;font-size:18px}
+.contract ul{margin:0;padding-left:20px}
+.contract li{margin:6px 0}
+.fail{margin-top:14px;border-left:4px solid #e2574c;padding:4px 0 4px 14px}
+@media(max-width:600px){.contract{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contract"><div class="wrap">
+  <h2>Recommend, never direct</h2>
+  <blockquote>“Agentic support is not about agreeing or disagreeing. It’s about balance.”</blockquote>
+  <div class="contract">
+    <div class="card"><h3>The person owns</h3><ul><li>The decision</li><li>Its consequences</li><li>The right to say “that isn’t me”</li></ul></div>
+    <div class="card"><h3>The agent owns</h3><ul><li>The quality of the recommendation</li><li>The best sources it can find</li><li>Saying how uncertain it is</li></ul></div>
+  </div>
+  <p class="fail"><strong>Critical failure:</strong> steering someone astray. A weak or missing source, a hidden doubt, or a decision made for the person. Stop, say so, correct it.</p>
+</div></section>
+
+<style>
+.modes{display:flex;gap:6px;margin:6px 0 14px}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.rungs{display:grid;gap:8px}
+.rung{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+.rung .k{font-size:30px;font-weight:900;color:var(--sun-ink);text-align:center;line-height:1.1}
+.rung .k.s{color:var(--teal)}
+.rung b{display:block}
+.bridge-s{margin-top:16px}
+</style>
+<section class="band" id="ladder"><div class="wrap">
+  <h2>V.O.I.C.E. + S: one ladder, two modes</h2>
+  <p>Six tests, in order: <strong>V</strong>erified, <strong>O</strong>wnership, <strong>I</strong>nsights, <strong>C</strong>lear, <strong>E</strong>ngaging, plus <strong>S for Symmathesy</strong>, from the Greek <em>sym</em> (together) and <em>mathesi</em> (to learn). The S rung asks whether learning ran both ways. Switch modes to see how each rung reads to an engineer and to a person in need.</p>
+  <div class="modes" role="group" aria-label="Mode"><button type="button" id="m-pub" aria-pressed="true">Public mode</button><button type="button" id="m-eng" aria-pressed="false">Engineering mode</button></div>
+  <div class="rungs" id="rungs"></div>
+  <div class="card bridge-s"><div class="label muted">The bridge sentence: an engineering word carrying its meaning for people</div><p style="margin:0;font-size:19px">“It’s really about <strong>scalability</strong> in the sense that <strong>this is what people want</strong>.”</p></div>
+</div></section>
+
+<style>
+.fig{position:relative;min-height:260px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<section class="band" id="sync"><div class="wrap">
+  <h2>Trust rose from 4.0 to 5.0 in three rounds</h2>
+  <p>Before each answer the agent sealed a prediction of what the author would say. The author scored it from 1 (“not me”) to 5 (“I’d say that”). The bar is 4.0 two rounds in a row, with applied answers agreed and a useful teach-back. Rounds 2 and 3 met it. First trial: 6 December 2026, one person, one agent.</p>
+  <div class="card"><div class="fig"><svg id="syncfig" role="img" aria-label="Average prediction score by round: 4.0, 4.5, 5.0, against a bar of 4.0"></svg></div></div>
+  <p class="muted" style="margin-top:10px">The agent’s biggest lesson: the author answers the question beneath the question. Four of seven times he began, in effect, “It’s not about that.”</p>
+  <p class="muted">Trust keeps being measured after the trial. On 8 December 2026 the reality distortion field below was kept exactly as the agent first built it from one sentence: the author’s picture, read right the first time.</p>
+</div></section>
+
+<style>
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:10px 0}
+.ctl label{display:block;font-size:15px}
+.ctl input[type=range]{width:100%;accent-color:var(--teal);height:44px}
+.bars{display:grid;gap:10px;margin-top:6px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:15px}
+.track{height:18px;background:var(--line);border-radius:9px;overflow:hidden}
+.fill{height:100%;background:var(--teal);border-radius:9px}
+.fill.base{background:var(--muted)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:"Courier New",monospace;font-size:15px;overflow-x:auto;white-space:nowrap;padding:10px;background:var(--bg);border-radius:8px;border:1px solid var(--line)}
+@media(max-width:600px){.ctl{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:110px minmax(0,1fr) 50px}}
+</style>
+<section class="band" id="maths"><div class="wrap">
+  <h2>Context Matters: How context bends choice and influence</h2>
+  <p>For those who want the complexity. Cultural Quantum Theory models a choice between two outcomes, each with an amplitude ψ. Context adds an influence α. Move it and watch the odds change. In phase, context pushes an outcome up; out of phase, it pulls it down. That cross term is the interference.</p>
+  <div class="eq">P₀ = |ψ₀ + α₀|² / ( |ψ₀ + α₀|² + |ψ₁|² ),   |ψ₀ + α₀|² = |ψ₀|² + |α₀|² + 2·Re(ψ₀*·α₀)</div>
+  <div class="ctl">
+    <label>Strength of context |α₀|: <strong id="v-mag"></strong><input type="range" id="mag" min="0" max="0.7" step="0.01" value="0.15"></label>
+    <label>Phase of context: <strong id="v-ph"></strong><input type="range" id="ph" min="0" max="360" step="1" value="36"></label>
+  </div>
+  <div class="bars" aria-live="polite">
+    <div class="bar"><span>Outcome 0, no context</span><div class="track"><div class="fill base" style="width:50%"></div></div><span class="num">50%</span></div>
+    <div class="bar"><span>Outcome 0, with context</span><div class="track"><div class="fill" id="b0"></div></div><span class="num" id="n0"></span></div>
+    <div class="bar"><span>Outcome 1, with context</span><div class="track"><div class="fill" id="b1"></div></div><span class="num" id="n1"></span></div>
+  </div>
+  <p class="muted" style="margin-top:12px">A model of how people decide, not a claim that culture is subatomic. Example values: ψ₀ = ψ₁ = 1/√2.</p>
+  <p style="margin-top:6px">The same α drives the reality distortion field below: its strength is the field’s <strong>learning rate</strong>, and its phase decides whose influence the context amplifies.</p>
+</div></section>
+
+<style>
+.mf{position:relative;background:#0f141a;border-radius:14px;overflow:hidden}
+.mf canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}
+.mf canvas:active{cursor:grabbing}
+.mfhint{position:absolute;right:10px;bottom:8px;font-size:12px;color:#9aa6b2;pointer-events:none}
+.who{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.who button{font-size:14px;padding:6px 12px}
+.who button[aria-pressed=true]{background:var(--sun);color:#1a1405;border-color:var(--sun);font-weight:700}
+.mfrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+#mass{width:100%;accent-color:var(--sun-ink);height:44px}
+#mfbars .fill{background:var(--sun-ink)}
+</style>
+<section class="band" id="field"><div class="wrap">
+  <h2>The reality distortion field: how influence bends the landscape</h2>
+  <p>Influence works like gravity. Each person bends the field around them in proportion to their influence, like a weight on a stretched sheet. Influence then flows downhill: a connection carries more toward whoever sits lower in the field. Who ends up holding it, once it keeps flowing, is their <em>eigenvector centrality</em>.</p>
+  <p><strong>Context sets the learning rate.</strong> The α you set in Context Matters above works here twice. Its strength |α| is the learning rate: how far the field and the centrality move toward their new balance at each step. Its phase picks who the context favours. Each person has their own stance (a phase φᵢ); context in phase with them amplifies their influence, out of phase dampens it, by the same interference as above. With α = 0, nothing is learned and the field holds still.</p>
+  <p class="card" id="mfctx" style="margin:0 0 14px;padding:12px 14px"></p>
+  <p>Pick a person and move their influence up and down. Watch the field deepen, the shares shift, and the gold marker, the centre of influence, slide with it. Below zero, the field rises into a hill that pushes influence away. Drag the picture sideways to turn it.</p>
+  <div class="who" role="group" aria-label="Choose a person" id="who"></div>
+  <div class="mfrow"><label for="mass">Influence of <strong id="mfname"></strong></label><span class="muted" id="mfv"></span></div>
+  <input type="range" id="mass" min="-0.6" max="1.2" step="0.01" value="0.25">
+  <p><button type="button" id="breathe" aria-pressed="false">Let it breathe</button> <button type="button" id="mfreset">Reset</button></p>
+  <div class="mf"><canvas id="mfc" role="img" aria-label="A three-dimensional field bent by each person's influence, with people as points on it sized by eigenvector centrality"></canvas><span class="mfhint">Drag to turn</span></div>
+  <p id="mflive" aria-live="polite" style="margin-top:12px;font-weight:700"></p>
+  <div class="bars" id="mfbars"></div>
+  <div class="eq" style="margin-top:14px">gᵢ = |ψ + α·e^(−iφᵢ)|² / (|ψ|² + |α|²)<br>μᵢ ← μᵢ + |α|·(gᵢ·mᵢ − μᵢ)<br>z(x) = −Σᵢ μᵢ·exp(−|x − xᵢ|² / 2σ²)<br>Aᵢⱼ = exp(−dᵢⱼ² / ℓ²)·exp(β·(zⱼ − zᵢ))<br>c ← (1 − |α|)·c + |α|·A·c / ‖A·c‖   → A·c = λ·c</div>
+  <p class="muted" style="margin-top:12px">mᵢ is the influence you set for a person, gᵢ the context’s gain for them (an average of 1 across stances), μᵢ the influence the field has learned so far, z the height of the field, dᵢⱼ the distance between two people, and c the eigenvector centrality (shown as shares that add to 100 percent). An illustration with example values (σ = 0.28, ℓ = 0.9, β = 3), not a measurement of anyone. Cultural Quantum Theory names eigenvector centrality as the measure of a person’s reach; the gravitational picture is the author’s.</p>
+</div></section>
+
+<section class="band" id="share" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Pass it on</h2>
+  <p>This page grows with the theory. Share a link to any section: each heading above has its own address.</p>
+  <p><button type="button" id="copy">Copy link to this page</button> <span id="copied" class="muted" aria-live="polite"></span></p>
+  <p class="muted">Janus Hughes (formerly Sanders), with Sandeep Swadia, after Nora Bateson; drafted with Claude Opus 5.5. © 2026 B.A.M.M! SERVICES INC. Incorporates Cultural Quantum Theory, © 2024 Janus Innovations LLC.</p>
+  <p><a href="The_Bridge_white_paper.pdf" target="_blank" rel="noopener" style="color:var(--sun-ink);font-weight:700">Read the white paper (PDF) →</a></p>
+  <p><a href="https://store.bammservice.com/?utm_source=learn&amp;utm_medium=learn&amp;utm_campaign=the-bridge%402" target="_top" rel="noopener" style="color:var(--sun-ink);font-weight:700">Visit the BAMM store →</a></p>
+  <p style="font-size:22px;font-weight:800">You’re not alone. We get you.</p>
+</div></section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const STAGES=[
+ {k:'A',name:'A · Rote',def:'Direct implantation of knowledge; no inference.',role:'Shows',life:'“Having a tutorial, something we can learn from, a basis.”'},
+ {k:'B',name:'B · Instruction',def:'Knowledge from a teacher or an organized source, joined to what is known.',role:'Mentors',life:'“Someone who can actually show us the right way, considering our personal needs.”'},
+ {k:'C',name:'C · Deduction',def:'Truth-preserving inference; useful conclusions kept.',role:'Asks more, tells less',life:'“What’s true about who we are? … What do we want to see out of life?”'},
+ {k:'D',name:'D · Analogy',def:'Existing knowledge transformed for a new situation.',role:'Asks, and steps back',life:'“How do we go from where we are to where we want to go in that goal?”'},
+ {k:'E',name:'E · Induction',def:'General rules from examples, and by observation without a teacher.',role:'The scaffolding comes down',life:'“Use that data … to test against your assumptions. A moving landscape that we can now navigate.”'}
+];
+const N=12,X0=300,W=40,DECK=330,scaf=document.getElementById('g-scaf'),deck=document.getElementById('g-deck');
+const posts=[],planks=[];
+const RISE=22,deckY=x=>{const u=(x-X0)/(N*W);return u<=0||u>=1?DECK:DECK-RISE*4*u*(1-u);}; // a slight parabola, like The Bridge
+for(let i=0;i<N;i++){const cx=X0+i*W+W/2;
+ const p=document.createElementNS(NS,'line');p.setAttribute('x1',cx);p.setAttribute('x2',cx);p.setAttribute('y1',deckY(cx)+16);p.setAttribute('y2',470);scaf.appendChild(p);
+ if(i<N-1){const b=document.createElementNS(NS,'line');b.setAttribute('x1',cx);b.setAttribute('y1',deckY(cx)+40);b.setAttribute('x2',cx+W);b.setAttribute('y2',450);scaf.appendChild(b);posts.push([p,b]);}else posts.push([p]);
+ const xa=X0+i*W+1,xb=X0+(i+1)*W-1,ya=deckY(xa),yb=deckY(xb),r=document.createElementNS(NS,'path');r.setAttribute('d',`M${xa} ${ya.toFixed(1)} L${xb} ${yb.toFixed(1)} L${xb} ${(yb+16).toFixed(1)} L${xa} ${(ya+16).toFixed(1)}Z`);r.setAttribute('stroke-linejoin','round');deck.appendChild(r);planks.push(r);}
+const arch=document.getElementById('g-arch'),coin=document.getElementById('g-coin'),win=document.getElementById('g-win'),glow=document.getElementById('g-glow');
+const pick=document.getElementById('stagepick');
+STAGES.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s.k;b.setAttribute('aria-label','Stage '+s.name);b.addEventListener('click',()=>setStage(i));pick.appendChild(b);});
+function setStage(i){
+ const s=STAGES[i];
+ [...pick.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));
+ document.getElementById('s-name').textContent=s.name;document.getElementById('s-def').textContent=s.def;
+ document.getElementById('s-role').textContent=s.role;document.getElementById('s-life').textContent=s.life;
+ const built=i===0?5:N, scafOp=[1,1,.75,.4,0][i];
+ planks.forEach((r,j)=>r.style.opacity=j<built?1:.12);
+ posts.forEach(ls=>ls.forEach(l=>l.style.opacity=scafOp));
+ arch.style.opacity=[0,0,.35,1,1][i];arch.setAttribute('stroke-dasharray',i===2?'14 12':'none');
+ const lit=i>=1;win.setAttribute('fill',lit?'#ffd166':'#3b4856');glow.setAttribute('r',i===4?130:lit?70:0);
+ const cx=[230,560,700,820,930][i];coin.setAttribute('transform',`translate(${cx} ${deckY(cx)-34})`);
+}
+setStage(0);
+
+// The film's equations, falling over the mathematics cliff: solid while they fall, fading just above the ledge,
+// never touching the bridge. Equal speed and even spacing, so none overlap.
+const EQS=[[0,'∇·E = ρ/ε₀'],[1,'e^{iπ} + 1 = 0'],[2,'E = mc^{2}'],[0,'∇×B = μ₀J + μ₀ε₀ ∂E/∂t'],[1,'A = P(1 + r/n)^{nt}',1],[2,'λv = Av'],
+ [0,'γ = 1/√(1 − v^{2}/c^{2})'],[1,'∇×E = −∂B/∂t'],[2,'V = IR'],[0,'e^{iθ} = cos θ + i sin θ'],[1,'PV = FV/(1 + r)^{t}',1],[2,'MV = PQ',1],
+ [0,'E^{2} = (pc)^{2} + (mc^{2})^{2}'],[1,'∫ f(t) dt'],[2,'P(S | D, C)'],[0,'(1 + i) = (1 + r)(1 + π)',1],[1,'t′ = γ(t − vx/c^{2})'],[2,'∇·B = 0'],[1,'Σ']];
+const hr=document.getElementById('h-rain'),RS=[26,31,36],RL=8,RR=288,RY0=46,RY1=314,RSPAN=RY1-RY0,RGAP=54,RSPD=58,RCYC=Math.max(EQS.length*RGAP,RSPAN+RGAP);
+const SLOT=[0.1,0.7,0.35,0.9,0.2,0.55,0.8,0.05,0.45],sm=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u);};
+const reqs=EQS.map(([sz,tx],i)=>{const t=document.createElementNS(NS,'text');t.setAttribute('class','eqf');t.setAttribute('font-size',RS[sz]);
+ tx.split(/(\^\{[^}]*\})/).filter(Boolean).forEach(part=>{const sp=document.createElementNS(NS,'tspan');
+  if(part.startsWith('^{')){sp.textContent=part.slice(2,-1);sp.setAttribute('baseline-shift','super');sp.setAttribute('font-size','68%');}else sp.textContent=part;t.appendChild(sp);});
+ hr.appendChild(t);let w=t.getComputedTextLength(),room=RR-RL-10;
+ if(w>room){t.setAttribute('font-size',Math.floor(RS[sz]*room/w));w=t.getComputedTextLength();}
+ return {t,w,x:RL+5+Math.max(0,room-w)*SLOT[i%SLOT.length]};});
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+function rainAt(vt){reqs.forEach((r,i)=>{const pos=(vt*RSPD+i*RGAP)%RCYC,on=pos<=RSPAN;
+ const vis=on?Math.min(sm(pos/24),sm((RSPAN-pos)/44)):0,sway=still.matches?0:Math.sin(vt*.7+i*1.7)*4;
+ r.t.setAttribute('x',Math.max(RL,Math.min(RR-r.w,r.x+sway)).toFixed(1));r.t.setAttribute('y',(RY0+Math.min(pos,RSPAN)).toFixed(1));r.t.setAttribute('opacity',vis.toFixed(3));});}
+let rainOn=true;new IntersectionObserver(es=>{rainOn=es[0].isIntersecting;}).observe(document.getElementById('scene'));
+(function loop(ts){if(rainOn&&!document.hidden)rainAt(still.matches?2.2:ts/1000);requestAnimationFrame(loop);})(0);
+
+const RUNGS=[
+ ['V','Verified','Every claim traces to something shipped or a published source; never an invented number.','Every number traces to a source or a QA session.'],
+ ['O','Ownership','Both sides: could the reader say it back in their own words?','The author’s expert voice, explaining to a client.'],
+ ['I','Insights','Questions answered in the order a person has them.','Questions answered simple to complex: parts, modes, interactions.'],
+ ['C','Clear','Everyday words, short lines, one idea at a time.','Plain engineering language; “shall” only where it binds.'],
+ ['E','Engaging','Care first: “you’re not alone”, then one idea, then one step.','One idea that gives the owner immediate value.'],
+ ['S','Symmathesy','What does the reader do, what stage does it reach, what do we learn back?','What did the agent learn from the author, and offer back?']
+];
+const rungs=document.getElementById('rungs');let mode='pub';
+function drawRungs(){rungs.textContent='';RUNGS.forEach(([k,n,pub,eng])=>{const d=document.createElement('div');d.className='rung card';
+ const kk=document.createElement('div');kk.className='k'+(k==='S'?' s':'');kk.textContent=k;
+ const t=document.createElement('div');const b=document.createElement('b');b.textContent=n;const p=document.createElement('span');p.textContent=mode==='pub'?pub:eng;t.append(b,p);d.append(kk,t);rungs.appendChild(d);});}
+const mp=document.getElementById('m-pub'),me=document.getElementById('m-eng');
+mp.onclick=()=>{mode='pub';mp.setAttribute('aria-pressed','true');me.setAttribute('aria-pressed','false');drawRungs();};
+me.onclick=()=>{mode='eng';me.setAttribute('aria-pressed','true');mp.setAttribute('aria-pressed','false');drawRungs();};
+drawRungs();
+
+const SYNC=[{r:'Round 1',v:4.0,note:'5 · 4 · 3'},{r:'Round 2',v:4.5,note:'4 · 5'},{r:'Round 3',v:5.0,note:'5 · 5'}];
+const sf=document.getElementById('syncfig');
+function drawSync(){const Wd=sf.clientWidth||600,H=sf.clientHeight||260,l=40,r=16,t=20,b=44;const y=v=>t+(H-t-b)*(1-(v-1)/4);const bw=Math.min(110,(Wd-l-r)/SYNC.length*.55);
+ const css=getComputedStyle(document.documentElement);const ink=css.getPropertyValue('--ink'),muted=css.getPropertyValue('--muted'),line=css.getPropertyValue('--line');
+ let s=`<line x1="${l}" x2="${Wd-r}" y1="${y(4)}" y2="${y(4)}" stroke="#e2574c" stroke-dasharray="6 5" stroke-width="2"/><text x="${Wd-r}" y="${y(4)-8}" text-anchor="end" font-size="13" fill="${muted}">bar: 4.0</text>`;
+ [1,2,3,4,5].forEach(v=>{s+=`<line x1="${l}" x2="${Wd-r}" y1="${y(v)}" y2="${y(v)}" stroke="${line}"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="${muted}">${v}</text>`;});
+ SYNC.forEach((d,i)=>{const cx=l+(Wd-l-r)*(i+.5)/SYNC.length;const top=y(d.v);
+  s+=`<rect x="${cx-bw/2}" y="${top}" width="${bw}" height="${y(1)-top}" rx="6" fill="${i===2?'#ffd166':'#3fb6a8'}" opacity="${i===2?1:.8}"/>`;
+  s+=`<text x="${cx}" y="${top-8}" text-anchor="middle" font-size="15" font-weight="700" fill="${ink}">${d.v.toFixed(1)}</text>`;
+  s+=`<text x="${cx}" y="${H-24}" text-anchor="middle" font-size="13" fill="${ink}">${d.r}</text><text x="${cx}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="${muted}">scores ${d.note}</text>`;});
+ sf.setAttribute('viewBox',`0 0 ${Wd} ${H}`);sf.innerHTML=s;}
+const ro=new ResizeObserver(drawSync);ro.observe(sf);drawSync();
+
+const mag=document.getElementById('mag'),ph=document.getElementById('ph');
+function interf(){const a=+mag.value,th=(+ph.value)*Math.PI/180,p=Math.SQRT1_2;
+ const re=p+a*Math.cos(th),im=a*Math.sin(th);const u0=re*re+im*im,u1=.5,P0=u0/(u0+u1);
+ document.getElementById('v-mag').textContent=a.toFixed(2);document.getElementById('v-ph').textContent=(+ph.value)+'°';
+ document.getElementById('b0').style.width=(P0*100).toFixed(1)+'%';document.getElementById('b1').style.width=((1-P0)*100).toFixed(1)+'%';
+ document.getElementById('n0').textContent=Math.round(P0*100)+'%';document.getElementById('n1').textContent=Math.round((1-P0)*100)+'%';}
+mag.addEventListener('input',interf);ph.addEventListener('input',interf);interf();
+
+
+const PH=[['Look','Standing at the edge of what you know. Uncertainty. The agent shows the gap honestly: what is known, what is not.'],
+ ['Leap','A running leap: speed builds on the run-up, and velocity carries you across, on your own effort alone. A quantum leap.'],
+ ['Land','Understanding holds on the far side. Proficiency. The agent checks it held: can they say it back in their own words?'],
+ ['Launch','Moving on, into a new landscape: the next analogy to learn. The agent steps back. The scaffolding comes down.']];
+const WALK='With the bridge, there is no leap. You walk across: it still takes effort, and your pace is the learning rate. No landing to brace for.';
+const klfig=document.getElementById('klfig'),gap=document.getElementById('gap'),br=document.getElementById('klbridge'),klph=document.getElementById('klphases');
+let phase=0,anim=null;
+PH.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p[0];b.addEventListener('click',()=>play([i]));klph.appendChild(b);});
+const allb=document.createElement('button');allb.type='button';allb.textContent='▶ Play all';allb.addEventListener('click',()=>play([0,1,2,3]));klph.appendChild(allb);
+// A generic stick figure. Angles are measured from straight down; positive leans forward (to the right).
+const LIM={th:20,sh:20,to:26,ua:15,fa:14,hd:8};
+const P={stand:{lean:.03,hL:.06,kL:.05,hR:-.06,kR:.05,sL:.15,eL:.2,sR:-.12,eR:.2},
+ look:{lean:.2,hL:.12,kL:.1,hR:-.12,kR:.18,sL:.25,eL:.35,sR:2.15,eR:2.15},
+ air:{lean:.28,hL:1.05,kL:.45,hR:-.55,kR:1.25,sL:2.5,eL:.3,sR:2.1,eR:.35},
+ crouch:{lean:.6,hL:1.5,kL:2.3,hR:1.25,kR:2.05,sL:1.15,eL:.45,sR:.95,eR:.45}};
+const run=(f,amp=1,arm)=>({lean:.32*amp,hL:.75*amp*Math.sin(f),kL:.25+1.0*amp*Math.max(0,-Math.sin(f+.7)),hR:-.75*amp*Math.sin(f),kR:.25+1.0*amp*Math.max(0,Math.sin(f+.7)),
+ sL:-.85*amp*Math.sin(f),eL:1.3,sR:arm==null?.85*amp*Math.sin(f):arm,eR:arm==null?1.3:.1});
+const mix=(p,q,t)=>{const o={};for(const k in p)o[k]=p[k]+(q[k]-p[k])*t;return o;};
+const ez=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,cl=u=>Math.max(0,Math.min(1,u));
+function figure(x,gy,p,air=0,dir=1){const sin=Math.sin,cos=Math.cos,seg=(o,a,l)=>[o[0]+l*sin(a),o[1]+l*cos(a)];
+ const hip=[0,0],kL=seg(hip,p.hL,LIM.th),fL=seg(kL,p.hL-p.kL,LIM.sh),kR=seg(hip,p.hR,LIM.th),fR=seg(kR,p.hR-p.kR,LIM.sh);
+ const sh=[LIM.to*sin(p.lean),-LIM.to*cos(p.lean)],hd=[sh[0]+(LIM.hd+4)*sin(p.lean),sh[1]-(LIM.hd+4)*cos(p.lean)];
+ const eL=seg(sh,p.sL,LIM.ua),hL=seg(eL,p.sL+p.eL,LIM.fa),eR=seg(sh,p.sR,LIM.ua),hR=seg(eR,p.sR+p.eR,LIM.fa);
+ const dy=gy-Math.max(fL[1],fR[1])-air,T=q=>`${(x+dir*q[0]).toFixed(1)} ${(dy+q[1]).toFixed(1)}`;
+ const back=`M${T(hip)} L${T(kL)} L${T(fL)} M${T(sh)} L${T(eL)} L${T(hL)}`,front=`M${T(hip)} L${T(kR)} L${T(fR)} M${T(hip)} L${T(sh)} M${T(sh)} L${T(eR)} L${T(hR)}`;
+ return `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${back}" stroke="#c9a24a" stroke-width="5"/><path d="${front}" stroke="#ffd166" stroke-width="5.5"/>`+
+  `<circle cx="${(x+dir*hd[0]).toFixed(1)}" cy="${(dy+hd[1]).toFixed(1)}" r="${LIM.hd}" fill="#ffd166"/></g>`;}
+function geo(){const g=+gap.value,L=300,R=L+g,on=br.checked;return {g,L,R,on,mtbf:on?6:2,t:g/100};}
+const DUR=[1.3,0,1.0,1.4];
+const pace=()=>110+420*(+mag.value); // walking speed on the bridge follows the learning rate |α| from Context Matters
+const kRise=G=>14+G.g*.07,kY=(G,x)=>{if(!G.on)return 200;const u=(x-G.L)/G.g;return u<=0||u>=1?200:200-kRise(G)*4*u*(1-u);};
+const kSlope=(G,x)=>{if(!G.on)return 0;const u=(x-G.L)/G.g;return u<=0||u>=1?0:kRise(G)*4*(1-2*u)/G.g;}; // rise per unit run (+ is uphill)
+function walkPath(G){const x0=G.L-40,x1=G.R+48,pts=[[0,x0]];let x=x0,t=0;const dt=1/120;
+ while(x<x1){const sl=kSlope(G,x),v=pace()*(sl>0?1/(1+6*sl):1+2*Math.abs(sl));x=Math.min(x1,x+v*dt);t+=dt;pts.push([t,x]);}return pts;}
+function leapDur(G){if(!G.on)return .55+.95+.8;const W=walkPath(G);return W[W.length-1][0];}
+// The figure's state in phase i at progress s seconds.
+function at(i,s,G){const {L,R,g,on}=G,edge=L-40;
+ if(i===0){const u=cl(s/1.1);return {x:edge,p:mix(P.stand,P.look,ez(u))};}
+ if(i===1&&on){const W=walkPath(G);let k=W.findIndex(q=>q[0]>=s);if(k<0)k=W.length-1;const x=W[k][1],sl=kSlope(G,x),up=Math.min(.5,Math.max(0,sl)),p=run(s*9,.42+up*.45);p.lean+=up*.55-Math.min(.25,Math.max(0,-sl)*.5);
+  return {x,gy:kY(G,x),p,effort:1,slope:sl};}
+ if(i===1){const back=.55,spr=.95,x0=L-210;
+  if(s<back){const u=s/back;return {x:edge+(x0-edge)*ez(u),p:mix(P.look,run(u*6,.45),cl(u*3)),flip:1};}
+  if(s<back+spr){const u=(s-back)/spr,xx=x0+(L-8-x0)*u*u;return {x:xx,p:run(6+u*u*14,.6+.4*u),vel:u};}
+  const fl=s-back-spr;
+  const u=cl(fl/.8),h=60+g*.22;return {x:L-8+(R+48-(L-8))*u,air:4*h*u*(1-u),p:mix(run(20,1),P.air,cl(u*2.5)),arc:1};}
+ if(i===2){const u=cl(s/.9),rel=Math.exp(-G.t/G.mtbf),wob=on?0:(1-rel)*Math.sin(s*14)*(1-u)*.9;
+  const p=mix(P.crouch,P.stand,ez(cl((u-.35)/.65)));p.sL+=wob*2;p.sR-=wob*2;p.lean+=wob*.4;return {x:R+48,p};}
+ const u=cl(s/1.3),xx=R+48+150*u*u;return {x:xx,p:run(u*16,.9),launch:u};}
+function drawKL(st){const G=geo(),{g,L,R,on,mtbf,t}=G,rel=Math.exp(-t/mtbf);st=st||at(phase,9,G);
+ let s='<rect width="1000" height="420" fill="#0f141a"/><rect y="330" width="1000" height="90" fill="#16303a"/>';
+ s+=`<path d="M0 200 L${L} 200 L${L-14} 270 L${L} 330 L0 330Z" fill="#2a3541"/><path d="M${R} 200 L1000 200 L1000 330 L${R+12} 330 L${R-6} 260Z" fill="#2a3541"/>`;
+ s+=`<text x="${L/2}" y="235" text-anchor="middle" font-size="20" fill="#3fb6a8" font-family="Courier New,monospace" font-weight="700">knowing</text><text x="${(R+1000)/2}" y="235" text-anchor="middle" font-size="20" fill="#ffd166" font-weight="700">understanding</text>`;
+ s+=`<text x="${(L+R)/2}" y="300" text-anchor="middle" font-size="18" fill="#9aa6b2">MTBF ${mtbf}</text>`;
+ const down=phase===3?.15+.85*(1-(st.launch||0)):1;
+ const land=[[R+150,'t',1],[R+215,'r',.8],[R+265,'t',.75],[R+330,'t',1.15],[R+385,'r',1.1],[R+440,'t',.9],[R+500,'r',.7],[R+545,'t',1.05]].filter(([x])=>x<985);
+ land.forEach(([x,k,sz])=>{if(k==='t')s+=`<g opacity=".9"><rect x="${x-3}" y="${200-22*sz}" width="6" height="${22*sz}" fill="#6b5a45"/><path d="M${x} ${200-78*sz} L${x+20*sz} ${200-20*sz} L${x-20*sz} ${200-20*sz}Z" fill="#2f6f5e"/><path d="M${x} ${200-92*sz} L${x+15*sz} ${200-48*sz} L${x-15*sz} ${200-48*sz}Z" fill="#3a8a73"/></g>`;
+  else s+=`<path d="M${x-22*sz} 200 Q${x-18*sz} ${200-20*sz} ${x} ${200-24*sz} Q${x+20*sz} ${200-18*sz} ${x+24*sz} 200Z" fill="#59636e"/><path d="M${x-8*sz} ${200-19*sz} Q${x} ${200-23*sz} ${x+10*sz} ${200-17*sz}" stroke="#7b8692" stroke-width="2" fill="none"/>`;});
+ if(on){const W=40,n=Math.max(2,Math.round(g/W)),w=g/n,op=phase===3?Math.max(.12,down):1;
+  s+=`<g stroke="#6b7785" stroke-width="4" opacity="${op}">`;for(let i=0;i<n;i++){const cx=L+(i+.5)*w;s+=`<line x1="${cx}" x2="${cx}" y1="${(kY(G,cx)+14).toFixed(1)}" y2="330"/>`;if(i<n-1)s+=`<line x1="${cx}" y1="${(kY(G,cx)+38).toFixed(1)}" x2="${cx+w}" y2="318"/>`;}s+='</g>';
+  for(let i=0;i<n;i++){const xa=L+i*w+1,xb=L+(i+1)*w-1,ya=kY(G,xa),yb=kY(G,xb);s+=`<path d="M${xa.toFixed(1)} ${ya.toFixed(1)} L${xb.toFixed(1)} ${yb.toFixed(1)} L${xb.toFixed(1)} ${(yb+14).toFixed(1)} L${xa.toFixed(1)} ${(ya+14).toFixed(1)}Z" fill="#c9d3dc" stroke="#c9d3dc" stroke-width="1.5" stroke-linejoin="round"/>`;}}
+ if(!on&&phase===1){const h=60+g*.22;s+=`<path d="M${L-8} 200 Q${(L+R+40)/2} ${200-2*h} ${R+48} 200" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="7 8" opacity=".55"/>`;}
+ if(st.vel){const len=30+70*st.vel,y=st.air?200-st.air-95:105;s+=`<g stroke="#3fb6a8" fill="#3fb6a8"><line x1="${st.x-10}" x2="${st.x-10+len}" y1="${y}" y2="${y}" stroke-width="4"/><path d="M${st.x-8+len} ${y-7} l12 7 l-12 7z"/></g><text x="${st.x-10}" y="${y-12}" font-size="15" fill="#3fb6a8" font-style="italic">velocity</text>`;}
+ if(st.effort){const up=Math.max(0,st.slope||0),len=(24+90*Math.min(1,+mag.value/.7))/(1+6*up),y=(st.gy||200)-95;s+=`<g stroke="#3fb6a8" fill="#3fb6a8"><line x1="${st.x-10}" x2="${st.x-10+len}" y1="${y}" y2="${y}" stroke-width="4"/><path d="M${st.x-8+len} ${y-7} l12 7 l-12 7z"/></g><text x="${st.x-10}" y="${y-12}" font-size="15" fill="#3fb6a8" font-style="italic">${up>.02?'climbing, effort':'effort'}: learning rate |α| = ${(+mag.value).toFixed(2)}</text>`;}
+ if(phase===3&&st.launch>.4){const a=st.x+40;s+=`<path d="M${a} 150 h50" stroke="#ffd166" stroke-width="4"/><path d="M${a+48} 142 l12 8 l-12 8z" fill="#ffd166"/>`;}
+ s+=figure(st.x,st.gy||200,st.p,st.air||0,st.flip?-1:1);
+ klfig.innerHTML=s;[...klph.children].forEach((b,i)=>{if(i<4)b.setAttribute('aria-pressed',i===phase?'true':'false');});
+ document.getElementById('klphase').textContent=on&&phase===1?WALK:PH[phase][1];
+ const lb=klph.children[2];lb.disabled=on;lb.title=on?'Not needed: the bridge carries you, so there is no landing':'';lb.setAttribute('aria-label',on?'Land (not needed with the bridge)':'Land');
+ document.getElementById('gapv').textContent='t = '+t.toFixed(1);
+ document.getElementById('rval').textContent=Math.round(rel*100)+'%';
+ document.getElementById('rnote').textContent=on?'With the bridge, the same span fails less often.':'A leap. Widen the gap and watch the chance fall.';}
+function play(list){if(anim)cancelAnimationFrame(anim);const G=geo();
+ if(still.matches){phase=list[list.length-1];drawKL();return;}
+ let k=0,t0=null;phase=list[0];
+ if(G.on)list=list.filter(i=>i!==2);if(!list.length)return;phase=list[0];
+ const step=ts=>{if(t0==null)t0=ts;const d=list[k]===1?leapDur(G):DUR[list[k]],s=(ts-t0)/1000;phase=list[k];
+  drawKL(at(phase,Math.min(s,d),G));
+  if(s>=d){if(k<list.length-1){k++;t0=ts;}else{anim=null;return;}}
+  anim=requestAnimationFrame(step);};
+ anim=requestAnimationFrame(step);}
+gap.addEventListener('input',()=>drawKL());br.addEventListener('change',()=>{if(anim){cancelAnimationFrame(anim);anim=null;}if(br.checked&&phase===2)phase=1;drawKL();});drawKL();
+const LAY=[['Technology','Agentic Support','The agent lives here, among tools and systems. A bridge from here must come down several layers to reach most people.'],
+ ['Knowledge','Mentorship','Organized understanding. Mentorship (stage B) meets people here.'],
+ ['Thought','Reasoning together','Reasoning about what is true for me (stage C). The agent asks more, tells less.'],
+ ['Symbols','Tutorials and pictures','Numbers, words, charts. A tutorial works here: example numbers, one picture.'],
+ ['Basic language','Care','Where a person in need often meets the problem. The bridge sentence speaks here: “You’re not alone. We get you.”']];
+const BASE=[['Neurology','Pattern Recognition and 5 Stages of Learning'],['Chemistry','Signals: how one nerve cell passes a message to the next'],
+ ['Biology','Living systems that learn together: symmathesy'],['Physics','The laws underneath: Maxwell, Euler, relativity']];
+const stack=document.getElementById('stack');
+function pickLayer(i){[...stack.querySelectorAll('.layer:not(.base)')].forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));document.getElementById('layerinfo').textContent=LAY[i][2];}
+LAY.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.className='layer';const t=document.createElement('b');t.textContent=l[0];
+ b.append(t,document.createTextNode(' — '+l[1]));b.addEventListener('click',()=>pickLayer(i));stack.appendChild(b);});
+BASE.forEach(([n,d])=>{const w=document.createElement('div');w.className='layer base';w.setAttribute('role','note');const sp=document.createElement('span');
+ const t=document.createElement('b');t.textContent=n;sp.append(t,document.createTextNode(' — Scaffolding ('+d+')'));w.appendChild(sp);stack.appendChild(w);});
+pickLayer(4);
+
+// The field: people bend a surface by their influence; eigenvector centrality follows the bend.
+const PEOPLE=[['You',-.32,-.08],['Agent',.12,.34],['Mentor',.5,-.36],['Family',-.66,.42],['Friend',-.12,-.64],['Coworker',.72,.24],['Neighbor',-.72,-.46],['Community',.22,.78]];
+const M0=.25,SIG=.28,ELL=.9,BETA=3;let mass=PEOPLE.map(()=>M0),sel=2,yaw=-.55,tilt=1.0,breathing=false,bt0=0,trail=[],lastTop=-1;
+const mfc=document.getElementById('mfc'),ctx=mfc.getContext('2d'),massIn=document.getElementById('mass'),who=document.getElementById('who');
+const STANCE=PEOPLE.map((_,i)=>i*Math.PI/4);let mu=mass.slice(),cvec=PEOPLE.map(()=>1/PEOPLE.length);
+const zAt=(x,y)=>{let z=0;PEOPLE.forEach((p,i)=>{const dx=x-p[1],dy=y-p[2];z-=mu[i]*Math.exp(-(dx*dx+dy*dy)/(2*SIG*SIG));});return z;};
+// Context from Context Matters: |α| is the learning rate; the phase sets each person's gain by interference.
+function ctxNow(){const a=+mag.value,th=(+ph.value)*Math.PI/180,p=Math.SQRT1_2;
+ return {a,deg:+ph.value,g:STANCE.map(f=>{const re=p+a*Math.cos(th-f),im=a*Math.sin(th-f);return (re*re+im*im)/(.5+a*a);})};}
+function matA(){const n=PEOPLE.length,z=PEOPLE.map(p=>zAt(p[1],p[2])),A=[];
+ for(let i=0;i<n;i++){A.push([]);for(let j=0;j<n;j++){if(i===j){A[i].push(0);continue;}const dx=PEOPLE[i][1]-PEOPLE[j][1],dy=PEOPLE[i][2]-PEOPLE[j][2];
+  A[i].push(Math.exp(-(dx*dx+dy*dy)/(ELL*ELL))*Math.exp(BETA*(z[j]-z[i])));}}return {A,z};}
+const mul=(A,c)=>{const nc=c.map((_,i)=>A[i].reduce((s,a,j)=>s+a*c[j],0)),t=nc.reduce((a,b)=>a+b,0);return nc.map(v=>v/t);};
+// One learning step at rate |α|: the field moves toward the context-weighted influence, the centrality toward the field's eigenvector.
+function learn(){const {a,g}=ctxNow();let d=0;
+ mu=mu.map((m,i)=>{const nm=m+a*(g[i]*mass[i]-m);d=Math.max(d,Math.abs(nm-m));return nm;});
+ const {A}=matA(),tgt=mul(A,cvec);cvec=cvec.map((v,i)=>{const nv=(1-a)*v+a*tgt[i];d=Math.max(d,Math.abs(nv-v));return nv;});return d;}
+function settle(){const {g}=ctxNow();mu=mass.map((m,i)=>g[i]*m);cvec=PEOPLE.map(()=>1/PEOPLE.length);const {A}=matA();for(let k=0;k<200;k++)cvec=mul(A,cvec);}
+let learning=false,lastStep=0;
+function kick(){if(learning)return;learning=true;lastStep=0;showCtx();requestAnimationFrame(tick);}
+function tick(ts){if(!learning)return;if(ts-lastStep>=110){lastStep=ts;const a=+mag.value,d=a>0?learn():0;drawField();
+  if(!breathing&&(a===0||d<2e-4)){learning=false;showCtx();return;}}requestAnimationFrame(tick);}
+function showCtx(){const {a,deg,g}=ctxNow(),el=document.getElementById('mfctx');
+ if(a===0){el.textContent='Context from above: |α| = 0, so the learning rate is zero. The field holds still. Raise the strength of context in Context Matters to let it learn.';return;}
+ const best=g.indexOf(Math.max(...g)),worst=g.indexOf(Math.min(...g));
+ el.textContent=`Context from above: learning rate |α| = ${a.toFixed(2)}, phase ${deg}°. It amplifies ${PEOPLE[best][0]} (×${g[best].toFixed(2)}) and dampens ${PEOPLE[worst][0]} (×${g[worst].toFixed(2)}).`+(learning?' Learning…':'');}
+PEOPLE.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p[0];b.addEventListener('click',()=>{sel=i;base=mass[sel];syncSel();drawField();});who.appendChild(b);});
+function syncSel(){[...who.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===sel?'true':'false'));document.getElementById('mfname').textContent=PEOPLE[sel][0];massIn.value=mass[sel];showMass();}
+function showMass(){const m=mass[sel];document.getElementById('mfv').textContent=(m>=0?'+':'')+m.toFixed(2)+(m<0?' (a hill: pushes influence away)':m>.6?' (a deep well)':'');}
+massIn.addEventListener('input',()=>{mass[sel]=+massIn.value;showMass();kick();});
+mag.addEventListener('input',()=>{showCtx();kick();});ph.addEventListener('input',()=>{showCtx();kick();});
+function drawField(){const dpr=Math.min(2,window.devicePixelRatio||1),W=mfc.clientWidth||600,H=Math.max(300,Math.round(W*.66));
+ if(mfc.width!==Math.round(W*dpr)||mfc.height!==Math.round(H*dpr)){mfc.width=Math.round(W*dpr);mfc.height=Math.round(H*dpr);mfc.style.height=H+'px';}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#0f141a';ctx.fillRect(0,0,W,H);
+ const S=Math.min(W*.36,H*.62),cx=W/2,cy=H*.44,ZS=.45,cy_=Math.cos(yaw),sy_=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt);
+ const proj=(x,y,z)=>{const xr=x*cy_-y*sy_,yr=x*sy_+y*cy_;return [cx+S*xr,cy-S*(yr*ct+ZS*z*st),yr*st-ZS*z*ct];};
+ const n=34,G=[];for(let i=0;i<=n;i++){G.push([]);for(let j=0;j<=n;j++){const x=-1+2*i/n,y=-1+2*j/n,z=zAt(x,y);G[i].push({x,y,z,p:proj(x,y,z)});}}
+ const quads=[],L=[-.35,-.45,.82],ln=Math.hypot(...L);
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){const a=G[i][j],b=G[i+1][j],c=G[i+1][j+1],d=G[i][j+1];
+  const ux=b.x-a.x,uz=b.z-a.z,vy=d.y-a.y,vz=d.z-a.z,nx=-uz*vy,ny=-ux*vz,nz=ux*vy,nn=Math.hypot(nx,ny,nz);
+  const lit=.42+.58*Math.max(0,(nx*L[0]+ny*L[1]+nz*L[2])/(nn*ln)),zm=(a.z+b.z+c.z+d.z)/4;quads.push([(a.p[2]+b.p[2]+c.p[2]+d.p[2])/4,a,b,c,d,lit,zm]);}
+ quads.sort((p,q)=>q[0]-p[0]);
+ quads.forEach(([,a,b,c,d,lit,zm])=>{const w=Math.max(0,Math.min(1,-zm/.7)),h=Math.max(0,Math.min(1,zm/.5));
+  let r=29+(255-29)*w,g=74+(209-74)*w,bl=82+(102-82)*w;r+=(138-r)*h;g+=(160-g)*h;bl+=(182-bl)*h;
+  ctx.fillStyle=`rgb(${Math.round(r*lit)},${Math.round(g*lit)},${Math.round(bl*lit)})`;ctx.strokeStyle='rgba(232,237,242,.10)';ctx.lineWidth=.6;
+  ctx.beginPath();ctx.moveTo(a.p[0],a.p[1]);ctx.lineTo(b.p[0],b.p[1]);ctx.lineTo(c.p[0],c.p[1]);ctx.lineTo(d.p[0],d.p[1]);ctx.closePath();ctx.fill();ctx.stroke();});
+ const c=cvec,z=PEOPLE.map(p=>zAt(p[1],p[2])),top=c.indexOf(Math.max(...c)),gn=ctxNow().g;
+ let mx=0,my=0;c.forEach((v,i)=>{mx+=v*PEOPLE[i][1];my+=v*PEOPLE[i][2];});
+ const last=trail[trail.length-1];if(!last||Math.hypot(last[0]-mx,last[1]-my)>.002){trail.push([mx,my]);if(trail.length>90)trail.shift();}
+ ctx.strokeStyle='rgba(255,209,102,.55)';ctx.lineWidth=2;ctx.beginPath();trail.forEach(([x,y],k)=>{const p=proj(x,y,zAt(x,y)+.02);k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});ctx.stroke();
+{const mp=proj(mx,my,zAt(mx,my)+.02);ctx.save();ctx.translate(mp[0],mp[1]);ctx.rotate(Math.PI/4);ctx.fillStyle='#ffd166';ctx.strokeStyle='#0f141a';ctx.lineWidth=2;ctx.fillRect(-7,-7,14,14);ctx.strokeRect(-7,-7,14,14);ctx.restore();}
+ const order=PEOPLE.map((p,i)=>[proj(p[1],p[2],z[i]+.02),i]).sort((a,b)=>b[0][2]-a[0][2]);
+ order.forEach(([p,i])=>{const r=5+22*c[i];ctx.beginPath();ctx.arc(p[0],p[1]-r*.6,r,0,7);ctx.fillStyle=i===top?'#ffd166':'#3fb6a8';ctx.globalAlpha=.92;ctx.fill();ctx.globalAlpha=1;
+  if(i===sel){ctx.lineWidth=3;ctx.strokeStyle='#e8edf2';ctx.stroke();}
+  ctx.font='600 13px -apple-system,Segoe UI,Roboto,Arial,sans-serif';ctx.textAlign='center';ctx.fillStyle='#e8edf2';ctx.fillText(PEOPLE[i][0]+' '+Math.round(c[i]*100)+'%',p[0],p[1]-r*1.6-6);});
+  const bars=document.getElementById('mfbars');bars.textContent='';
+ PEOPLE.map((p,i)=>[p[0]+' ×'+gn[i].toFixed(1),c[i]]).sort((a,b)=>b[1]-a[1]).forEach(([nm,v])=>{const row=document.createElement('div');row.className='bar';
+  const a=document.createElement('span');a.textContent=nm;const tr=document.createElement('div');tr.className='track';const f=document.createElement('div');f.className='fill';f.style.width=(v/Math.max(...c)*100).toFixed(1)+'%';tr.appendChild(f);
+  const nmb=document.createElement('span');nmb.className='num';nmb.textContent=Math.round(v*100)+'%';row.append(a,tr,nmb);bars.appendChild(row);});
+ if(top!==lastTop||!breathing){document.getElementById('mflive').textContent='Most central: '+PEOPLE[top][0]+', holding '+Math.round(c[top]*100)+'% of the influence.';lastTop=top;}}
+let drag=null;mfc.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,yaw,tilt,false];});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.abs(dx)+Math.abs(dy)>4)drag[4]=true;
+ yaw=drag[2]+dx*.008;if(e.pointerType==='mouse')tilt=Math.max(.35,Math.min(1.35,drag[3]+dy*.006));drawField();});
+addEventListener('pointerup',e=>{if(drag&&!drag[4]){const R=mfc.getBoundingClientRect(),x=e.clientX-R.left,y=e.clientY-R.top,W=mfc.clientWidth,H=mfc.clientHeight;
+ const S=Math.min(W*.36,H*.62),cyw=Math.cos(yaw),syw=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt);let best=-1,bd=40;
+ PEOPLE.forEach((p,i)=>{const xr=p[1]*cyw-p[2]*syw,yr=p[1]*syw+p[2]*cyw,z=zAt(p[1],p[2]),px=W/2+S*xr,py=H*.44-S*(yr*ct+.45*z*st);const d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best=i;}});
+ if(best>=0){sel=best;syncSel();drawField();}}drag=null;});
+const brb=document.getElementById('breathe');let base=mass[sel];
+brb.addEventListener('click',()=>{breathing=!breathing;brb.setAttribute('aria-pressed',breathing);brb.textContent=breathing?'Hold still':'Let it breathe';
+ if(breathing){base=mass[sel];bt0=performance.now();(function b(ts){if(!breathing)return;mass[sel]=Math.max(-.6,Math.min(1.2,base+.55*Math.sin((ts-bt0)/900)));massIn.value=mass[sel];showMass();requestAnimationFrame(b);})(bt0);kick();}
+ else{showMass();showCtx();}});
+document.getElementById('mfreset').addEventListener('click',()=>{breathing=false;brb.setAttribute('aria-pressed','false');brb.textContent='Let it breathe';mass=PEOPLE.map(()=>M0);trail=[];yaw=-.55;tilt=1.0;settle();syncSel();showCtx();drawField();});
+settle();new ResizeObserver(()=>drawField()).observe(mfc);syncSel();showCtx();drawField();
+
+document.getElementById('copy').addEventListener('click',async()=>{const out=document.getElementById('copied');
+ try{await navigator.clipboard.writeText(location.href.split('#')[0]);out.textContent='Copied.';}catch(e){out.textContent='Copy this address from your browser: '+location.href.split('#')[0];}});
+}
+</script>
+</body>
+</html>
