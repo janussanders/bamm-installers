@@ -278,10 +278,11 @@ const STAGES=[
 ];
 const N=12,X0=300,W=40,DECK=330,scaf=document.getElementById('g-scaf'),deck=document.getElementById('g-deck');
 const posts=[],planks=[];
+const RISE=22,deckY=x=>{const u=(x-X0)/(N*W);return u<=0||u>=1?DECK:DECK-RISE*4*u*(1-u);}; // a slight parabola, like The Bridge
 for(let i=0;i<N;i++){const cx=X0+i*W+W/2;
- const p=document.createElementNS(NS,'line');p.setAttribute('x1',cx);p.setAttribute('x2',cx);p.setAttribute('y1',DECK+16);p.setAttribute('y2',470);scaf.appendChild(p);
- if(i<N-1){const b=document.createElementNS(NS,'line');b.setAttribute('x1',cx);b.setAttribute('y1',DECK+40);b.setAttribute('x2',cx+W);b.setAttribute('y2',450);scaf.appendChild(b);posts.push([p,b]);}else posts.push([p]);
- const r=document.createElementNS(NS,'rect');r.setAttribute('x',X0+i*W+1);r.setAttribute('y',DECK);r.setAttribute('width',W-2);r.setAttribute('height',16);r.setAttribute('rx',3);deck.appendChild(r);planks.push(r);}
+ const p=document.createElementNS(NS,'line');p.setAttribute('x1',cx);p.setAttribute('x2',cx);p.setAttribute('y1',deckY(cx)+16);p.setAttribute('y2',470);scaf.appendChild(p);
+ if(i<N-1){const b=document.createElementNS(NS,'line');b.setAttribute('x1',cx);b.setAttribute('y1',deckY(cx)+40);b.setAttribute('x2',cx+W);b.setAttribute('y2',450);scaf.appendChild(b);posts.push([p,b]);}else posts.push([p]);
+ const xa=X0+i*W+1,xb=X0+(i+1)*W-1,ya=deckY(xa),yb=deckY(xb),r=document.createElementNS(NS,'path');r.setAttribute('d',`M${xa} ${ya.toFixed(1)} L${xb} ${yb.toFixed(1)} L${xb} ${(yb+16).toFixed(1)} L${xa} ${(ya+16).toFixed(1)}Z`);r.setAttribute('stroke-linejoin','round');deck.appendChild(r);planks.push(r);}
 const arch=document.getElementById('g-arch'),coin=document.getElementById('g-coin'),win=document.getElementById('g-win'),glow=document.getElementById('g-glow');
 const pick=document.getElementById('stagepick');
 STAGES.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s.k;b.setAttribute('aria-label','Stage '+s.name);b.addEventListener('click',()=>setStage(i));pick.appendChild(b);});
@@ -295,7 +296,7 @@ function setStage(i){
  posts.forEach(ls=>ls.forEach(l=>l.style.opacity=scafOp));
  arch.style.opacity=[0,0,.35,1,1][i];arch.setAttribute('stroke-dasharray',i===2?'14 12':'none');
  const lit=i>=1;win.setAttribute('fill',lit?'#ffd166':'#3b4856');glow.setAttribute('r',i===4?130:lit?70:0);
- const cx=[230,560,700,820,930][i];coin.setAttribute('transform',`translate(${cx} ${DECK-34})`);
+ const cx=[230,560,700,820,930][i];coin.setAttribute('transform',`translate(${cx} ${deckY(cx)-34})`);
 }
 setStage(0);
 
@@ -388,11 +389,16 @@ function figure(x,gy,p,air=0,dir=1){const sin=Math.sin,cos=Math.cos,seg=(o,a,l)=
 function geo(){const g=+gap.value,L=300,R=L+g,on=br.checked;return {g,L,R,on,mtbf:on?6:2,t:g/100};}
 const DUR=[1.3,0,1.0,1.4];
 const pace=()=>110+420*(+mag.value); // walking speed on the bridge follows the learning rate |α| from Context Matters
-function leapDur(G){return G.on?(G.R+48-(G.L-40))/pace():.55+.95+.8;}
+const kRise=G=>14+G.g*.07,kY=(G,x)=>{if(!G.on)return 200;const u=(x-G.L)/G.g;return u<=0||u>=1?200:200-kRise(G)*4*u*(1-u);};
+const kSlope=(G,x)=>{if(!G.on)return 0;const u=(x-G.L)/G.g;return u<=0||u>=1?0:kRise(G)*4*(1-2*u)/G.g;}; // rise per unit run (+ is uphill)
+function walkPath(G){const x0=G.L-40,x1=G.R+48,pts=[[0,x0]];let x=x0,t=0;const dt=1/120;
+ while(x<x1){const sl=kSlope(G,x),v=pace()*(sl>0?1/(1+6*sl):1+2*Math.abs(sl));x=Math.min(x1,x+v*dt);t+=dt;pts.push([t,x]);}return pts;}
+function leapDur(G){if(!G.on)return .55+.95+.8;const W=walkPath(G);return W[W.length-1][0];}
 // The figure's state in phase i at progress s seconds.
 function at(i,s,G){const {L,R,g,on}=G,edge=L-40;
  if(i===0){const u=cl(s/1.1);return {x:edge,p:mix(P.stand,P.look,ez(u))};}
- if(i===1&&on){const d=(R+48-edge)/pace(),u=cl(s/d);return {x:edge+(R+48-edge)*u,p:run(s*9,.42),effort:1};}
+ if(i===1&&on){const W=walkPath(G);let k=W.findIndex(q=>q[0]>=s);if(k<0)k=W.length-1;const x=W[k][1],sl=kSlope(G,x),up=Math.min(.5,Math.max(0,sl)),p=run(s*9,.42+up*.45);p.lean+=up*.55-Math.min(.25,Math.max(0,-sl)*.5);
+  return {x,gy:kY(G,x),p,effort:1,slope:sl};}
  if(i===1){const back=.55,spr=.95,x0=L-210;
   if(s<back){const u=s/back;return {x:edge+(x0-edge)*ez(u),p:mix(P.look,run(u*6,.45),cl(u*3)),flip:1};}
   if(s<back+spr){const u=(s-back)/spr,xx=x0+(L-8-x0)*u*u;return {x:xx,p:run(6+u*u*14,.6+.4*u),vel:u};}
@@ -411,13 +417,13 @@ function drawKL(st){const G=geo(),{g,L,R,on,mtbf,t}=G,rel=Math.exp(-t/mtbf);st=s
  land.forEach(([x,k,sz])=>{if(k==='t')s+=`<g opacity=".9"><rect x="${x-3}" y="${200-22*sz}" width="6" height="${22*sz}" fill="#6b5a45"/><path d="M${x} ${200-78*sz} L${x+20*sz} ${200-20*sz} L${x-20*sz} ${200-20*sz}Z" fill="#2f6f5e"/><path d="M${x} ${200-92*sz} L${x+15*sz} ${200-48*sz} L${x-15*sz} ${200-48*sz}Z" fill="#3a8a73"/></g>`;
   else s+=`<path d="M${x-22*sz} 200 Q${x-18*sz} ${200-20*sz} ${x} ${200-24*sz} Q${x+20*sz} ${200-18*sz} ${x+24*sz} 200Z" fill="#59636e"/><path d="M${x-8*sz} ${200-19*sz} Q${x} ${200-23*sz} ${x+10*sz} ${200-17*sz}" stroke="#7b8692" stroke-width="2" fill="none"/>`;});
  if(on){const W=40,n=Math.max(2,Math.round(g/W)),w=g/n,op=phase===3?Math.max(.12,down):1;
-  s+=`<g stroke="#6b7785" stroke-width="4" opacity="${op}">`;for(let i=0;i<n;i++){const cx=L+(i+.5)*w;s+=`<line x1="${cx}" x2="${cx}" y1="214" y2="330"/>`;if(i<n-1)s+=`<line x1="${cx}" y1="238" x2="${cx+w}" y2="318"/>`;}s+='</g>';
-  for(let i=0;i<n;i++)s+=`<rect x="${(L+i*w+1).toFixed(1)}" y="200" width="${(w-2).toFixed(1)}" height="14" rx="3" fill="#c9d3dc"/>`;}
+  s+=`<g stroke="#6b7785" stroke-width="4" opacity="${op}">`;for(let i=0;i<n;i++){const cx=L+(i+.5)*w;s+=`<line x1="${cx}" x2="${cx}" y1="${(kY(G,cx)+14).toFixed(1)}" y2="330"/>`;if(i<n-1)s+=`<line x1="${cx}" y1="${(kY(G,cx)+38).toFixed(1)}" x2="${cx+w}" y2="318"/>`;}s+='</g>';
+  for(let i=0;i<n;i++){const xa=L+i*w+1,xb=L+(i+1)*w-1,ya=kY(G,xa),yb=kY(G,xb);s+=`<path d="M${xa.toFixed(1)} ${ya.toFixed(1)} L${xb.toFixed(1)} ${yb.toFixed(1)} L${xb.toFixed(1)} ${(yb+14).toFixed(1)} L${xa.toFixed(1)} ${(ya+14).toFixed(1)}Z" fill="#c9d3dc" stroke="#c9d3dc" stroke-width="1.5" stroke-linejoin="round"/>`;}}
  if(!on&&phase===1){const h=60+g*.22;s+=`<path d="M${L-8} 200 Q${(L+R+40)/2} ${200-2*h} ${R+48} 200" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="7 8" opacity=".55"/>`;}
  if(st.vel){const len=30+70*st.vel,y=st.air?200-st.air-95:105;s+=`<g stroke="#3fb6a8" fill="#3fb6a8"><line x1="${st.x-10}" x2="${st.x-10+len}" y1="${y}" y2="${y}" stroke-width="4"/><path d="M${st.x-8+len} ${y-7} l12 7 l-12 7z"/></g><text x="${st.x-10}" y="${y-12}" font-size="15" fill="#3fb6a8" font-style="italic">velocity</text>`;}
- if(st.effort){const len=24+90*Math.min(1,+mag.value/.7),y=105;s+=`<g stroke="#3fb6a8" fill="#3fb6a8"><line x1="${st.x-10}" x2="${st.x-10+len}" y1="${y}" y2="${y}" stroke-width="4"/><path d="M${st.x-8+len} ${y-7} l12 7 l-12 7z"/></g><text x="${st.x-10}" y="${y-12}" font-size="15" fill="#3fb6a8" font-style="italic">effort: learning rate |α| = ${(+mag.value).toFixed(2)}</text>`;}
+ if(st.effort){const up=Math.max(0,st.slope||0),len=(24+90*Math.min(1,+mag.value/.7))/(1+6*up),y=(st.gy||200)-95;s+=`<g stroke="#3fb6a8" fill="#3fb6a8"><line x1="${st.x-10}" x2="${st.x-10+len}" y1="${y}" y2="${y}" stroke-width="4"/><path d="M${st.x-8+len} ${y-7} l12 7 l-12 7z"/></g><text x="${st.x-10}" y="${y-12}" font-size="15" fill="#3fb6a8" font-style="italic">${up>.02?'climbing, effort':'effort'}: learning rate |α| = ${(+mag.value).toFixed(2)}</text>`;}
  if(phase===3&&st.launch>.4){const a=st.x+40;s+=`<path d="M${a} 150 h50" stroke="#ffd166" stroke-width="4"/><path d="M${a+48} 142 l12 8 l-12 8z" fill="#ffd166"/>`;}
- s+=figure(st.x,200,st.p,st.air||0,st.flip?-1:1);
+ s+=figure(st.x,st.gy||200,st.p,st.air||0,st.flip?-1:1);
  klfig.innerHTML=s;[...klph.children].forEach((b,i)=>{if(i<4)b.setAttribute('aria-pressed',i===phase?'true':'false');});
  document.getElementById('klphase').textContent=on&&phase===1?WALK:PH[phase][1];
  const lb=klph.children[2];lb.disabled=on;lb.title=on?'Not needed: the bridge carries you, so there is no landing':'';lb.setAttribute('aria-label',on?'Land (not needed with the bridge)':'Land');
