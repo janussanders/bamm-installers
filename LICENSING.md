@@ -12,7 +12,6 @@ This repository holds two kinds of public material, plus links to software that 
 
 - **Names and logos.** "BAMM", "B.A.M.M!", "B.A.M.M! SERVICES INC." and their logos identify the company. Neither license grants trademark rights. You may name us truthfully when you give credit; you may not use our names or logos in a way that suggests we made, sponsor or endorse your work.
 - **Other people's work.** Quotations, definitions, figures and references from other authors (for example Nora Bateson, Thomas Bäck, Ray Kurzweil and Sandeep Swadia, as cited in the white paper) stay under their owners' terms. They appear here as citations and are not relicensed.
-- **Personal images.** Photographs of people, and the author's whiteboard photographs, are included for the white paper; reuse them only within the white paper as a whole.
 
 ## No warranty
 
