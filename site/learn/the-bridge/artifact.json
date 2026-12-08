@@ -1,13 +1,13 @@
 {
   "id": "the-bridge",
-  "version": 1,
+  "version": 2,
   "title": "The Bridge: a theory for ethical agentic collaboration",
-  "summary": "Explore the know-ledge, the five stages of learning, and how a person and an AI agent build trust. By Janus Hughes, B.A.M.M! SERVICES INC.",
+  "summary": "Explore the know-ledge, the five stages of learning, the reality distortion field, and how a person and an AI agent build trust. By Janus Hughes, B.A.M.M! SERVICES INC.",
   "track": "use",
   "kind": "interactive",
   "status": "published",
   "approvedBy": "Janus Hughes",
-  "approvedAt": "2026-12-06",
+  "approvedAt": "2026-12-08",
   "sources": [
     {
       "claim": "The author's words, from his recordings and whiteboards"
@@ -20,7 +20,10 @@
     },
     {
       "claim": "Sync scores from the first trial, 6 December 2026"
+    },
+    {
+      "claim": "Eigenvector centrality and the influence field: an illustration with example values (σ 0.28, ℓ 0.9, β 3)"
     }
   ],
-  "url": "https://janussanders.github.io/bamm-installers/learn/the-bridge/v1/"
+  "url": "https://janussanders.github.io/bamm-installers/learn/the-bridge/v2/"
 }
