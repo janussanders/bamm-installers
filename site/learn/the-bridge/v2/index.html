@@ -194,6 +194,7 @@ html{scroll-padding-top:72px}
   <p>Before each answer the agent sealed a prediction of what the author would say. The author scored it from 1 (“not me”) to 5 (“I’d say that”). The bar is 4.0 two rounds in a row, with applied answers agreed and a useful teach-back. Rounds 2 and 3 met it. First trial: 6 December 2026, one person, one agent.</p>
   <div class="card"><div class="fig"><svg id="syncfig" role="img" aria-label="Average prediction score by round: 4.0, 4.5, 5.0, against a bar of 4.0"></svg></div></div>
   <p class="muted" style="margin-top:10px">The agent’s biggest lesson: the author answers the question beneath the question. Four of seven times he began, in effect, “It’s not about that.”</p>
+  <p class="muted">Trust keeps being measured after the trial. On 8 December 2026 the reality distortion field below was kept exactly as the agent first built it from one sentence: the author’s picture, read right the first time.</p>
 </div></section>
 
 <style>
@@ -223,6 +224,7 @@ html{scroll-padding-top:72px}
     <div class="bar"><span>Outcome 1, with context</span><div class="track"><div class="fill" id="b1"></div></div><span class="num" id="n1"></span></div>
   </div>
   <p class="muted" style="margin-top:12px">A model of how people decide, not a claim that culture is subatomic. Example values: ψ₀ = ψ₁ = 1/√2.</p>
+  <p style="margin-top:6px">The same α drives the reality distortion field below: its strength is the field’s <strong>learning rate</strong>, and its phase decides whose influence the context amplifies.</p>
 </div></section>
 
 <style>
@@ -240,6 +242,8 @@ html{scroll-padding-top:72px}
 <section class="band" id="field"><div class="wrap">
   <h2>The reality distortion field: how influence bends the landscape</h2>
   <p>Influence works like gravity. Each person bends the field around them in proportion to their influence, like a weight on a stretched sheet. Influence then flows downhill: a connection carries more toward whoever sits lower in the field. Who ends up holding it, once it keeps flowing, is their <em>eigenvector centrality</em>.</p>
+  <p><strong>Context sets the learning rate.</strong> The α you set in Context Matters above works here twice. Its strength |α| is the learning rate: how far the field and the centrality move toward their new balance at each step. Its phase picks who the context favours. Each person has their own stance (a phase φᵢ); context in phase with them amplifies their influence, out of phase dampens it, by the same interference as above. With α = 0, nothing is learned and the field holds still.</p>
+  <p class="card" id="mfctx" style="margin:0 0 14px;padding:12px 14px"></p>
   <p>Pick a person and move their influence up and down. Watch the field deepen, the shares shift, and the gold marker, the centre of influence, slide with it. Below zero, the field rises into a hill that pushes influence away. Drag the picture sideways to turn it.</p>
   <div class="who" role="group" aria-label="Choose a person" id="who"></div>
   <div class="mfrow"><label for="mass">Influence of <strong id="mfname"></strong></label><span class="muted" id="mfv"></span></div>
@@ -248,8 +252,8 @@ html{scroll-padding-top:72px}
   <div class="mf"><canvas id="mfc" role="img" aria-label="A three-dimensional field bent by each person's influence, with people as points on it sized by eigenvector centrality"></canvas><span class="mfhint">Drag to turn</span></div>
   <p id="mflive" aria-live="polite" style="margin-top:12px;font-weight:700"></p>
   <div class="bars" id="mfbars"></div>
-  <div class="eq" style="margin-top:14px">z(x) = −Σᵢ mᵢ·exp(−|x − xᵢ|² / 2σ²)<br>Aᵢⱼ = exp(−dᵢⱼ² / ℓ²)·exp(β·(zⱼ − zᵢ))<br>A·c = λ·c</div>
-  <p class="muted" style="margin-top:12px">mᵢ is a person’s influence, z the height of the field, dᵢⱼ the distance between two people, and c the eigenvector centrality (shown as shares that add to 100 percent). An illustration with example values (σ = 0.28, ℓ = 0.9, β = 3), not a measurement of anyone. Cultural Quantum Theory names eigenvector centrality as the measure of a person’s reach; the gravitational picture is the author’s.</p>
+  <div class="eq" style="margin-top:14px">gᵢ = |ψ + α·e^(−iφᵢ)|² / (|ψ|² + |α|²)<br>μᵢ ← μᵢ + |α|·(gᵢ·mᵢ − μᵢ)<br>z(x) = −Σᵢ μᵢ·exp(−|x − xᵢ|² / 2σ²)<br>Aᵢⱼ = exp(−dᵢⱼ² / ℓ²)·exp(β·(zⱼ − zᵢ))<br>c ← (1 − |α|)·c + |α|·A·c / ‖A·c‖   → A·c = λ·c</div>
+  <p class="muted" style="margin-top:12px">mᵢ is the influence you set for a person, gᵢ the context’s gain for them (an average of 1 across stances), μᵢ the influence the field has learned so far, z the height of the field, dᵢⱼ the distance between two people, and c the eigenvector centrality (shown as shares that add to 100 percent). An illustration with example values (σ = 0.28, ℓ = 0.9, β = 3), not a measurement of anyone. Cultural Quantum Theory names eigenvector centrality as the measure of a person’s reach; the gravitational picture is the author’s.</p>
 </div></section>
 
 <section class="band" id="share" style="border-top:1px solid var(--line)"><div class="wrap">
@@ -438,16 +442,33 @@ pickLayer(4);
 const PEOPLE=[['You',-.32,-.08],['Agent',.12,.34],['Mentor',.5,-.36],['Family',-.66,.42],['Friend',-.12,-.64],['Coworker',.72,.24],['Neighbor',-.72,-.46],['Community',.22,.78]];
 const M0=.25,SIG=.28,ELL=.9,BETA=3;let mass=PEOPLE.map(()=>M0),sel=2,yaw=-.55,tilt=1.0,breathing=false,bt0=0,trail=[],lastTop=-1;
 const mfc=document.getElementById('mfc'),ctx=mfc.getContext('2d'),massIn=document.getElementById('mass'),who=document.getElementById('who');
-const zAt=(x,y)=>{let z=0;PEOPLE.forEach((p,i)=>{const dx=x-p[1],dy=y-p[2];z-=mass[i]*Math.exp(-(dx*dx+dy*dy)/(2*SIG*SIG));});return z;};
-function centrality(){const n=PEOPLE.length,z=PEOPLE.map(p=>zAt(p[1],p[2])),A=[];
+const STANCE=PEOPLE.map((_,i)=>i*Math.PI/4);let mu=mass.slice(),cvec=PEOPLE.map(()=>1/PEOPLE.length);
+const zAt=(x,y)=>{let z=0;PEOPLE.forEach((p,i)=>{const dx=x-p[1],dy=y-p[2];z-=mu[i]*Math.exp(-(dx*dx+dy*dy)/(2*SIG*SIG));});return z;};
+// Context from Context Matters: |α| is the learning rate; the phase sets each person's gain by interference.
+function ctxNow(){const a=+mag.value,th=(+ph.value)*Math.PI/180,p=Math.SQRT1_2;
+ return {a,deg:+ph.value,g:STANCE.map(f=>{const re=p+a*Math.cos(th-f),im=a*Math.sin(th-f);return (re*re+im*im)/(.5+a*a);})};}
+function matA(){const n=PEOPLE.length,z=PEOPLE.map(p=>zAt(p[1],p[2])),A=[];
  for(let i=0;i<n;i++){A.push([]);for(let j=0;j<n;j++){if(i===j){A[i].push(0);continue;}const dx=PEOPLE[i][1]-PEOPLE[j][1],dy=PEOPLE[i][2]-PEOPLE[j][2];
-  A[i].push(Math.exp(-(dx*dx+dy*dy)/(ELL*ELL))*Math.exp(BETA*(z[j]-z[i])));}}
- let c=new Array(n).fill(1/n);for(let k=0;k<200;k++){const nc=c.map((_,i)=>A[i].reduce((s,a,j)=>s+a*c[j],0)),t=nc.reduce((a,b)=>a+b,0);c=nc.map(v=>v/t);}
- return {c,z};}
+  A[i].push(Math.exp(-(dx*dx+dy*dy)/(ELL*ELL))*Math.exp(BETA*(z[j]-z[i])));}}return {A,z};}
+const mul=(A,c)=>{const nc=c.map((_,i)=>A[i].reduce((s,a,j)=>s+a*c[j],0)),t=nc.reduce((a,b)=>a+b,0);return nc.map(v=>v/t);};
+// One learning step at rate |α|: the field moves toward the context-weighted influence, the centrality toward the field's eigenvector.
+function learn(){const {a,g}=ctxNow();let d=0;
+ mu=mu.map((m,i)=>{const nm=m+a*(g[i]*mass[i]-m);d=Math.max(d,Math.abs(nm-m));return nm;});
+ const {A}=matA(),tgt=mul(A,cvec);cvec=cvec.map((v,i)=>{const nv=(1-a)*v+a*tgt[i];d=Math.max(d,Math.abs(nv-v));return nv;});return d;}
+function settle(){const {g}=ctxNow();mu=mass.map((m,i)=>g[i]*m);cvec=PEOPLE.map(()=>1/PEOPLE.length);const {A}=matA();for(let k=0;k<200;k++)cvec=mul(A,cvec);}
+let learning=false,lastStep=0;
+function kick(){if(learning)return;learning=true;lastStep=0;showCtx();requestAnimationFrame(tick);}
+function tick(ts){if(!learning)return;if(ts-lastStep>=110){lastStep=ts;const a=+mag.value,d=a>0?learn():0;drawField();
+  if(!breathing&&(a===0||d<2e-4)){learning=false;showCtx();return;}}requestAnimationFrame(tick);}
+function showCtx(){const {a,deg,g}=ctxNow(),el=document.getElementById('mfctx');
+ if(a===0){el.textContent='Context from above: |α| = 0, so the learning rate is zero. The field holds still. Raise the strength of context in Context Matters to let it learn.';return;}
+ const best=g.indexOf(Math.max(...g)),worst=g.indexOf(Math.min(...g));
+ el.textContent=`Context from above: learning rate |α| = ${a.toFixed(2)}, phase ${deg}°. It amplifies ${PEOPLE[best][0]} (×${g[best].toFixed(2)}) and dampens ${PEOPLE[worst][0]} (×${g[worst].toFixed(2)}).`+(learning?' Learning…':'');}
 PEOPLE.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p[0];b.addEventListener('click',()=>{sel=i;base=mass[sel];syncSel();drawField();});who.appendChild(b);});
 function syncSel(){[...who.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===sel?'true':'false'));document.getElementById('mfname').textContent=PEOPLE[sel][0];massIn.value=mass[sel];showMass();}
 function showMass(){const m=mass[sel];document.getElementById('mfv').textContent=(m>=0?'+':'')+m.toFixed(2)+(m<0?' (a hill: pushes influence away)':m>.6?' (a deep well)':'');}
-massIn.addEventListener('input',()=>{mass[sel]=+massIn.value;showMass();drawField();});
+massIn.addEventListener('input',()=>{mass[sel]=+massIn.value;showMass();kick();});
+mag.addEventListener('input',()=>{showCtx();kick();});ph.addEventListener('input',()=>{showCtx();kick();});
 function drawField(){const dpr=Math.min(2,window.devicePixelRatio||1),W=mfc.clientWidth||600,H=Math.max(300,Math.round(W*.66));
  if(mfc.width!==Math.round(W*dpr)||mfc.height!==Math.round(H*dpr)){mfc.width=Math.round(W*dpr);mfc.height=Math.round(H*dpr);mfc.style.height=H+'px';}
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#0f141a';ctx.fillRect(0,0,W,H);
@@ -463,7 +484,7 @@ function drawField(){const dpr=Math.min(2,window.devicePixelRatio||1),W=mfc.clie
   let r=29+(255-29)*w,g=74+(209-74)*w,bl=82+(102-82)*w;r+=(138-r)*h;g+=(160-g)*h;bl+=(182-bl)*h;
   ctx.fillStyle=`rgb(${Math.round(r*lit)},${Math.round(g*lit)},${Math.round(bl*lit)})`;ctx.strokeStyle='rgba(232,237,242,.10)';ctx.lineWidth=.6;
   ctx.beginPath();ctx.moveTo(a.p[0],a.p[1]);ctx.lineTo(b.p[0],b.p[1]);ctx.lineTo(c.p[0],c.p[1]);ctx.lineTo(d.p[0],d.p[1]);ctx.closePath();ctx.fill();ctx.stroke();});
- const {c,z}=centrality(),top=c.indexOf(Math.max(...c));
+ const c=cvec,z=PEOPLE.map(p=>zAt(p[1],p[2])),top=c.indexOf(Math.max(...c)),gn=ctxNow().g;
  let mx=0,my=0;c.forEach((v,i)=>{mx+=v*PEOPLE[i][1];my+=v*PEOPLE[i][2];});
  const last=trail[trail.length-1];if(!last||Math.hypot(last[0]-mx,last[1]-my)>.002){trail.push([mx,my]);if(trail.length>90)trail.shift();}
  ctx.strokeStyle='rgba(255,209,102,.55)';ctx.lineWidth=2;ctx.beginPath();trail.forEach(([x,y],k)=>{const p=proj(x,y,zAt(x,y)+.02);k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});ctx.stroke();
@@ -473,7 +494,7 @@ function drawField(){const dpr=Math.min(2,window.devicePixelRatio||1),W=mfc.clie
   if(i===sel){ctx.lineWidth=3;ctx.strokeStyle='#e8edf2';ctx.stroke();}
   ctx.font='600 13px -apple-system,Segoe UI,Roboto,Arial,sans-serif';ctx.textAlign='center';ctx.fillStyle='#e8edf2';ctx.fillText(PEOPLE[i][0]+' '+Math.round(c[i]*100)+'%',p[0],p[1]-r*1.6-6);});
   const bars=document.getElementById('mfbars');bars.textContent='';
- PEOPLE.map((p,i)=>[p[0],c[i]]).sort((a,b)=>b[1]-a[1]).forEach(([nm,v])=>{const row=document.createElement('div');row.className='bar';
+ PEOPLE.map((p,i)=>[p[0]+' ×'+gn[i].toFixed(1),c[i]]).sort((a,b)=>b[1]-a[1]).forEach(([nm,v])=>{const row=document.createElement('div');row.className='bar';
   const a=document.createElement('span');a.textContent=nm;const tr=document.createElement('div');tr.className='track';const f=document.createElement('div');f.className='fill';f.style.width=(v/Math.max(...c)*100).toFixed(1)+'%';tr.appendChild(f);
   const nmb=document.createElement('span');nmb.className='num';nmb.textContent=Math.round(v*100)+'%';row.append(a,tr,nmb);bars.appendChild(row);});
  if(top!==lastTop||!breathing){document.getElementById('mflive').textContent='Most central: '+PEOPLE[top][0]+', holding '+Math.round(c[top]*100)+'% of the influence.';lastTop=top;}}
@@ -486,10 +507,10 @@ addEventListener('pointerup',e=>{if(drag&&!drag[4]){const R=mfc.getBoundingClien
  if(best>=0){sel=best;syncSel();drawField();}}drag=null;});
 const brb=document.getElementById('breathe');let base=mass[sel];
 brb.addEventListener('click',()=>{breathing=!breathing;brb.setAttribute('aria-pressed',breathing);brb.textContent=breathing?'Hold still':'Let it breathe';
- if(breathing){base=mass[sel];bt0=performance.now();(function b(ts){if(!breathing)return;mass[sel]=Math.max(-.6,Math.min(1.2,base+.55*Math.sin((ts-bt0)/900)));massIn.value=mass[sel];showMass();drawField();requestAnimationFrame(b);})(bt0);}
- else{showMass();drawField();}});
-document.getElementById('mfreset').addEventListener('click',()=>{breathing=false;brb.setAttribute('aria-pressed','false');brb.textContent='Let it breathe';mass=PEOPLE.map(()=>M0);trail=[];yaw=-.55;tilt=1.0;syncSel();drawField();});
-new ResizeObserver(()=>drawField()).observe(mfc);syncSel();drawField();
+ if(breathing){base=mass[sel];bt0=performance.now();(function b(ts){if(!breathing)return;mass[sel]=Math.max(-.6,Math.min(1.2,base+.55*Math.sin((ts-bt0)/900)));massIn.value=mass[sel];showMass();requestAnimationFrame(b);})(bt0);kick();}
+ else{showMass();showCtx();}});
+document.getElementById('mfreset').addEventListener('click',()=>{breathing=false;brb.setAttribute('aria-pressed','false');brb.textContent='Let it breathe';mass=PEOPLE.map(()=>M0);trail=[];yaw=-.55;tilt=1.0;settle();syncSel();showCtx();drawField();});
+settle();new ResizeObserver(()=>drawField()).observe(mfc);syncSel();showCtx();drawField();
 
 document.getElementById('copy').addEventListener('click',async()=>{const out=document.getElementById('copied');
  try{await navigator.clipboard.writeText(location.href.split('#')[0]);out.textContent='Copied.';}catch(e){out.textContent='Copy this address from your browser: '+location.href.split('#')[0];}});
