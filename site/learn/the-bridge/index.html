@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="bamm-artifact" content="the-bridge@2">
+<meta name="bamm-artifact" content="the-bridge@3">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://janussanders.github.io/bamm-installers/learn/the-bridge/v2/">
-<meta property="og:image" content="https://janussanders.github.io/bamm-installers/learn/the-bridge/v2/media/og.png">
+<meta property="og:url" content="https://janussanders.github.io/bamm-installers/learn/the-bridge/v3/">
+<meta property="og:image" content="https://janussanders.github.io/bamm-installers/learn/the-bridge/v3/media/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <title>The Bridge · Symmathesy</title>
+<meta name="claude:search" content="An interactive companion to The Bridge, a paper on ethical collaboration between a person and an AI agent. Readers step through five stages of learning, send a stick figure across a gap, tap the layers of a hierarchy, see prediction scores from a first trial, and turn a 3D field bent by each person's influence. A hands-on explainer with equations and example values.">
 <meta name="description" content="An interactive companion to The Bridge: V.O.I.C.E., Symmathesy, H.I.L.S. and Cultural Quantum Theory. A theory for ethical agentic collaboration.">
 <meta property="og:title" content="The Bridge: a theory for ethical agentic collaboration">
 <meta property="og:description" content="Learning together, measured. By Janus Hughes, B.A.M.M! SERVICES INC.">
@@ -94,7 +95,7 @@ html{scroll-padding-top:72px}
 </header>
 
 <nav class="scroll" aria-label="Sections">
-  <a href="#bridge">The bridge</a><a href="#symmathesy">Symmathesy</a><a href="#know-ledge">The know-ledge</a><a href="#hierarchy">Hierarchy</a><a href="#contract">The contract</a><a href="#ladder">V.O.I.C.E. + S</a><a href="#sync">Measuring trust</a><a href="#maths">Context matters</a><a href="#field">The field</a><a href="#share">Share</a>
+  <a href="#bridge">The bridge</a><a href="#symmathesy">Symmathesy</a><a href="#know-ledge">The know-ledge</a><a href="#hierarchy">Hierarchy</a><a href="#contract">The contract</a><a href="#ladder">V.O.I.C.E. + S</a><a href="#sync">Sealed predictions</a><a href="#maths">Context matters</a><a href="#field">The field</a><a href="#share">Share</a>
 </nav>
 
 <section class="band" id="symmathesy"><div class="wrap">
@@ -127,7 +128,7 @@ html{scroll-padding-top:72px}
   <input type="range" id="gap" min="80" max="420" step="5" value="200" aria-describedby="gapv">
   <label class="toggle"><input type="checkbox" id="klbridge"> Build the bridge (scaffolding tuned to the person)</label>
   <div class="card" style="margin-top:10px"><div class="label muted">Chance of crossing without a fall, R = e^(−t / MTBF)</div><div class="big" id="rval"></div><p class="muted" id="rnote" style="margin:4px 0 0"></p></div>
-  <p class="muted" style="margin-top:10px">Example values: MTBF 2 without a bridge, 6 with one. A reading of the author’s whiteboard, for him to confirm.</p>
+  <p class="muted" style="margin-top:10px">Example values: MTBF 2 without a bridge, 6 with one. A reading of the author’s whiteboard, confirmed by him.</p>
 </div></section>
 
 <style>
@@ -191,11 +192,12 @@ html{scroll-padding-top:72px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 </style>
 <section class="band" id="sync"><div class="wrap">
-  <h2>Trust rose from 4.0 to 5.0 in three rounds</h2>
-  <p>Before each answer the agent sealed a prediction of what the author would say. The author scored it from 1 (“not me”) to 5 (“I’d say that”). The bar is 4.0 two rounds in a row, with applied answers agreed and a useful teach-back. Rounds 2 and 3 met it. First trial: 6 December 2026, one person, one agent.</p>
-  <div class="card"><div class="fig"><svg id="syncfig" role="img" aria-label="Average prediction score by round: 4.0, 4.5, 5.0, against a bar of 4.0"></svg></div></div>
+  <h2>How well can an agent predict a person?</h2>
+  <p>Before each answer the agent sealed a prediction of what the author would say. The author scored it from 1 (“not me”) to 5 (“I’d say that”). The averages were 4.0, 4.5 and 5.0. This measures <strong>predictive alignment</strong>: how well the agent anticipates the person. It is one condition for trust, not trust itself.</p>
+  <div class="card"><div class="fig"><svg id="syncfig" role="img" aria-label="Average prediction score by round: 4.0, 4.5, 5.0, against the prediction part of the bar, 4.0"></svg></div></div>
   <p class="muted" style="margin-top:10px">The agent’s biggest lesson: the author answers the question beneath the question. Four of seven times he began, in effect, “It’s not about that.”</p>
-  <p class="muted">Trust keeps being measured after the trial. On 8 December 2026 the reality distortion field below was kept exactly as the agent first built it from one sentence: the author’s picture, read right the first time.</p>
+  <p><strong>Whether the bar was met depends on how agreement is counted.</strong> The bar needs two rounds in a row averaging at least 4.0, at least 80 percent of applied answers agreed, and a useful teach-back. If “mostly agree” counts as agreement, rounds 2 and 3 met it. If only “agree” counts, each had 1 of 2 and no round met it.</p>
+  <p class="muted">First trial, 6 December 2026: one person, one agent, one day. The author gave all seven ratings in one sitting after the last recording, and the counting rule was recorded with them. With seven scores, the rise is not evidence of a trend. In the next trial, someone other than the author will score.</p>
 </div></section>
 
 <style>
@@ -225,7 +227,7 @@ html{scroll-padding-top:72px}
     <div class="bar"><span>Outcome 1, with context</span><div class="track"><div class="fill" id="b1"></div></div><span class="num" id="n1"></span></div>
   </div>
   <p class="muted" style="margin-top:12px">A model of how people decide, not a claim that culture is subatomic. Example values: ψ₀ = ψ₁ = 1/√2.</p>
-  <p style="margin-top:6px">The same α drives the reality distortion field below: its strength is the field’s <strong>learning rate</strong>, and its phase decides whose influence the context amplifies.</p>
+  <p style="margin-top:6px">The same α drives the reality distortion field below: its strength is the field’s <strong>learning rate</strong> (an assumption of this model), and its phase decides whose influence the context amplifies.</p>
 </div></section>
 
 <style>
@@ -243,7 +245,7 @@ html{scroll-padding-top:72px}
 <section class="band" id="field"><div class="wrap">
   <h2>The reality distortion field: how influence bends the landscape</h2>
   <p>Influence works like gravity. Each person bends the field around them in proportion to their influence, like a weight on a stretched sheet. Influence then flows downhill: a connection carries more toward whoever sits lower in the field. Who ends up holding it, once it keeps flowing, is their <em>eigenvector centrality</em>.</p>
-  <p><strong>Context sets the learning rate.</strong> The α you set in Context Matters above works here twice. Its strength |α| is the learning rate: how far the field and the centrality move toward their new balance at each step. Its phase picks who the context favours. Each person has their own stance (a phase φᵢ); context in phase with them amplifies their influence, out of phase dampens it, by the same interference as above. With α = 0, nothing is learned and the field holds still.</p>
+  <p><strong>Here, context sets the learning rate.</strong> That link is the author’s proposal and an assumption of the model, not a finding. The α you set in Context Matters above works here twice. Its strength |α| is the learning rate: how far the field and the centrality move toward their new balance at each step. Its phase picks who the context favours. Each person has their own stance (a phase φᵢ); context in phase with them amplifies their influence, out of phase dampens it, by the same interference as above. With α = 0, nothing is learned and the field holds still. The rate sets how fast the field settles. Where it settles depends on each person’s influence, their place, and whom the context favours.</p>
   <p class="card" id="mfctx" style="margin:0 0 14px;padding:12px 14px"></p>
   <p>Pick a person and move their influence up and down. Watch the field deepen, the shares shift, and the gold marker, the centre of influence, slide with it. Below zero, the field rises into a hill that pushes influence away. Drag the picture sideways to turn it.</p>
   <div class="who" role="group" aria-label="Choose a person" id="who"></div>
@@ -261,10 +263,10 @@ html{scroll-padding-top:72px}
   <h2>Pass it on</h2>
   <p>This page grows with the theory. Share a link to any section: each heading above has its own address.</p>
   <p><button type="button" id="copy">Copy link to this page</button> <span id="copied" class="muted" aria-live="polite"></span></p>
-  <p class="muted">Janus Hughes (formerly Sanders), with Sandeep Swadia, after Nora Bateson; drafted with Claude Opus 5.5. © 2026 B.A.M.M! SERVICES INC. Incorporates Cultural Quantum Theory, © 2024 Janus Innovations LLC.</p>
+  <p class="muted">By Janus Hughes (formerly Sanders), made with Claude Opus 5.5. Collaborator: Kimberly Hughes, CEO, B.A.M.M! SERVICES INC. © 2026 B.A.M.M! SERVICES INC. Incorporates Cultural Quantum Theory, © 2024 Janus Innovations LLC.</p>
   <p><a href="The_Bridge_white_paper.pdf" target="_blank" rel="noopener" style="color:var(--sun-ink);font-weight:700">Read the white paper (PDF) →</a></p>
   <p><a href="The_Bridge_academic_preprint.pdf" target="_blank" rel="noopener" style="color:var(--sun-ink);font-weight:700">Read the academic paper (PDF) →</a></p>
-  <p><a href="https://store.bammservice.com/?utm_source=learn&amp;utm_medium=learn&amp;utm_campaign=the-bridge%402" target="_top" rel="noopener" style="color:var(--sun-ink);font-weight:700">Visit the BAMM store →</a></p>
+  <p><a href="https://store.bammservice.com/?utm_source=learn&amp;utm_medium=learn&amp;utm_campaign=the-bridge%403" target="_top" rel="noopener" style="color:var(--sun-ink);font-weight:700">Visit the BAMM store →</a></p>
   <p style="font-size:22px;font-weight:800">You’re not alone. We get you.</p>
 </div></section>
 
