@@ -1,6 +1,6 @@
 {
   "id": "the-bridge-practice",
-  "version": 6,
+  "version": 7,
   "title": "The Bridge Practice Room",
   "summary": "Practise the mathematics of The Bridge one equation at a time: tap each symbol, move the numbers and say it back. By Janus Hughes, B.A.M.M! SERVICES INC.",
   "track": "use",
@@ -10,7 +10,7 @@
   "approvedAt": "2026-12-10",
   "sources": [
     {
-      "claim": "The Bridge, academic preprint, version 3, DOI 10.5281/zenodo.25022701"
+      "claim": "The Bridge, academic preprint, version 4, DOI (all versions) 10.5281/zenodo.25022701"
     },
     {
       "claim": "The Bridge white paper, fifth revision (9 December 2026)"
@@ -22,7 +22,7 @@
       "claim": "All numbers on the page are illustrative example values"
     },
     {
-      "claim": "Room 10 (ethical separation, ownership ratio Ω) is a proposal under test: not in the paper, untested, drafted with an AI agent on 10 December 2026"
+      "claim": "Room 10 (ethical separation, ownership ratio Ω) is in version 4 of the academic preprint as an untested proposal, drafted with an AI agent on 10 December 2026"
     }
   ],
   "url": "https://janussanders.github.io/bamm-installers/learn/the-bridge-practice/"

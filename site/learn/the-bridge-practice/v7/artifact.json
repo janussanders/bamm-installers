@@ -1,0 +1,29 @@
+{
+  "id": "the-bridge-practice",
+  "version": 7,
+  "title": "The Bridge Practice Room",
+  "summary": "Practise the mathematics of The Bridge one equation at a time: tap each symbol, move the numbers and say it back. By Janus Hughes, B.A.M.M! SERVICES INC.",
+  "track": "use",
+  "kind": "interactive",
+  "status": "published",
+  "approvedBy": "Janus Hughes",
+  "approvedAt": "2026-12-10",
+  "sources": [
+    {
+      "claim": "The Bridge, academic preprint, version 4, DOI (all versions) 10.5281/zenodo.25022701"
+    },
+    {
+      "claim": "The Bridge white paper, fifth revision (9 December 2026)"
+    },
+    {
+      "claim": "Eigenvector centrality: Bonacich (1972); quantum models of cognition: Busemeyer and Bruza (2012)"
+    },
+    {
+      "claim": "All numbers on the page are illustrative example values"
+    },
+    {
+      "claim": "Room 10 (ethical separation, ownership ratio Ω) is in version 4 of the academic preprint as an untested proposal, drafted with an AI agent on 10 December 2026"
+    }
+  ],
+  "url": "https://janussanders.github.io/bamm-installers/learn/the-bridge-practice/"
+}
