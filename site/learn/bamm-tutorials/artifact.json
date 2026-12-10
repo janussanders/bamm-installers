@@ -1,0 +1,23 @@
+{
+  "id": "bamm-tutorials",
+  "version": 1,
+  "title": "B.A.M.M! Software Tutorials (coming soon!)",
+  "summary": "How to download B.A.M.M! Free, install it and run it, with an AI agent to help. Free and Premium.",
+  "track": "setup",
+  "kind": "page",
+  "status": "published",
+  "approvedBy": "Janus Hughes",
+  "approvedAt": "2026-12-09",
+  "sources": [
+    {
+      "claim": "B.A.M.M! Free download, privacy-first desktop app, records stay on your device: store.bammservice.com"
+    },
+    {
+      "claim": "Mac and Windows installers: bamm-installers releases"
+    },
+    {
+      "claim": "Tutorials and agentic support are announced as coming soon, at the author's direction"
+    }
+  ],
+  "url": "https://janussanders.github.io/bamm-installers/learn/bamm-tutorials/"
+}
