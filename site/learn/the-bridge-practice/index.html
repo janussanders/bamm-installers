@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
-<meta name="bamm-artifact" content="the-bridge-practice@1">
+<meta name="bamm-artifact" content="the-bridge-practice@2">
 <title>The Bridge Practice Room</title>
 <meta name="claude:search" content="A practice room for the mathematics of The Bridge paper. Nine rooms, one per equation: tap each symbol, hear it said aloud, read it at five levels from everyday words to engineering, move sliders to see the numbers, and explain it back to Claude for feedback.">
 <style>
@@ -108,6 +108,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
     <button type="button" id="clear">Start this room over</button>
   </div>
   <p class="muted" id="status" role="status"></p>
+  <textarea id="manual" aria-label="Text to copy" readonly hidden></textarea>
 </section>
 
 <section class="card">
@@ -380,7 +381,7 @@ function show(i){
  r.sliders.forEach(([k,label,min,max,step,val])=>{values[k]=val;const l=document.createElement('label');l.className='slide';const s=document.createElement('span');const inp=document.createElement('input');
   Object.assign(inp,{type:'range',id:'s-'+k,min,max,step,value:val});const text=()=>s.textContent=`${label}: ${values[k]}`;
   inp.oninput=()=>{values[k]=+inp.value;text();draw();};text();l.append(s,inp);box.appendChild(l);});
- draw();$('try').textContent=r.try;$('ask').textContent=r.ask;$('attempt').value='';$('status').textContent='';
+ draw();$('try').textContent=r.try;$('ask').textContent=r.ask;$('attempt').value='';$('status').textContent='';$('manual').hidden=true;
  $('hard').open=false;$('hardq').textContent=r.hard[0];$('harda').textContent=r.hard[1];$('next').textContent=r.next;
  $('prev').disabled=i===0;$('fwd').disabled=i===ROOMS.length-1;
  setLevel(level);drawLog();navMarks();
@@ -429,7 +430,7 @@ async function send(){
 }
 $('send').onclick=send;
 $('copy').onclick=async()=>{const r=ROOMS[room],t=`${brief()}\n\nMy explanation: ${$('attempt').value.trim()||'(not written yet, please start us off)'}`;
- try{await navigator.clipboard.writeText(t);$('status').textContent='Copied. Paste it into a chat with an AI agent.';}catch{$('attempt').value=t;$('attempt').select();$('status').textContent='Select and copy the text above.';}};
+ try{await navigator.clipboard.writeText(t);$('status').textContent='Copied. Paste it into a chat with an AI agent.';}catch{const m=$('manual');m.value=t;m.hidden=false;m.select();$('status').textContent='Copy the selected text below.';}};
 $('landed').onclick=()=>{const d=store.get('landed',{}),id=ROOMS[room].id;d[id]=!d[id];store.set('landed',d);navMarks();};
 $('clear').onclick=()=>{busy?.abort();store.set('log:'+ROOMS[room].id,[]);drawLog();$('attempt').value='';};
 $('prev').onclick=()=>go(room-1);$('fwd').onclick=()=>go(room+1);
