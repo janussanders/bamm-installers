@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
+<meta name="bamm-artifact" content="the-bridge-practice@4">
+<title>The Bridge Practice Room</title>
+<meta name="claude:search" content="A practice room for the mathematics of The Bridge paper. Nine rooms, one per equation: tap each symbol, hear it said aloud, read it at five levels from everyday words to engineering, move sliders to see the numbers, and explain it back to Claude for feedback.">
+<style>
+/* Layout: a row of nine rooms; one room at a time, in the order the equations feed each other. */
+:root{color-scheme:dark;--bg:#0e1116;--panel:#161b22;--line:#2b343e;--ink:#e8edf2;--muted:#9aa6b2;--sun:#ffd166;--sunink:#ffd166;--teal:#4cc2b3;
+ --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--math:"STIX Two Math","Cambria Math","STIX Two Text","Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+main{max-width:820px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:30px;line-height:1.15}
+h2{margin:0;font-size:25px;line-height:1.2;text-wrap:balance}
+h3{margin:0 0 10px;font-size:18px}
+p{margin:0;max-width:66ch}
+.muted{color:var(--muted);font-size:14px}
+button,textarea,input{font:inherit;color:inherit}
+button{min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer}
+button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#1a1405;font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--sunink);outline-offset:2px}
+a{color:var(--teal)}
+nav,.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+nav button{font-size:14px}
+nav button.landed::after{content:" ✓";font-weight:800}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.eq{font-family:var(--math);font-size:clamp(20px,4.6vw,29px);line-height:2.3;text-align:center;overflow-x:auto;padding:4px 0}
+.eq sub,.eq sup{font-size:.65em;line-height:0}
+.sym{font-family:var(--math);font-size:inherit;min-height:0;padding:2px 5px;margin:0 1px;border-radius:7px;border:1px dashed var(--teal);background:transparent;line-height:1.35;white-space:nowrap}
+.sym[aria-pressed="true"]{font-weight:400}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.7;margin:0 4px}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 6px}
+.decode{border-left:4px solid var(--sun);padding:4px 0 4px 14px;min-height:5.2em}
+.decode b{display:block}
+.say{font-size:19px}
+ol.pieces{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+label.slide{display:flex;flex-direction:column;font-size:15px}
+input[type=range]{width:100%;height:36px;accent-color:var(--teal)}
+.work{font-family:var(--math);font-size:17px;background:var(--bg);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre;font-variant-numeric:tabular-nums}
+svg{width:100%;height:auto;display:block}
+.bar{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.track{height:16px;background:var(--line);border-radius:8px;overflow:hidden}
+.fill{height:100%;background:var(--teal)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+textarea{width:100%;min-height:96px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);resize:vertical}
+.turn{white-space:pre-wrap;border-radius:10px;padding:10px 12px;max-width:none}
+.turn.me{background:var(--bg)}
+.turn.you{border-left:4px solid var(--teal)}
+details summary{cursor:pointer;font-weight:700;min-height:32px}
+.next{border-left:4px solid var(--teal);padding-left:14px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>The Bridge Practice Room</h1>
+  <p class="muted">The mathematics of The Bridge, one equation at a time, until you can say each one on every bridge level. By Janus Hughes, B.A.M.M! SERVICES INC.</p>
+  <p class="muted">Test the paper in any of its forms: <a href="https://janussanders.github.io/bamm-installers/learn/the-bridge/">interactive</a> · <a href="https://janussanders.github.io/bamm-installers/learn/the-bridge/The_Bridge_white_paper.pdf">white paper</a> · <a href="https://janussanders.github.io/bamm-installers/learn/the-bridge/The_Bridge_academic_preprint.pdf">academic edition</a> (<a href="https://doi.org/10.5281/zenodo.25022701">DOI</a>)</p>
+</header>
+<nav id="nav" aria-label="Rooms"></nav>
+
+<section class="card" aria-live="polite">
+  <h2 id="title"></h2>
+  <p id="question"></p>
+  <div class="eq" id="eq"></div>
+  <div class="decode" id="decode"></div>
+  <div class="row"><span class="say" id="aloud"></span></div>
+  <div class="row"><button type="button" class="hear" id="hearEq" hidden>▶ Hear it</button></div>
+</section>
+
+<section class="card">
+  <h3>Say it on every bridge</h3>
+  <div class="row" id="levels" role="group" aria-label="Bridge level"></div>
+  <p class="muted" id="who"></p>
+  <p class="say" id="speech"></p>
+  <div class="row"><button type="button" class="hear" id="hearLevel" hidden>▶ Hear it</button></div>
+</section>
+
+<section class="card">
+  <h3>How the pieces complement each other</h3>
+  <ol class="pieces" id="pieces"></ol>
+</section>
+
+<section class="card">
+  <h3>Move the numbers</h3>
+  <div id="sliders"></div>
+  <div class="work" id="work"></div>
+  <div id="plot"></div>
+  <p class="muted" id="try"></p>
+</section>
+
+<section class="card">
+  <h3>Your turn: say it back</h3>
+  <p id="ask"></p>
+  <div id="log"></div>
+  <textarea id="attempt" aria-label="Your explanation" placeholder="In your own words, at the bridge level you picked above."></textarea>
+  <div class="row">
+    <button type="button" id="mic" hidden>🎙 Speak</button>
+    <button type="button" id="send" hidden>Send to Claude</button>
+    <button type="button" id="copy">Copy to ask an AI agent</button>
+    <button type="button" id="landed">I've landed this one</button>
+    <button type="button" id="clear">Start this room over</button>
+  </div>
+  <p class="muted" id="status" role="status"></p>
+  <textarea id="manual" aria-label="Text to copy" readonly hidden></textarea>
+</section>
+
+<section class="card">
+  <details id="hard"><summary id="hardq"></summary><p id="harda" style="margin-top:8px"></p></details>
+  <p class="next" id="next"></p>
+  <div class="row"><button type="button" id="prev">← Back</button><button type="button" id="fwd">Next room →</button></div>
+</section>
+<p class="muted">© 2026 B.A.M.M! SERVICES INC. Example values throughout. Your notes stay in your own browser. <a href="https://store.bammservice.com/?utm_source=the-bridge-practice&amp;utm_medium=learn" target="_top">Visit the BAMM store</a></p>
+</main>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const LEVELS=[
+ ['Basic language','To someone who needs help tonight. Care first, no symbols.'],
+ ['Symbols','As a picture or tutorial. One image they can draw.'],
+ ['Thought','Reasoning together. Why it has to be this shape.'],
+ ['Knowledge','Mentoring a colleague. The names of the ideas.'],
+ ['Technology','To an engineer or reviewer. Assumptions and limits.']
+];
+const S=(k,html)=>`<button type="button" class="sym" data-k="${k}" aria-pressed="false">${html}</button>`;
+const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const f2=x=>x.toFixed(2),pc=x=>Math.round(x*100)+'%';
+const PSI=Math.SQRT1_2;
+
+// Three people for the last rooms. Positions are example values.
+const POS=[[0,0],[0.6,0],[0.2,0.55]],NAMES=['Ana','Ben','Cy'];
+const dist2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;
+function field(mu){
+ const z=POS.map(p=>-POS.reduce((s,q,j)=>s+mu[j]*Math.exp(-dist2(p,q)/(2*0.28*0.28)),0));
+ const K=POS.map((p,i)=>POS.map((q,j)=>i===j?0:Math.exp(-dist2(p,q)/(0.9*0.9))));
+ const A=K.map((r,i)=>r.map((k,j)=>k*Math.exp(3*(z[j]-z[i]))));
+ return {z,K,A};
+}
+function iterate(M,steps,eta){let c=[1/3,1/3,1/3];for(let n=0;n<steps;n++){const a=M.map(r=>r.reduce((s,m,j)=>s+m*c[j],0)),t=a[0]+a[1]+a[2];c=c.map((x,i)=>(1-eta)*x+eta*a[i]/t);}return c;}
+
+const ROOMS=[
+{id:'crossing',name:'1 · The crossing',title:'The know-ledge: will they make it across?',
+ question:'There is a gap between knowing and understanding. What is the chance a person crosses it without a fall?',
+ eq:`${S('R','R(t)')} = ${S('e','e')}<sup>−${S('t','t')} / ${S('M','MTBF')}</sup>`,
+ aloud:'“R of t equals e to the minus t over M T B F.”',
+ sym:{R:['R(t), “R of t”','Reliability: the chance of getting across a gap of size t without falling. Always between 0 and 1.'],
+  e:['e, “ee”, about 2.718','The number that appears whenever something shrinks by the same fraction over every equal stretch.'],
+  t:['t','The span of the gap. A shifting landscape makes it longer, and the chance goes down.'],
+  M:['MTBF, “mean time between failures”','How far, on average, someone gets before a fall. A fall means the message didn’t arrive, not that the person failed. A bridge raises it, and the chance goes up.']},
+ say:['The wider the gap, the harder the crossing. A bridge doesn’t shrink the gap. It makes you much less likely to fall.',
+  'Picture two cliffs. Each step across keeps most of your chance, never all of it. A bridge lets you keep more of it at every step.',
+  'Only the ratio matters: how far you have to go against how far you usually get. So there are two ways to help. Shorten the gap, or make the person sturdier on it.',
+  'This is the exponential reliability model from engineering. It assumes a constant failure rate: each stretch is as risky as the last, however far you’ve come.',
+  'R(t) = exp(−t/MTBF), constant hazard 1/MTBF. At t = 3.5, R is 0.17 for MTBF 2 and 0.56 for MTBF 6. The values are illustrative and the model isn’t fitted to learning data.'],
+ pieces:['<b>t over MTBF</b> compares the challenge with the support. It has no units: it counts how many “typical falls” wide the gap is.',
+  '<b>The minus sign</b> makes the chance go down as the gap grows. Without it, wider gaps would be safer.',
+  '<b>e as the base</b> makes the chances multiply: two half-gaps in a row give the same answer as one whole gap.',
+  '<b>At t = 0</b> the answer is 1. No gap, no way to fall.'],
+ sliders:[['t','Size of the gap, t',0,8,0.1,3.5],['m','Bridge strength, MTBF',0.5,10,0.5,2]],
+ run:v=>({work:`t / MTBF = ${v.t.toFixed(1)} / ${v.m.toFixed(1)} = ${f2(v.t/v.m)}\nR = e^(−${f2(v.t/v.m)}) = ${f2(Math.exp(-v.t/v.m))}`,
+  curve:{x:[0,8],y:[0,1],fn:x=>Math.exp(-x/v.m),at:v.t,xl:'gap t',yl:'chance'}}),
+ try:'Set the gap to 3.5, then move MTBF from 2 to 6. That is the paper’s 17% becoming 56%.',
+ ask:'Why does a bridge change MTBF and not t?',
+ hard:['A reviewer asks: why should the risk be constant?','It may not be. The paper states it as an assumption, and it has not been tested on learning. A first crossing may well be riskier at the start than later. So say “a first model”, and say what would test it.'],
+ next:'The bridge helps someone cross. But what do they learn on the way? Room 2: changing your mind when you discover something.'},
+
+{id:'update',name:'2 · Discovery',title:'Updating a belief when you discover something',
+ question:'You have a strategy. You see something new. How much should you now believe in it?',
+ eq:`${S('post','P(S | D, C)')} = ${F(`${S('like','P(D | S, C)')} ${S('prior','P(S | C)')}`,S('ev','P(D | C)'))}`,
+ aloud:'“The probability of S, given D and C, equals the probability of D given S and C, times the probability of S given C, all over the probability of D given C.”',
+ sym:{post:['P(S | D, C), the posterior','How much you believe strategy S after discovering D, in context C. The bar | is read “given”.'],
+  like:['P(D | S, C), the likelihood','If the strategy were right, how expected would this discovery be?'],
+  prior:['P(S | C), the prior','How much you believed the strategy before you looked, in this context.'],
+  ev:['P(D | C), the evidence','How likely the discovery was anyway, right strategy or not.']},
+ say:['You had a hunch. Something happened. If it’s the kind of thing your hunch would expect, and not something that happens all the time anyway, trust your hunch more.',
+  'Draw a hundred little squares. Shade the ones where your idea is right. Now keep only the squares where you saw the clue. How much of what’s left is shaded? That’s your new belief.',
+  'New belief is old belief times how well the idea predicted what happened, compared with how often it happens anyway. A clue that happens either way teaches nothing.',
+  'This is Bayes’ rule, with the context C written into every term. Prior, likelihood and evidence give the posterior.',
+  'Standard Bayes conditioned on C. The paper uses it as a frame for discovery. It does not estimate these probabilities from data.'],
+ pieces:['<b>The prior</b> is where you start. Without it, one clue would erase everything you knew.',
+  '<b>The likelihood</b> rewards ideas that saw it coming.',
+  '<b>Dividing by the evidence</b> discounts clues that were going to happen anyway.',
+  '<b>C everywhere</b> says there is no view from nowhere. The next room asks what C actually does.'],
+ sliders:[['p','Belief before, P(S)',0.01,0.99,0.01,0.5],['a','Clue expected if S is right',0,1,0.01,0.8],['b','Clue expected if S is wrong',0.01,1,0.01,0.3]],
+ run:v=>{const ev=v.a*v.p+v.b*(1-v.p),post=v.a*v.p/ev;return {work:`P(D) = ${f2(v.a)}×${f2(v.p)} + ${f2(v.b)}×${f2(1-v.p)} = ${f2(ev)}\nP(S | D) = ${f2(v.a)}×${f2(v.p)} / ${f2(ev)} = ${f2(post)}`,bars:[['Before',v.p],['After the clue',post]]};},
+ try:'Make the last two sliders equal. Your belief doesn’t move, whatever they are.',
+ ask:'When does a discovery teach you nothing?',
+ hard:['A reviewer asks: where do these numbers come from?','In the paper they don’t come from anywhere yet. The equation describes the shape of good learning. Putting real numbers in would take data about real people’s choices.'],
+ next:'C has been sitting quietly in every term. Room 3: what context does to a choice.'},
+
+{id:'context',name:'3 · Context',title:'Context bends a choice',
+ question:'The same two options feel different in different surroundings. How can mathematics say that?',
+ eq:`${S('P','P<sub>i</sub>')} = ${F(`| ${S('psi','ψ<sub>i</sub>')} + ${S('al','α<sub>i</sub>')} |${S('sq','²')}`,`${S('sum','Σ<sub>j</sub>')} | ψ<sub>j</sub> + α<sub>j</sub> |²`)}`,
+ aloud:'“P i equals the size of psi i plus alpha i, squared, over the sum of that same thing for every option.”',
+ sym:{P:['Pᵢ, “P sub i”','The chance of choosing option i. The little i just names which option.'],
+  psi:['ψ, “psi” (sigh)','The amplitude of an option: your leaning toward it before context. Think of an arrow with a length and a direction.'],
+  al:['α, “alpha”','The context’s arrow. It is added to yours, tip to tail. Same direction makes it longer, opposite makes it shorter.'],
+  sq:['² on | |, “the size, squared”','Turn the arrow’s length into a weight. |ψ + α|² = |ψ|² + |α|² + 2·Re(ψ*α). That last piece is the interference.'],
+  sum:['Σ, “sigma”, the sum','Add the weights of all options, then divide, so the chances total 100%.']},
+ say:['Where you are changes what feels right. Sometimes it backs up what you were leaning toward. Sometimes it pushes against it.',
+  'Draw an arrow for how you lean. Draw a smaller arrow for the room you’re in. Put them end to end. Pointing the same way, longer. Pointing opposite, shorter.',
+  'If context only added on its own, it could only ever help. Because we add arrows first and square afterwards, we get a third term that can be negative. Context can take away.',
+  'This is interference, borrowed from quantum models of cognition. The amplitudes are complex numbers, probability is the squared modulus, and we renormalize.',
+  'Pᵢ = |ψᵢ+αᵢ|² / Σⱼ|ψⱼ+αⱼ|². A formalism for context effects in judgement (Busemeyer and Bruza). No claim that culture is a physical quantum system.'],
+ pieces:['<b>Add first, square second.</b> That order creates the cross term. Square first and the interference disappears.',
+  '<b>The phase</b>, the angle between the arrows, decides whether context helps or hurts.',
+  '<b>The length |α|</b> decides how much.',
+  '<b>The sum underneath</b> keeps the answer a probability. Raising one option has to lower the others.'],
+ sliders:[['a','Strength of context |α|',0,0.7,0.01,0.15],['d','Angle between context and your leaning (°)',0,360,1,36]],
+ run:v=>{const cross=2*PSI*v.a*Math.cos(v.d*Math.PI/180),u=0.5+v.a*v.a+cross,P=u/(u+0.5);return {work:`|ψ|² + |α|² + cross = 0.50 + ${f2(v.a*v.a)} + (${f2(cross)}) = ${f2(u)}\nP₀ = ${f2(u)} / (${f2(u)} + 0.50) = ${pc(P)}`,bars:[['Option 0',P],['Option 1',1-P]]};},
+ try:'Hold the strength still and turn the angle to 180°. The same context now pulls the other way.',
+ ask:'Why can context make an option less likely, when we are adding something?',
+ hard:['A reviewer asks: isn’t “quantum” just a fancy word here?','Say it first: it is mathematics for context-dependent choice, not physics. What it buys you is one term that can be positive or negative.'],
+ next:'Context has a strength, |α|. Room 4 asks what that strength does over time.'},
+
+{id:'pace',name:'4 · Pace',title:'The learning rate: how fast we move',
+ question:'Things don’t change all at once. How far do we move toward a new balance at each step?',
+ eq:`${S('mu','μ<sub>i</sub>')} ${S('arrow','←')} μ<sub>i</sub> + ${S('eta','η')} ( ${S('target','g<sub>i</sub> m<sub>i</sub>')} − μ<sub>i</sub> ) , &nbsp; ${S('couple','η = |α|')}`,
+ aloud:'“Mu i becomes mu i plus eta times the quantity g i m i minus mu i, where eta equals the size of alpha.”',
+ sym:{mu:['μ, “mu” (mew)','The influence the field has learned so far for person i.'],
+  arrow:['←, “becomes”','An update, not an equation. The new value on the left is made from the old value on the right.'],
+  eta:['η, “eta” (ay-ta)','The learning rate, from 0 to 1. The fraction of the remaining distance covered in one step.'],
+  target:['gᵢ mᵢ, “g i, m i”','Where we’re heading: the influence person i brings (m), turned up or down by context (g, next room).'],
+  couple:['η = |α|','The author’s proposal: the strength of context sets the pace. An assumption of the model.']},
+ say:['You don’t have to get there today. Take a piece of the distance that’s left, then another piece. How big a piece depends on how much support is around you.',
+  'You’re walking to a wall. Each step covers a quarter of what’s left. Big steps at first, small ones near the end.',
+  'The part in brackets is the gap between where we are and where we’re going. Eta says how much of that gap to close. With no context, eta is zero and nothing is learned.',
+  'This is exponential smoothing, the same update used in many learning algorithms. The distance left shrinks by a factor of (1 − η) each step.',
+  'μ ← μ + η(gm − μ). It converges to gm for 0 < η ≤ 1. The coupling η = |α| is assumed, not measured. The rate sets how fast, not where.'],
+ pieces:['<b>(g·m − μ)</b> is the gap. When it reaches zero, learning stops because you have arrived.',
+  '<b>η</b> scales the step. At 1 you jump. At 0 you freeze.',
+  '<b>Adding to the old μ</b> means memory: yesterday is kept and adjusted.',
+  '<b>Compare room 1:</b> the distance left shrinks by the same fraction every step, which is the same family of curve as R(t).'],
+ sliders:[['e','Learning rate η',0,1,0.01,0.15],['n','Steps taken',0,60,1,5]],
+ run:v=>{const T=1,s=0.25,fn=n=>T-(T-s)*Math.pow(1-v.e,n);return {work:`start 0.25, heading to 1.00\nafter ${v.n} steps: 1.00 − 0.75 × (1 − ${f2(v.e)})^${v.n} = ${f2(fn(v.n))}`,curve:{x:[0,60],y:[0,1.05],fn,at:v.n,xl:'steps',yl:'learned μ'}};},
+ try:'Try 0.02, 0.15 and 1. All three head to the same place. Only the arrival time changes.',
+ ask:'Does a gentle learning rate change where a community ends up?',
+ hard:['A reviewer asks: why would context strength be the learning rate?','Because the author proposes it, and the paper says so plainly. It is the simplest coupling. Whether stronger context really speeds learning is an open, testable question.'],
+ next:'The target was g times m. Room 5 opens up g: whom does the context favour?'},
+
+{id:'gain',name:'5 · Gain',title:'Whom the context amplifies',
+ question:'The same context lands differently on different people. By how much?',
+ eq:`${S('g','g<sub>i</sub>')} = ${F(`| ${S('psi','ψ')} + ${S('al','α')} ${S('turn','e<sup>−iφ<sub>i</sub></sup>')} |²`,S('norm','|ψ|² + |α|²'))}`,
+ aloud:'“g i equals the size of psi plus alpha e to the minus i phi i, squared, over psi squared plus alpha squared.”',
+ sym:{g:['gᵢ, the gain','A volume knob for person i. 1 means unchanged, above 1 amplified, below 1 dampened.'],
+  psi:['ψ = 1/√2, about 0.71','The same starting arrow for everyone.'],
+  al:['α','The context’s arrow, as in room 3.'],
+  turn:['e<sup>−iφ</sup>, “e to the minus i phi”','A pure turn. It rotates the context’s arrow by this person’s stance φ without changing its length. Careful: this i is the imaginary unit, while the small i on φᵢ means “person i”.'],
+  norm:['|ψ|² + |α|²','What you’d get with no interference at all. Dividing by it leaves only the effect of the angle.']},
+ say:['The same room can lift one person up and quiet another. It depends on where each one is coming from.',
+  'Put everyone in a circle, each facing a different way. A breeze blows from one side. Those facing with it speed up, those facing into it slow down.',
+  'It’s room 3 again, once per person. We rotate the context by each person’s stance, then ask how much louder or quieter they got compared with no interference.',
+  'The gain runs from 1 − ρ to 1 + ρ, where ρ = 2|ψ||α| / (|ψ|² + |α|²). Across evenly spread stances it averages exactly 1: context redistributes, it doesn’t create.',
+  'g ∈ [1−ρ, 1+ρ]. The full 0 to 2 range needs |α| = |ψ|. At |α| = 0.15 the gain lies between 0.59 and 1.41. Stances are illustrative.'],
+ pieces:['<b>The numerator</b> is the interference weight from room 3.',
+  '<b>The turn</b> makes it personal.',
+  '<b>The denominator</b> sets the average to 1, so a gain above 1 for some is matched by below 1 for others.',
+  '<b>g then multiplies m</b>, which is the target in room 4.'],
+ sliders:[['a','Strength of context |α|',0,1,0.01,0.15],['d','Angle between this person and the context (°)',0,360,1,0]],
+ run:v=>{const n=0.5+v.a*v.a,rho=2*PSI*v.a/n,fn=d=>1+rho*Math.cos(d*Math.PI/180);return {work:`ρ = 2 × 0.71 × ${f2(v.a)} / ${f2(n)} = ${f2(rho)}\ng = 1 + ρ·cos(${v.d}°) = ${f2(fn(v.d))}     range ${f2(1-rho)} to ${f2(1+rho)}`,curve:{x:[0,360],y:[0,2],fn,at:v.d,xl:'angle °',yl:'gain'}};},
+ try:'Slide the strength to 0.71. Now context can double someone, or silence them.',
+ ask:'Why does the gain average to 1 across a whole circle of people?',
+ hard:['A reviewer asks: how would you know someone’s stance?','Today you wouldn’t; the paper picks them 45° apart as an example. Estimating them from who joins, stays and brings others is listed as future work.'],
+ next:'Now each person has a learned influence μ. Room 6 turns it into a landscape.'},
+
+{id:'field',name:'6 · Landscape',title:'The field: influence bends the ground',
+ question:'What shape does the ground take around people with influence?',
+ eq:`${S('z','z(x)')} = ${S('neg','−')} ${S('sum','Σ<sub>i</sub>')} ${S('mu','μ<sub>i</sub>')} ${S('bell','exp( − |x − x<sub>i</sub>|² / 2σ² )')}`,
+ aloud:'“z of x equals minus the sum over people of mu i times e to the minus the distance squared over two sigma squared.”',
+ sym:{z:['z(x), “z of x”','The height of the ground at spot x. Lower means more influence nearby.'],
+  neg:['The minus sign','Influence digs a well. It makes the ground go down.'],
+  sum:['Σᵢ','Add up the dent each person makes.'],
+  mu:['μᵢ','How deep person i’s dent is: the influence learned in room 4. If it’s negative, it makes a hill.'],
+  bell:['The bell curve; σ, “sigma”','How the dent fades with distance. σ is how wide it spreads. exp(·) just means e to that power.']},
+ say:['Some people change the ground around them. The closer you stand, the more you feel it.',
+  'A stretched bedsheet with marbles on it. Heavy marbles make deep dips. Roll a small one and it drifts toward the deepest.',
+  'Each person’s dent is deepest where they stand and fades smoothly. Where two are close, their dents add into one bigger valley.',
+  'A weighted sum of Gaussians, with a minus sign so that influence flows downhill.',
+  'z(x) = −Σ μᵢ exp(−|x−xᵢ|²/2σ²), σ = 0.28. The Gaussian is a modelling choice and the gravity picture is an analogy.'],
+ pieces:['<b>μ</b> sets how deep.','<b>The exponent</b> sets how fast it fades. Distance is squared, so far counts much less than near.','<b>The sum</b> lets people reinforce each other.','<b>The minus</b> sets the direction, which room 7 uses to say which way influence flows.'],
+ sliders:[['a','Left person’s influence',-0.6,1.2,0.01,1],['b','Right person’s influence',-0.6,1.2,0.01,0.25]],
+ run:v=>{const fn=x=>-(v.a*Math.exp(-((x+0.4)**2)/(2*0.0784))+v.b*Math.exp(-((x-0.4)**2)/(2*0.0784)));return {work:`under the left person:  z = ${f2(fn(-0.4))}\nunder the right person: z = ${f2(fn(0.4))}`,curve:{x:[-1.2,1.2],y:[-1.7,1],fn,at:-0.4,xl:'position',yl:'height'}};},
+ try:'Take one influence below zero. The well becomes a hill.',
+ ask:'Describe what two close, influential people do to the ground.',
+ hard:['A reviewer asks: why a bell curve?','It is smooth, strongest at the person and fades with distance. Other shapes would work. The one-line answer in room 9 holds whatever shape the dents take.'],
+ next:'We have heights. Room 7 turns heights and distances into connections between pairs.'},
+
+{id:'link',name:'7 · Connection',title:'How much flows between two people',
+ question:'Who passes influence to whom, and how strongly?',
+ eq:`${S('A','A<sub>ij</sub>')} = ${S('near','exp( − d<sub>ij</sub>² / ℓ² )')} · ${S('down','exp( β (z<sub>j</sub> − z<sub>i</sub>) )')}`,
+ aloud:'“A i j equals e to the minus d i j squared over ell squared, times e to the beta times z j minus z i.”',
+ sym:{A:['Aᵢⱼ, “A i j”','How much flows to person i from person j. The whole table of these is the matrix A. Nobody connects to themselves: Aᵢᵢ = 0.'],
+  near:['Closeness; d distance, ℓ “ell” reach','Near people connect strongly, far people weakly.'],
+  down:['Downhill; β “beta” steepness','If i sits lower than j, this is above 1: influence runs down to i. β says how much the slope matters.']},
+ say:['You listen most to people close to you. And attention tends to run toward whoever already carries weight.',
+  'Water between two ponds. A short channel carries more than a long one. And it runs toward the lower pond.',
+  'Two questions multiplied: are they near, and which one is lower? If either answer is weak, little flows.',
+  'A distance kernel times a directional bias. The kernel is symmetric. The bias is not, so A is not symmetric: flow has a direction.',
+  'Aᵢⱼ = Kᵢⱼ·e^{β(zⱼ−zᵢ)}, ℓ = 0.9, β = 3, zero diagonal. That factorization is exactly what makes room 9 possible.'],
+ pieces:['<b>First factor: place.</b> It depends only on distance, and is the same both ways.','<b>Second factor: depth.</b> It depends only on the height difference, and flips if you swap the two people.','<b>Multiplying</b> means both matter at once.','Keep these two apart in your head. In room 9 they come out as two separate things you can name.'],
+ sliders:[['d','Distance between them',0,2,0.01,0.6],['h','How much lower i sits than j (zⱼ − zᵢ)',-1,1,0.01,0.2]],
+ run:v=>{const n=Math.exp(-v.d*v.d/0.81),b=Math.exp(3*v.h),m=Math.exp(-v.d*v.d/0.81)*Math.exp(-3*v.h);return {work:`closeness ${f2(n)} × downhill ${f2(b)} = ${f2(n*b)}  flows to i\ncloseness ${f2(n)} × uphill   ${f2(Math.exp(-3*v.h))} = ${f2(m)}  flows back to j`,bars:[['To i',n*b/(n*b+m||1)],['To j',m/(n*b+m||1)]]};},
+ try:'Set the height difference to 0. The two directions become equal.',
+ ask:'Why is Aᵢⱼ different from Aⱼᵢ, when the distance is the same?',
+ hard:['A reviewer asks: isn’t this just “the rich get richer”?','Influence does flow toward whoever already has depth. That is why the paper’s rule for agents is to keep their own well shallow.'],
+ next:'We have every connection. Room 8: let it flow and see who ends up holding it.'},
+
+{id:'shares',name:'8 · Shares',title:'Eigenvector centrality: who ends up holding it',
+ question:'If influence keeps flowing round and round, where does it settle?',
+ eq:`${S('c','c')} ← (1 − ${S('eta','η')}) c + η ${F(S('Ac','A c'),S('norm','‖A c‖<sub>1</sub>'))} &nbsp; → &nbsp; ${S('eig','A c = λ c')}`,
+ aloud:'“c becomes one minus eta times c, plus eta times A c over the one-norm of A c, which settles where A c equals lambda c.”',
+ sym:{c:['c','The list of shares, one per person, adding to 100%.'],
+  eta:['η, “eta”','The same learning rate as room 4. Keep (1 − η) of the old shares, take η of the new.'],
+  Ac:['A c','One round of flow: everyone receives from everyone, weighted by connection and by how much the sender holds.'],
+  norm:['‖A c‖₁, “the one-norm”','Just the total. Dividing by it makes the shares add to 100% again.'],
+  eig:['A c = λ c; λ “lambda”','The settled state. One more round only scales everyone by the same number λ, so the shares stop changing. c is then called an eigenvector.']},
+ say:['It’s not only how many people you know. It’s whether the people you know are heard.',
+  'Pass a bag of marbles round a table, again and again. After a while each person is holding about the same slice every round. That slice is their share.',
+  'My share depends on your share, and yours depends on mine. We can’t solve that in one go, so we go round until nothing changes.',
+  'Eigenvector centrality (Bonacich, 1972): influence as connection to the influential. We find the leading eigenvector by repeated multiplication.',
+  'A damped power iteration, settling at the Perron eigenvector for 0 < η ≤ 1 with three or more people.'],
+ pieces:['<b>A c</b> does the sharing.','<b>The division</b> keeps the total fixed, so we watch shares, not size.','<b>The (1 − η) mix</b> smooths the path, just like room 4.','<b>A c = λ c</b> is what “nothing left to learn” looks like: the arrow says how we get there, the equals sign says where.'],
+ sliders:[['a','Ana’s influence',0,1.2,0.01,1],['b','Ben’s influence',0,1.2,0.01,0.25],['n','Rounds of flow',0,60,1,2],['e','Learning rate η',0.05,1,0.01,0.15]],
+ run:v=>{const {A}=field([v.a,v.b,0.25]),c=iterate(A,v.n,v.e),end=iterate(A,2000,0.5);return {work:`after ${v.n} rounds: ${c.map((x,i)=>NAMES[i]+' '+pc(x)).join('   ')}\nsettled:        ${end.map((x,i)=>NAMES[i]+' '+pc(x)).join('   ')}`,bars:c.map((x,i)=>[NAMES[i],x])};},
+ try:'Add rounds until the two lines match. Then change η: you reach the same shares sooner or later.',
+ ask:'In your words, what is an eigenvector?',
+ hard:['A reviewer asks: does it always settle?','Not with only two people at η = 1: they swap everything back and forth forever. With three or more, or with η below 1, it settles. The paper states three or more.'],
+ next:'We found the shares by going round and round. Room 9: the elegant part. You can write the answer down in one line.'},
+
+{id:'closed',name:'9 · The answer',title:'The closed form: your place times your depth',
+ question:'Can we know where it settles without running it at all?',
+ eq:`${S('c','c<sub>i</sub>')} = ${F(`${S('v','v<sub>i</sub>')} ${S('depth','e<sup>−β z<sub>i</sub></sup>')}`,S('sum','Σ<sub>j</sub> v<sub>j</sub> e<sup>−β z<sub>j</sub></sup>'))}`,
+ aloud:'“c i equals v i times e to the minus beta z i, over the sum of that for everyone.”',
+ sym:{c:['cᵢ','Person i’s settled share.'],
+  v:['vᵢ, “v i”','Place. Your centrality from distances alone, as if the ground were flat. It comes from K v = λ v.'],
+  depth:['e<sup>−βz</sup>','Depth. z is negative in a well, so −βz is positive: the deeper you sit, the bigger this is.'],
+  sum:['The sum underneath','Everyone’s place times depth, added up, so the shares total 100%.']},
+ say:['How much you’re heard comes down to two things: where you stand among people, and how much weight you carry.',
+  'Multiply two scores. One for your seat at the table. One for how deep your dip is. Then see your slice of the total.',
+  'All that circling was hiding something simple. Depth can be pulled out of the connections, and what’s left is just geography.',
+  'The matrix A is K seen through a change of scale: A = D⁻¹KD, where D is diagonal with e^{βz}. Similar matrices share eigenvalues, so the eigenvector is D⁻¹v.',
+  'Proposition 1, by similarity and Perron–Frobenius. Proposition 2: raising mₖ strictly raises cₖ, for β > 0, gₖ > 0 and distinct positions.'],
+ pieces:['<b>vᵢ</b> is the first factor from room 7, closeness, settled.','<b>e^(−βzᵢ)</b> is the second factor, downhill.','<b>Their product</b> is the whole answer. η appears nowhere: pace changes when you arrive, not where.','<b>For an agent:</b> even with no well of its own, it keeps a share because of v. Restraint is necessary and not enough.'],
+ sliders:[['a','Ana’s influence',0,1.2,0.01,1],['b','Ben’s influence',0,1.2,0.01,0.25],['c','Cy’s influence',0,1.2,0.01,0.25]],
+ run:v=>{const {z,K,A}=field([v.a,v.b,v.c]),pl=iterate(K,2000,0.5),raw=pl.map((p,i)=>p*Math.exp(-3*z[i])),t=raw[0]+raw[1]+raw[2],c=raw.map(x=>x/t),it=iterate(A,2000,0.5);
+  return {work:NAMES.map((n,i)=>`${n}: place ${f2(pl[i])} × depth ${f2(Math.exp(-3*z[i]))} → ${pc(c[i])}   (by going round: ${pc(it[i])})`).join('\n'),bars:c.map((x,i)=>[NAMES[i],x])};},
+ try:'The formula and the going-round always agree. Then raise one person and watch only their share go up.',
+ ask:'Say the whole chain, from the know-ledge to this line, in five sentences.',
+ hard:['A reviewer asks: what is elegant about it?','A process that looked like it needed many rounds has a one-line answer, and that line splits into two things anyone can picture: where you are, and how deep. The proof is three lines because the depth part cancels out of the eigenvalues.'],
+ next:'You’re across. Now try it without the page: tell someone the whole bridge, starting from “there’s a gap between knowing and understanding”.'}
+];
+
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('bridge-practice:'+k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem('bridge-practice:'+k,JSON.stringify(v))}catch{}}};
+let room=0,level=0,values={},sample=null,tts=null,dict=null,busy=null,listening=false;
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent;};
+
+const nav=$('nav');
+ROOMS.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.textContent=r.name;b.onclick=()=>{location.hash=r.id;show(i);};nav.appendChild(b);});
+LEVELS.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.textContent=l[0];b.onclick=()=>setLevel(i);$('levels').appendChild(b);});
+
+function setLevel(i){level=i;[...$('levels').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('who').textContent=LEVELS[i][1];$('speech').textContent=ROOMS[room].say[i];}
+function decode(k){const d=ROOMS[room].sym[k],box=$('decode');box.innerHTML=d?`<b>${d[0]}</b>${d[1]}`:'<span class="muted">Tap any boxed symbol to hear what it is and what it does.</span>';
+ $('eq').querySelectorAll('.sym').forEach(s=>s.setAttribute('aria-pressed',s.dataset.k===k));}
+$('eq').addEventListener('click',e=>{const s=e.target.closest('.sym');if(s)decode(s.dataset.k);});
+
+function navMarks(){const done=store.get('landed',{});[...nav.children].forEach((b,i)=>{b.classList.toggle('landed',!!done[ROOMS[i].id]);b.setAttribute('aria-pressed',i===room);});
+ $('landed').setAttribute('aria-pressed',!!done[ROOMS[room].id]);}
+
+function show(i){
+ room=i;const r=ROOMS[i];busy?.abort();tts?.stop?.();
+ $('title').textContent=r.title;$('question').textContent=r.question;$('eq').innerHTML=r.eq;$('aloud').textContent=r.aloud;decode(null);
+ $('pieces').innerHTML=r.pieces.map(p=>`<li>${p}</li>`).join('');
+ const box=$('sliders');box.innerHTML='';values={};
+ r.sliders.forEach(([k,label,min,max,step,val])=>{values[k]=val;const l=document.createElement('label');l.className='slide';const s=document.createElement('span');const inp=document.createElement('input');
+  Object.assign(inp,{type:'range',id:'s-'+k,min,max,step,value:val});const text=()=>s.textContent=`${label}: ${values[k]}`;
+  inp.oninput=()=>{values[k]=+inp.value;text();draw();};text();l.append(s,inp);box.appendChild(l);});
+ draw();$('try').textContent=r.try;$('ask').textContent=r.ask;$('attempt').value='';$('status').textContent='';$('manual').hidden=true;
+ $('hard').open=false;$('hardq').textContent=r.hard[0];$('harda').textContent=r.hard[1];$('next').textContent=r.next;
+ $('prev').disabled=i===0;$('fwd').disabled=i===ROOMS.length-1;
+ setLevel(level);drawLog();navMarks();
+}
+
+function draw(){
+ const o=ROOMS[room].run(values),p=$('plot');$('work').textContent=o.work;
+ if(o.bars){p.innerHTML=o.bars.map(([n,x])=>`<div class="bar"><span>${n}</span><div class="track"><div class="fill" style="width:${Math.max(0,Math.min(1,x))*100}%"></div></div><span class="num">${pc(x)}</span></div>`).join('');return;}
+ const c=o.curve,W=600,H=220,L=40,B=34,T=10,R=12,X=x=>L+(x-c.x[0])/(c.x[1]-c.x[0])*(W-L-R),Y=y=>T+(c.y[1]-y)/(c.y[1]-c.y[0])*(H-T-B);
+ let d='';for(let k=0;k<=160;k++){const x=c.x[0]+(c.x[1]-c.x[0])*k/160;d+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(c.fn(x)).toFixed(1);}
+ const base=Y(Math.max(c.y[0],0)),txt=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" font-size="13" text-anchor="${a}" fill="var(--muted)">${s}</text>`;
+ p.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.yl} against ${c.xl}"><line x1="${L}" x2="${W-R}" y1="${base}" y2="${base}" stroke="var(--line)"/><line x1="${L}" x2="${L}" y1="${T}" y2="${H-B}" stroke="var(--line)"/><path d="${d}" fill="none" stroke="var(--teal)" stroke-width="3"/><circle cx="${X(c.at)}" cy="${Y(c.fn(c.at))}" r="7" fill="var(--sun)" stroke="var(--ink)"/>${txt(L-6,T+10,c.y[1],'end')}${txt(L-6,H-B,c.y[0],'end')}${txt(L,H-B+16,c.x[0])}${txt(W-R,H-B+16,c.x[1],'end')}${txt((W+L)/2,H-6,c.xl+' → · up: '+c.yl)}</svg>`;
+}
+
+// Practice conversation, kept in this browser only.
+const history=()=>store.get('log:'+ROOMS[room].id,[]);
+function bubble(who,text){const d=document.createElement('p');d.className='turn '+who;d.textContent=text;$('log').appendChild(d);return d;}
+function drawLog(){$('log').textContent='';history().forEach(m=>bubble(m.role==='user'?'me':'you',m.show??m.content));}
+function brief(){const r=ROOMS[room];return `You are a practice partner for someone studying the mathematics of the paper "The Bridge" by Janus Hughes. The goal is that they can speak each equation clearly at five bridge levels. This is mutual practice, warm and honest, never flattering.
+Room: ${r.title}
+Equation, read aloud: ${r.aloud}
+Symbols: ${Object.values(r.sym).map(s=>plain(s[0])+': '+plain(s[1])).join(' | ')}
+How the pieces fit: ${r.pieces.map(plain).join(' ')}
+Level they are practising: ${LEVELS[level][0]} (${LEVELS[level][1]})
+A model answer at that level: ${r.say[level]}
+Limit to be honest about: ${r.hard[1]}
+Reply in plain text, under 150 words, no markdown:
+1. What landed, quoting their own words.
+2. One thing to sharpen. If any maths is wrong, say so plainly and why.
+3. A version they could say, keeping their voice.
+4. One question that takes them a step further.`;}
+async function send(){
+ const text=$('attempt').value.trim();if(!text){$('status').textContent='Type or speak your explanation first.';return;}
+ const id=ROOMS[room].id,past=history(),first=past.length===0;
+ const msg={role:'user',content:(first?brief()+'\n\nTheir explanation:\n':`(Now practising the ${LEVELS[level][0]} level.)\n`)+text,show:text};
+ bubble('me',text);const out=bubble('you','Thinking…');$('send').disabled=true;$('status').textContent='';
+ const ctl=busy=new AbortController();
+ try{
+  const turns=[...past,msg];
+  const res=await sample(turns.map(m=>({role:m.role,content:m.content})),{cache:false,signal:ctl.signal,onText:({text})=>{out.textContent=text;}});
+  out.textContent=res.text;store.set('log:'+id,[...turns,{role:'assistant',content:res.text}]);$('attempt').value='';
+ }catch(e){
+  if(ctl.signal.aborted)return;
+  out.remove();drawLog();$('status').textContent=e?.code==='rate_limited'?'Claude is busy. Wait a minute, then send again.':'Claude didn’t answer here. Use “Copy to ask an AI agent” and paste it into a chat.';
+ }finally{$('send').disabled=false;}
+}
+$('send').onclick=send;
+$('copy').onclick=async()=>{const r=ROOMS[room],t=`${brief()}\n\nMy explanation: ${$('attempt').value.trim()||'(not written yet, please start us off)'}`;
+ try{await navigator.clipboard.writeText(t);$('status').textContent='Copied. Paste it into a chat with an AI agent.';}catch{const m=$('manual');m.value=t;m.hidden=false;m.select();$('status').textContent='Copy the selected text below.';}};
+$('landed').onclick=()=>{const d=store.get('landed',{}),id=ROOMS[room].id;d[id]=!d[id];store.set('landed',d);navMarks();};
+$('clear').onclick=()=>{busy?.abort();store.set('log:'+ROOMS[room].id,[]);drawLog();$('attempt').value='';};
+$('prev').onclick=()=>go(room-1);$('fwd').onclick=()=>go(room+1);
+function go(i){location.hash=ROOMS[i].id;show(i);window.scrollTo(0,0);}
+
+const speak=t=>tts?.speak(t).catch(()=>{$('status').textContent='The voice isn’t available right now.';});
+$('hearEq').onclick=()=>speak($('aloud').textContent);
+$('hearLevel').onclick=()=>speak($('speech').textContent);
+
+const fromHash=()=>Math.max(0,ROOMS.findIndex(r=>'#'+r.id===location.hash));
+addEventListener('hashchange',()=>{const i=fromHash();if(i!==room)show(i);});
+show(fromHash());
+
+// Features that exist only when the page is opened on claude.ai.
+if(window.claude?.use){
+ claude.use('sample').then(s=>{if(s){sample=s;$('send').hidden=false;}});
+ claude.use('tts').then(t=>{if(t){tts=t;document.querySelectorAll('.hear').forEach(b=>b.hidden=false);}});
+ claude.use('dictation').then(d=>{if(!d)return;dict=d;const m=$('mic');m.hidden=false;
+  d.onFinal(({text})=>{const a=$('attempt');a.value=(a.value?a.value+' ':'')+text;});
+  d.onState(({state})=>{listening=state==='listening';m.textContent=listening?'■ Stop':'🎙 Speak';});
+  m.onclick=()=>{if(listening)dict.stop();else dict.start().catch(()=>{$('status').textContent='The microphone isn’t available. Typing works.';});};});
+}
+</script>
+</body>
+</html>
