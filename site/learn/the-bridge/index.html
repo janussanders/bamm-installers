@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="bamm-artifact" content="the-bridge@10">
+<meta name="bamm-artifact" content="the-bridge@11">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://janussanders.github.io/bamm-installers/learn/the-bridge/">
 <meta property="og:image" content="https://janussanders.github.io/bamm-installers/learn/the-bridge/media/og.png">
@@ -541,6 +541,8 @@ document.getElementById('copy').addEventListener('click',async()=>{const out=doc
 }
 </script>
 <style>/* B.A.M.M! store theme */
+/* center the section buttons; still scrolls sideways when they do not fit */
+.scroll>a:first-child{margin-left:auto}.scroll>a:last-child{margin-right:auto}
 body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 button,.scroll a{border-radius:10px;font-weight:600}
 button:hover:not(:disabled),.scroll a:hover{border-color:#7c75ff}
