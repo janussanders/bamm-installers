@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
-<meta name="bamm-artifact" content="the-bridge-practice@5">
+<meta name="bamm-artifact" content="the-bridge-practice@6">
 <title>The Bridge Practice Room</title>
-<meta name="claude:search" content="A practice room for the mathematics of The Bridge paper. Nine rooms, one per equation: tap each symbol, hear it said aloud, read it at five levels from everyday words to engineering, move sliders to see the numbers, and explain it back to Claude for feedback.">
+<meta name="claude:search" content="A practice room for the mathematics of The Bridge paper. Nine rooms, one per equation in the paper, plus a tenth that is under test: tap each symbol, hear it said aloud, read it at five levels from everyday words to engineering, move sliders to see the numbers, and explain it back to Claude for feedback.">
 <style>
-/* Layout: a row of nine rooms; one room at a time, in the order the equations feed each other. */
+/* Layout: a row of rooms (nine from the paper, then one under test); one room at a time, in the order the equations feed each other. */
 :root{color-scheme:dark;--bg:oklch(0.145 0 0);--panel:oklch(0.205 0 0);--line:oklch(1 0 0 / 0.12);--ink:oklch(0.985 0 0);--muted:oklch(0.708 0 0);--sun:oklch(0.646 0.222 280);--sunink:oklch(0.76 0.15 285);--teal:oklch(0.76 0.15 285);
  --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--math:"STIX Two Math","Cambria Math","STIX Two Text","Times New Roman",serif}
 *{box-sizing:border-box;min-width:0}
@@ -52,6 +52,9 @@ textarea{width:100%;min-height:96px;padding:12px;border-radius:10px;border:1px s
 .turn.me{background:var(--bg)}
 .turn.you{border-left:4px solid var(--teal)}
 details summary{cursor:pointer;font-weight:700;min-height:32px}
+.test{border:2px dashed var(--sunink);border-radius:12px;padding:12px 14px;max-width:none}
+.test b{display:block;letter-spacing:.04em}
+[hidden]{display:none!important}
 .next{border-left:4px solid var(--teal);padding-left:14px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -62,11 +65,12 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 <main>
 <header>
   <h1>The Bridge Practice Room</h1>
-  <p class="muted">The mathematics of The Bridge, one equation at a time, until you can say each one on every bridge level. By Janus Hughes, B.A.M.M! SERVICES INC.</p>
+  <p class="muted">The mathematics of The Bridge, one equation at a time, until you can say each one on every bridge level. Rooms 1 to 9 are in the paper. Room 10 is under test and is not. By Janus Hughes, B.A.M.M! SERVICES INC.</p>
 </header>
 <nav id="nav" aria-label="Rooms"></nav>
 
 <section class="card" aria-live="polite">
+  <p class="test" id="flag" hidden></p>
   <h2 id="title"></h2>
   <p id="question"></p>
   <div class="eq" id="eq"></div>
@@ -94,6 +98,12 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
   <div class="work" id="work"></div>
   <div id="plot"></div>
   <p class="muted" id="try"></p>
+</section>
+
+<section class="card" id="trial" hidden>
+  <h3>Test it yourself</h3>
+  <ol class="pieces" id="steps"></ol>
+  <p class="muted" id="caution"></p>
 </section>
 
 <section class="card">
@@ -355,7 +365,44 @@ const ROOMS=[
  try:'The formula and the going-round always agree. Then raise one person and watch only their share go up.',
  ask:'Say the whole chain, from the know-ledge to this line, in five sentences.',
  hard:['A reviewer asks: what is elegant about it?','A process that looked like it needed many rounds has a one-line answer, and that line splits into two things anyone can picture: where you are, and how deep. The proof is three lines because the depth part cancels out of the eigenvalues.'],
- next:'You’re across. Now try it without the page: tell someone the whole bridge, starting from “there’s a gap between knowing and understanding”.'}
+ next:'You’re across. Now try it without the page: tell someone the whole bridge, starting from “there’s a gap between knowing and understanding”. Room 10 is a new idea still under test.'},
+
+// Under test: not in the paper. Remove `flag` only when the author has accepted it.
+{id:'separation',name:'10 · Separation (under test)',title:'Ethical separation: what stays when the agent leaves',
+ flag:'<b>UNDER TEST</b>Proposed 10 December 2026. This is not in the paper, and nobody has tested it. The author is still thinking it over. Ethical separation is Janus Hughes’s idea. The ratio and the test were drafted with an AI agent (Claude).',
+ question:'An agent is leased. It can change or go away. Of everything the bridge added, how much now belongs to the person?',
+ eq:`${S('O','Ω')} = ${F(`${S('after','M<sub>after</sub>')} − ${S('without','M<sub>without</sub>')}`,`${S('with','M<sub>with</sub>')} − M<sub>without</sub>`)}`,
+ aloud:'“Omega equals M after minus M without, over M with minus M without.”',
+ sym:{O:['Ω, “omega”, the ownership ratio','The share of the gain that stayed with the person. 1 means they kept all of it. 0 means it all left with the agent. Below 0, they are worse off than before.'],
+  after:['M after','The person’s MTBF once the agent has been taken away for a set time, such as 30 days.'],
+  without:['M without','The person’s MTBF before any bridge: where they started.'],
+  with:['M with','The person’s MTBF while the bridge is there.']},
+ say:['If the help went away tomorrow, how much could you still do on your own? That part is yours.',
+  'Picture training wheels. Take them off. If you ride as steadily as before, you own all of it. If you wobble like the first day, the wheels were doing the work.',
+  'You can’t tell by watching someone do well with help. You have to take the help away. Then compare with where they began, because what they already had wasn’t the bridge’s doing.',
+  'It is the share of a supported gain that is kept once the support is removed. It builds on room 1 and on the paper’s learned inertia: a good reception should lengthen the time to the next reception error, and Ω asks whether that lasts without the agent.',
+  'Ω = (M_after − M_without) / (M_with − M_without), defined only when M_with > M_without. With 2, 6 and 5, Ω = 0.75. A proposed definition with example values. It assumes MTBF can be measured for a learner, which no study here has done.'],
+ pieces:['<b>The bottom</b> is everything the bridge added. If the bridge added nothing, there is nothing to own and Ω has no meaning.',
+  '<b>The top</b> is what is still there after the agent leaves.',
+  '<b>1 − Ω</b> is the leased part: what left with the agent.',
+  '<b>Ω is not the ethics.</b> It measures ownership. The ethical part is a rule in words: the person can always refuse or leave, and the bar for Ω is set before the test, not after.'],
+ sliders:[['a','M without: before the bridge',0.5,20,0.5,2],['b','M with: while the bridge is there',0.5,20,0.5,6],['c','M after: once the agent is gone',0.5,20,0.5,5]],
+ run:v=>{const r=m=>f2(Math.exp(-3.5/m)),chance=`\nchance of crossing a gap of 3.5 (room 1):\nbefore ${r(v.a)}   with ${r(v.b)}   after ${r(v.c)}`;
+  if(v.b<=v.a)return {work:`M with is not above M without.\nThe bridge added nothing, so Ω is undefined.${chance}`,bars:[]};
+  const o=(v.c-v.a)/(v.b-v.a);return {work:`Ω = (${v.c} − ${v.a}) / (${v.b} − ${v.a}) = ${f2(o)}${o<0?'   worse off than before':o>1?'   better than with the bridge':''}${chance}`,bars:[['Owned, Ω',o],['Leased, 1 − Ω',1-o]]};},
+ try:'Set M after to 2, then 6. Then try 1: the person is worse off than before they were helped.',
+ steps:['<b>Pick one small skill</b> you can practise often, and decide what counts as a reception error.',
+  '<b>Set your bar first.</b> Write down the Ω you would accept, and your prediction. Seal both.',
+  '<b>Before:</b> practise without the agent. Divide the time spent by the number of errors. That is M without.',
+  '<b>With:</b> practise with the agent and count the same way. That is M with.',
+  '<b>Step away</b> from the agent for that skill for 30 days.',
+  '<b>After:</b> practise alone again, with tasks just as hard. That is M after.',
+  '<b>Write down how you feel</b> about having used the agent, from 1 to 5, before you work out Ω.',
+  '<b>Now find Ω.</b> Move the sliders to your three numbers and compare with the bar you sealed.'],
+ caution:'Use something where a mistake is harmless, not money, medicine or safety. If you count no errors at all, practise longer, because the division won’t work. One person testing themselves is a first look, not evidence.',
+ ask:'Why isn’t doing well with the agent enough to show that the learning is yours?',
+ hard:['A reviewer asks: what could make this number mislead?','Several things. People improve with practice alone, so it needs a comparison group. People forget, so Ω depends on how long you wait. It also depends on the scale: with 2, 6 and 5 it is 0.75 measured on MTBF, but 0.83 measured on the chance of crossing a gap of 3.5. And the paper has no forgetting yet: in room 4, with no context at all, η is 0 and what was learned stays frozen.'],
+ next:'This one isn’t settled. Contemplate it, test it, and try to break it before it goes near the paper.'}
 ];
 
 const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('bridge-practice:'+k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem('bridge-practice:'+k,JSON.stringify(v))}catch{}}};
@@ -376,6 +423,7 @@ function navMarks(){const done=store.get('landed',{});[...nav.children].forEach(
 
 function show(i){
  room=i;const r=ROOMS[i];busy?.abort();tts?.stop?.();
+ $('flag').hidden=!r.flag;$('flag').innerHTML=r.flag??'';$('trial').hidden=!r.steps;$('steps').innerHTML=(r.steps??[]).map(p=>`<li>${p}</li>`).join('');$('caution').textContent=r.caution??'';
  $('title').textContent=r.title;$('question').textContent=r.question;$('eq').innerHTML=r.eq;$('aloud').textContent=r.aloud;decode(null);
  $('pieces').innerHTML=r.pieces.map(p=>`<li>${p}</li>`).join('');
  const box=$('sliders');box.innerHTML='';values={};
@@ -402,7 +450,7 @@ const history=()=>store.get('log:'+ROOMS[room].id,[]);
 function bubble(who,text){const d=document.createElement('p');d.className='turn '+who;d.textContent=text;$('log').appendChild(d);return d;}
 function drawLog(){$('log').textContent='';history().forEach(m=>bubble(m.role==='user'?'me':'you',m.show??m.content));}
 function brief(){const r=ROOMS[room];return `You are a practice partner for someone studying the mathematics of the paper "The Bridge" by Janus Hughes. The goal is that they can speak each equation clearly at five bridge levels. This is mutual practice, warm and honest, never flattering.
-Room: ${r.title}
+Room: ${r.title}${r.flag?'\nStatus: UNDER TEST. This equation is a proposal, is not in the paper and has not been tested. Say so, and help them look for where it fails.':''}
 Equation, read aloud: ${r.aloud}
 Symbols: ${Object.values(r.sym).map(s=>plain(s[0])+': '+plain(s[1])).join(' | ')}
 How the pieces fit: ${r.pieces.map(plain).join(' ')}
