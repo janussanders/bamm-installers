@@ -11,7 +11,7 @@ const items = existsSync(learn)
   ? readdirSync(learn).map((d) => join(learn, d, 'artifact.json')).filter(existsSync).map((f) => JSON.parse(readFileSync(f, 'utf8')))
       .filter((a) => a.status === 'published')
   : [];
-const tracks = [['buy', 'Is B.A.M.M! for me?'], ['setup', 'Get B.A.M.M! running'], ['use', 'Your first wins']];
+const tracks = [['buy', 'Is B.A.M.M! for me?'], ['setup', 'Get B.A.M.M! running'], ['use', "You’re invited..."]];
 const section = ([t, h]) => {
   const list = items.filter((a) => a.track === t);
   if (!list.length) return '';
