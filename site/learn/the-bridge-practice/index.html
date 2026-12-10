@@ -52,8 +52,8 @@ textarea{width:100%;min-height:96px;padding:12px;border-radius:10px;border:1px s
 .turn.me{background:var(--bg)}
 .turn.you{border-left:4px solid var(--teal)}
 details summary{cursor:pointer;font-weight:700;min-height:32px}
-.test{border:2px dashed var(--sunink);border-radius:12px;padding:12px 14px;max-width:none}
-.test b{display:block;letter-spacing:.04em}
+.test{color:var(--muted);font-size:13px}
+.test summary{font-weight:400;min-height:0}
 [hidden]{display:none!important}
 .next{border-left:4px solid var(--teal);padding-left:14px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -65,14 +65,14 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 <main>
 <header>
   <h1>The Bridge Practice Room</h1>
-  <p class="muted">The mathematics of The Bridge, one equation at a time, until you can say each one on every bridge level. Rooms 1 to 9 are in the paper. Room 10 is under test and is not. By Janus Hughes, B.A.M.M! SERVICES INC.</p>
+  <p class="muted">The mathematics of The Bridge, one equation at a time, until you can say each one on every bridge level. Room 10 is still under test. By Janus Hughes, B.A.M.M! SERVICES INC.</p>
 </header>
 <nav id="nav" aria-label="Rooms"></nav>
 
 <section class="card" aria-live="polite">
-  <p class="test" id="flag" hidden></p>
   <h2 id="title"></h2>
   <p id="question"></p>
+  <details class="test" id="flag" hidden><summary>Under test, not in the paper yet</summary><p id="flagtext" style="margin-top:6px"></p></details>
   <div class="eq" id="eq"></div>
   <div class="decode" id="decode"></div>
   <div class="row"><span class="say" id="aloud"></span></div>
@@ -368,8 +368,8 @@ const ROOMS=[
  next:'You’re across. Now try it without the page: tell someone the whole bridge, starting from “there’s a gap between knowing and understanding”. Room 10 is a new idea still under test.'},
 
 // Under test: not in the paper. Remove `flag` only when the author has accepted it.
-{id:'separation',name:'10 · Separation (under test)',title:'Ethical separation: what stays when the agent leaves',
- flag:'<b>UNDER TEST</b>Proposed 10 December 2026. This is not in the paper, and nobody has tested it. The author is still thinking it over. Ethical separation is Janus Hughes’s idea. The ratio and the test were drafted with an AI agent (Claude).',
+{id:'separation',name:'10 · Separation',title:'Ethical separation: what stays when the agent leaves',
+ flag:'Proposed 10 December 2026. Nobody has tested it. The author is still thinking it over. Ethical separation is Janus Hughes’s idea. The ratio and the test were drafted with an AI agent (Claude).',
  question:'An agent is leased. It can change or go away. Of everything the bridge added, how much now belongs to the person?',
  eq:`${S('O','Ω')} = ${F(`${S('after','M<sub>after</sub>')} − ${S('without','M<sub>without</sub>')}`,`${S('with','M<sub>with</sub>')} − M<sub>without</sub>`)}`,
  aloud:'“Omega equals M after minus M without, over M with minus M without.”',
@@ -423,7 +423,7 @@ function navMarks(){const done=store.get('landed',{});[...nav.children].forEach(
 
 function show(i){
  room=i;const r=ROOMS[i];busy?.abort();tts?.stop?.();
- $('flag').hidden=!r.flag;$('flag').innerHTML=r.flag??'';$('trial').hidden=!r.steps;$('steps').innerHTML=(r.steps??[]).map(p=>`<li>${p}</li>`).join('');$('caution').textContent=r.caution??'';
+ $('flag').hidden=!r.flag;$('flag').open=false;$('flagtext').textContent=r.flag??'';$('trial').hidden=!r.steps;$('steps').innerHTML=(r.steps??[]).map(p=>`<li>${p}</li>`).join('');$('caution').textContent=r.caution??'';
  $('title').textContent=r.title;$('question').textContent=r.question;$('eq').innerHTML=r.eq;$('aloud').textContent=r.aloud;decode(null);
  $('pieces').innerHTML=r.pieces.map(p=>`<li>${p}</li>`).join('');
  const box=$('sliders');box.innerHTML='';values={};

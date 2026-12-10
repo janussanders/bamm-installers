@@ -5,9 +5,9 @@
   "summary": "Practise the mathematics of The Bridge one equation at a time: tap each symbol, move the numbers and say it back. By Janus Hughes, B.A.M.M! SERVICES INC.",
   "track": "use",
   "kind": "interactive",
-  "status": "draft",
-  "approvedBy": "",
-  "approvedAt": "",
+  "status": "published",
+  "approvedBy": "Janus Hughes",
+  "approvedAt": "2026-12-10",
   "sources": [
     {
       "claim": "The Bridge, academic preprint, version 3, DOI 10.5281/zenodo.25022701"
