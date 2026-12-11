@@ -232,14 +232,14 @@ function draw(){
   const d=`M${xa} ${ya}L${xb} ${yb}L${xb} ${yb+16}L${xa} ${ya+16}Z`;
   if(phase===0)sc+=`<path d="M${cx} ${arch(cx)}V470${i<N-1?`M${cx} ${arch(cx)+16}L${cx+W} 466`:''}" stroke="#737373" stroke-width="5" fill="none"/>`;
   if(i<built){
-   const c=i<TOGETHER?'#a5a0ff':'#f0a35e',gap=x=>Math.max(arch(x),deck(x)+16);
+   const c=i<TOGETHER?'#a5a0ff':'#7c75ff',gap=x=>Math.max(arch(x),deck(x)+16);
    s+=`<path d="M${cx} ${deck(cx)+16}V${gap(cx)}M${xa} ${deck(xa)+16}L${cx} ${gap(cx)}L${xb} ${deck(xb)+16}" stroke="${c}" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="${d}" fill="#d4d4d4"/>`;
   }else s+=`<path d="${d}" fill="none" stroke="#a1a1a1" stroke-width="2" stroke-dasharray="5 4"/>`;
  }
  if(phase===0)s+=person(480,deck(480))+agent(600,deck(600));
  else{const x=X0+built*W-20;s+=built===N?person(780,330):person(x,deck(x));}
  $('es-scaf').innerHTML=sc;$('es-art').innerHTML=s;
- $('es-cap').textContent=phase===0?'You and the agent work together, with scaffolding below the arch.':built===N?'You built the rest yourself. The whole bridge stands on its own.':mine?'Yellow supports are the ones you built.':'The agent and its scaffolding are gone. What you built together stays. The blank pieces are yours.';
+ $('es-cap').textContent=phase===0?'You and the agent work together, with scaffolding below the arch.':built===N?'You built the rest yourself. The whole bridge stands on its own.':mine?'The new violet supports are the ones you built.':'The agent and its scaffolding are gone. What you built together stays. The blank pieces are yours.';
  const l=$('es-lay');l.hidden=phase!==1;l.textContent=built===N?'Start over':'Build the next piece';
  tabs.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.es===phase));
 }
