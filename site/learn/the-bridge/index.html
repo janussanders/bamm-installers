@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="bamm-artifact" content="the-bridge@12">
+<meta name="bamm-artifact" content="the-bridge@13">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://janussanders.github.io/bamm-installers/learn/the-bridge/">
 <meta property="og:image" content="https://janussanders.github.io/bamm-installers/learn/the-bridge/media/og.png">
@@ -99,7 +99,7 @@ html{scroll-padding-top:72px}
 </header>
 
 <nav class="scroll" aria-label="Sections">
-  <a href="#bridge">The bridge</a><a href="#symmathesy">Symmathesy</a><a href="#know-ledge">The know-ledge</a><a href="#hierarchy">Hierarchy</a><a href="#contract">The contract</a><a href="#ladder">V.O.I.C.E. + S</a><a href="#sync">Sealed predictions</a><a href="#maths">Context matters</a><a href="#field">The field</a><a href="#share">Share</a>
+  <a href="#bridge">The bridge</a><a href="#symmathesy">Symmathesy</a><a href="#know-ledge">The know-ledge</a><a href="#hierarchy">Hierarchy</a><a href="#contract">The contract</a><a href="#separation">When the agent leaves</a><a href="#ladder">V.O.I.C.E. + S</a><a href="#sync">Sealed predictions</a><a href="#maths">Context matters</a><a href="#field">The field</a><a href="#share">Share</a>
 </nav>
 
 <section class="band" id="symmathesy"><div class="wrap">
@@ -172,6 +172,82 @@ html{scroll-padding-top:72px}
   </div>
   <p class="fail"><strong>Critical failure:</strong> steering someone astray. A weak or missing source, a hidden doubt, or a decision made for the person. Stop, say so, correct it.</p>
 </div></section>
+
+<style>
+.es .stagepick{margin-top:16px}
+.es button[aria-pressed=true]{background:#7c75ff;border-color:#7c75ff;color:#fff}
+.es #es-lay{margin-left:auto}
+.es svg{width:100%;height:auto;display:block;border-radius:14px}
+.es #es-cap{min-height:52px;margin:12px 0}
+.es details{margin:0 0 14px}
+.es summary{cursor:pointer;min-height:32px;color:var(--sun-ink);font-weight:700}
+.es .eq{font-family:"STIX Two Math","Cambria Math","Times New Roman","DejaVu Serif",serif;font-size:19px;overflow-x:auto}
+.es a{color:var(--sun-ink);font-weight:700}
+</style>
+<section class="band es" id="separation"><div class="wrap">
+  <h2>What stays when the agent leaves</h2>
+  <p>Ethical separation: the person and the agent both take part, but not as equals. The person carries the learning, the consequences and the relationships. The agent carries the quality of its work, and can change or go away.</p>
+  <blockquote>“More of a mechanic when I need one than someone I can be alone with like a partner.” <span class="muted">Janus Hughes</span></blockquote>
+  <div class="stagepick">
+    <button type="button" data-es="0" aria-pressed="true">With the agent</button>
+    <button type="button" data-es="1" aria-pressed="false">The agent leaves</button>
+    <button type="button" id="es-lay" hidden>Build the next piece</button>
+  </div>
+  <svg viewBox="0 150 1080 370" role="img" aria-label="A person and an AI agent on the bridge. When the agent leaves, its scaffolding goes, what they built together stays, and the blank pieces are for the person to build.">
+    <rect y="150" width="1080" height="370" fill="#101010"/>
+    <rect y="470" width="1080" height="50" fill="#221f44"/>
+    <path d="M0 330H300L285 400L300 470H0Z" fill="#2e2e2e"/><path d="M0 330H300L294 352H0Z" fill="#404040"/>
+    <path d="M780 330H1080V470H790L775 400Z" fill="#2e2e2e"/><path d="M780 330H1080V352H786Z" fill="#404040"/>
+    <path d="M880 330V250L955 195L1030 250V330Z" fill="#d4d4d4"/>
+    <path d="M868 254L955 185L1042 254" fill="none" stroke="#fafafa" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="935" y="260" width="40" height="36" rx="4" fill="#7c75ff"/>
+    <rect x="800" y="262" width="62" height="68" rx="8" fill="#fafafa"/><rect x="800" y="262" width="62" height="18" rx="6" fill="#f0a35e"/>
+    <text x="831" y="312" text-anchor="middle" font-size="20" font-weight="800" fill="#17171a">PAY</text>
+    <g id="es-scaf"></g>
+    <path d="M300 470Q540 210 780 470" fill="none" stroke="#7c75ff" stroke-width="9" stroke-linecap="round"/>
+    <g id="es-art"></g>
+  </svg>
+  <p id="es-cap" aria-live="polite"></p>
+  <details><summary>How would we know it stayed?</summary>
+    <p>The picture is the goal. The ownership ratio is the check:</p>
+    <p class="eq">Ω = (M<sub>after</sub> − M<sub>without</sub>) / (M<sub>with</sub> − M<sub>without</sub>)</p>
+    <p>M is how long a person goes between failures: before any bridge, while the agent is there, and some time after it has gone. Ω = 1 means they kept the whole gain. Ω = 0 means it left with the agent.</p>
+  </details>
+  <p class="muted">A proposal in version 4 of the paper. Nobody has tested it yet. <a href="https://janussanders.github.io/bamm-installers/learn/the-bridge-practice/#separation" target="_blank" rel="noopener">Try it in the Practice Room, room 10</a>.</p>
+</div></section>
+<script>
+{
+const $=i=>document.getElementById(i),N=12,X0=300,W=40,TOGETHER=7,tabs=document.querySelectorAll('[data-es]');
+let phase=0,mine=0;
+const deck=x=>{const u=(x-X0)/(N*W);return u<=0||u>=1?330:330-22*4*u*(1-u)};
+const arch=x=>{const t=(x-300)/480;return 470-520*t+520*t*t};
+const body=(x,y,c,head,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">${head}<path d="M0-51V-23L-12-2M0-23L12-2M-15-40H15"/></g>`;
+const person=(x,y)=>body(x,y,'#7c75ff','<circle cy="-62" r="11"/>');
+const agent=(x,y)=>body(x,y,'#f0a35e','<rect x="-12" y="-75" width="24" height="24" rx="7"/>',0.8);
+function draw(){
+ const built=phase===0?N:Math.min(TOGETHER+mine,N);
+ let sc='',s='';
+ for(let i=0;i<N;i++){
+  const xa=X0+i*W+1,xb=X0+(i+1)*W-1,cx=X0+i*W+20,ya=deck(xa),yb=deck(xb);
+  const d=`M${xa} ${ya}L${xb} ${yb}L${xb} ${yb+16}L${xa} ${ya+16}Z`;
+  if(phase===0)sc+=`<path d="M${cx} ${arch(cx)}V470${i<N-1?`M${cx} ${arch(cx)+16}L${cx+W} 466`:''}" stroke="#737373" stroke-width="5" fill="none"/>`;
+  if(i<built){
+   const c=i<TOGETHER?'#a5a0ff':'#7c75ff',gap=x=>Math.max(arch(x),deck(x)+16);
+   s+=`<path d="M${cx} ${deck(cx)+16}V${gap(cx)}M${xa} ${deck(xa)+16}L${cx} ${gap(cx)}L${xb} ${deck(xb)+16}" stroke="${c}" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="${d}" fill="#d4d4d4"/>`;
+  }else s+=`<path d="${d}" fill="none" stroke="#a1a1a1" stroke-width="2" stroke-dasharray="5 4"/>`;
+ }
+ if(phase===0)s+=person(480,deck(480))+agent(600,deck(600));
+ else{const x=X0+built*W-20;s+=built===N?person(780,330):person(x,deck(x));}
+ $('es-scaf').innerHTML=sc;$('es-art').innerHTML=s;
+ $('es-cap').textContent=phase===0?'You and the agent work together, with scaffolding below the arch.':built===N?'You built the rest yourself. The whole bridge stands on its own.':mine?'The new violet supports are the ones you built.':'The agent and its scaffolding are gone. What you built together stays. The blank pieces are yours.';
+ const l=$('es-lay');l.hidden=phase!==1;l.textContent=built===N?'Start over':'Build the next piece';
+ tabs.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.es===phase));
+}
+tabs.forEach(b=>b.addEventListener('click',()=>{phase=+b.dataset.es;mine=0;draw();}));
+$('es-lay').addEventListener('click',()=>{mine=TOGETHER+mine>=N?0:mine+1;draw();});
+draw();
+}
+</script>
 
 <style>
 .modes{display:flex;gap:6px;margin:6px 0 14px}

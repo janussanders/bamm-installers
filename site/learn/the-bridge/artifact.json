@@ -1,6 +1,6 @@
 {
   "id": "the-bridge",
-  "version": 12,
+  "version": 13,
   "title": "The Bridge: a theory for ethical agentic collaboration",
   "summary": "Explore the know-ledge, the five stages of learning, the reality distortion field, and how well an AI agent can predict a person. By Janus Hughes, B.A.M.M! SERVICES INC.",
   "track": "use",
@@ -29,6 +29,9 @@
     },
     {
       "claim": "The Bridge, academic preprint, version 4 (10 December 2026), DOI 10.5281/zenodo.25074642"
+    },
+    {
+      "claim": "Ethical separation: Janus Hughes’s idea, section 4.5 of academic version 4; proposed, not tested"
     }
   ],
   "url": "https://janussanders.github.io/bamm-installers/learn/the-bridge/"
