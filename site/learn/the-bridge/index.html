@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="bamm-artifact" content="the-bridge@13">
+<meta name="bamm-artifact" content="the-bridge@14">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://janussanders.github.io/bamm-installers/learn/the-bridge/">
 <meta property="og:image" content="https://janussanders.github.io/bamm-installers/learn/the-bridge/media/og.png">
@@ -232,8 +232,8 @@ function draw(){
   const d=`M${xa} ${ya}L${xb} ${yb}L${xb} ${yb+16}L${xa} ${ya+16}Z`;
   if(phase===0)sc+=`<path d="M${cx} ${arch(cx)}V470${i<N-1?`M${cx} ${arch(cx)+16}L${cx+W} 466`:''}" stroke="#737373" stroke-width="5" fill="none"/>`;
   if(i<built){
-   const c=i<TOGETHER?'#a5a0ff':'#7c75ff',gap=x=>Math.max(arch(x),deck(x)+16);
-   s+=`<path d="M${cx} ${deck(cx)+16}V${gap(cx)}M${xa} ${deck(xa)+16}L${cx} ${gap(cx)}L${xb} ${deck(xb)+16}" stroke="${c}" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="${d}" fill="#d4d4d4"/>`;
+   const theirs=phase===0&&i>=N-4,c=theirs?'#f0a35e':phase===0||i<TOGETHER?'#a5a0ff':'#7c75ff',gap=x=>Math.max(arch(x),deck(x)+16);
+   s+=`<path d="M${cx} ${deck(cx)+16}V${gap(cx)}M${xa} ${deck(xa)+16}L${cx} ${gap(cx)}L${xb} ${deck(xb)+16}" stroke="${c}" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="${d}" fill="${theirs?c:'#d4d4d4'}"/>`;
   }else s+=`<path d="${d}" fill="none" stroke="#a1a1a1" stroke-width="2" stroke-dasharray="5 4"/>`;
  }
  if(phase===0)s+=person(480,deck(480))+agent(600,deck(600));
