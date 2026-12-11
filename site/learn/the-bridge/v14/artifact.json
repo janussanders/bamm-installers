@@ -1,0 +1,38 @@
+{
+  "id": "the-bridge",
+  "version": 14,
+  "title": "The Bridge: a theory for ethical agentic collaboration",
+  "summary": "Explore the know-ledge, the five stages of learning, the reality distortion field, and how well an AI agent can predict a person. By Janus Hughes, B.A.M.M! SERVICES INC.",
+  "track": "use",
+  "kind": "interactive",
+  "status": "published",
+  "approvedBy": "Janus Hughes",
+  "approvedAt": "2026-12-10",
+  "sources": [
+    {
+      "claim": "The author's words, from his recordings and whiteboards"
+    },
+    {
+      "claim": "Symmathesy, coined by Nora Bateson (ISSS, 2015)"
+    },
+    {
+      "claim": "Five learning strategies: Bäck (1996), after Michalski"
+    },
+    {
+      "claim": "Prediction scores from the first trial, 6 December 2026, with strict and lenient counting"
+    },
+    {
+      "claim": "Eigenvector centrality and the influence field: an illustration with example values (σ 0.28, ℓ 0.9, β 3)"
+    },
+    {
+      "claim": "The Bridge white paper, fifth revision (9 December 2026), B.A.M.M! SERVICES INC."
+    },
+    {
+      "claim": "The Bridge, academic preprint, version 4 (10 December 2026), DOI 10.5281/zenodo.25074642"
+    },
+    {
+      "claim": "Ethical separation: Janus Hughes’s idea, section 4.5 of academic version 4; proposed, not tested"
+    }
+  ],
+  "url": "https://janussanders.github.io/bamm-installers/learn/the-bridge/"
+}
