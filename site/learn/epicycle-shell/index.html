@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="bamm-artifact" content="epicycle-shell@1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epicycle Shell · B.A.M.M! Learn</title>
+<meta name="claude:search" content="An interactive where rotating circles (a complex Fourier series, epicycles) draw a golden spiral or Fibonacci arcs that tilt into a 3D nautilus shell, with prime numbers as glowing dots and hops, and a harmonic sound made from the circles themselves.">
+<style>
+  :root{--bg:#05050b;--panel:#0b0b16;--line:#21213a;--tx:#ececf8;--mute:#9a9ab8;--gold:#ffd27a;--cy:#6fe3ff;--mg:#ff7ad9;--vi:#a78bfa}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 16px 70px}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:10px}
+  h1{font-size:28px;margin:0;letter-spacing:.3px;font-weight:700}
+  h1 span{background:linear-gradient(90deg,var(--cy),var(--vi),var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{margin:0;color:var(--mute);font-size:14px;font-style:italic}
+  .stagebox{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#04040a;box-shadow:0 0 60px rgba(120,100,255,.08)}
+  #stage{display:block;width:100%;height:min(66vh,640px);min-height:340px;cursor:grab;touch-action:none}
+  #stage.drag{cursor:grabbing}
+  #hud{position:absolute;left:14px;top:12px;pointer-events:none;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfd0ee;text-shadow:0 0 8px #000}
+  #hud b{color:#fff;font-size:20px;font-weight:600}
+  #hud .m{color:var(--gold)}
+  #hint{position:absolute;right:14px;top:12px;font-size:12px;color:#7c7ca0;pointer-events:none;text-align:right}
+  .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+  .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .grp>span.l{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.8px}
+  button,select{background:#14142a;color:var(--tx);border:1px solid #32325a;border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+  button:hover,select:hover{border-color:var(--cy)}
+  button.on{background:linear-gradient(180deg,#232359,#171740);border-color:var(--vi);color:#fff}
+  input[type=range]{accent-color:var(--vi);width:150px}
+  input.pos{width:min(420px,70vw)}
+  .val{font-variant-numeric:tabular-nums;min-width:3.2ch;display:inline-block;color:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips button{font-size:12px;padding:4px 10px;border-radius:999px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card h2{margin:0 0 2px;font-size:16px}
+  .card .sub{color:var(--mute);font-size:13px;margin:0 0 8px}
+  .card canvas{width:100%;display:block;border-radius:8px;background:#04040a}
+  .small{font-size:13px;color:var(--mute)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:13.5px;margin-top:8px}
+  .kv span:nth-child(odd){color:var(--mute)}
+  .full{grid-column:1/-1}
+  .pchip{min-width:40px}
+  .out{margin-top:10px;padding:10px 12px;background:#07070f;border:1px solid var(--line);border-radius:8px;font-size:14px;overflow-wrap:anywhere}
+  .out .new{color:var(--gold);font-weight:600}
+  .ok{color:#7dffb0}
+  details{border-top:1px solid var(--line);padding:8px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;color:#e6e6ff;font-weight:600}
+  details p{margin:6px 0 2px;color:#c3c3de;font-size:14px}
+  details p em{color:var(--gold);font-style:normal}
+  details.ctl{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:0}
+  details.ctl>summary{padding:10px 14px;cursor:pointer;font-weight:600;color:#fff}
+  details.ctl>summary small{color:var(--mute);font-weight:400;margin-left:10px}
+  details.ctl[open]>summary{border-bottom:1px solid var(--line)}
+  details.ctl .bar{border:0;border-radius:0;margin:0;background:transparent}
+  details.lesson{padding:0}
+  details.lesson>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px}
+  details.lesson>summary::-webkit-details-marker,details.ctl>summary::-webkit-details-marker{display:none}
+  details.lesson>summary h2{margin:0;font-size:16px}
+  details.lesson>summary .tag{color:var(--mute);font-size:13px}
+  details.lesson>summary::after{content:'+';margin-left:auto;color:var(--mute);font-size:20px;line-height:1}
+  details.lesson[open]>summary::after{content:'–'}
+  details.lesson[open]>summary{border-bottom:1px solid var(--line)}
+  details.lesson>.body{padding:12px 16px 14px}
+  #ov{position:absolute;left:12px;bottom:12px;display:flex;gap:8px}
+  #ov button{padding:6px 11px;background:rgba(14,14,30,.72);border-color:#3a3a66;font-size:15px}
+  #toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(14,14,30,.88);border:1px solid #3a3a66;border-radius:999px;padding:6px 14px;font-size:13px;color:#dfe0ff;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+  #toast.on{opacity:1}
+  .credit{margin-top:22px;color:#6f6f92;font-size:12.5px;text-align:center}
+  .ems{max-height:210px;overflow:auto;font-size:12.5px}
+  .journey{margin:12px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--mute);font-size:14px;max-width:880px}.journey summary{cursor:pointer}.journey b{color:var(--vi)}.journey ul{margin:6px 0 0;padding-left:18px}.journey li{margin:3px 0}
+</style>
+</head>
+<body>
+<style>.testus{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:12px 16px;margin:0;background:oklch(0.145 0 0);border-bottom:1px solid oklch(1 0 0 / 0.1);font:600 15px/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.testus strong{color:oklch(0.985 0 0);font-size:16px;margin-right:4px}.testus a.brand{border:0;background:none;padding:0 4px;margin-right:12px;font-size:20px;font-weight:800;letter-spacing:-0.02em}.testus a.brand em{font-style:normal;color:oklch(0.646 0.222 280)}@media(max-width:560px){.testus a.brand{flex-basis:100%;justify-content:center;margin:0;min-height:32px}}.testus a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid oklch(1 0 0 / 0.2);color:oklch(0.985 0 0);text-decoration:none}.testus a:hover{border-color:oklch(0.646 0.222 280);background:oklch(0.646 0.222 280 / 0.18)}.testus a[aria-current="page"]{background:oklch(0.646 0.222 280);border-color:oklch(0.646 0.222 280)}.testus a:focus-visible{outline:3px solid oklch(0.76 0.15 285);outline-offset:2px}</style>
+<nav class="testus" aria-label="Test Us"><a class="brand" href="https://janussanders.github.io/bamm-installers/learn/">B.A.M.M<em>!</em></a><strong>Learn:</strong><a href="https://janussanders.github.io/bamm-installers/learn/prime-arcs/">Prime Arcs</a><a href="https://janussanders.github.io/bamm-installers/learn/the-bridge/">The Bridge</a><a href="https://janussanders.github.io/bamm-installers/learn/">Discovery</a></nav>
+<div class="wrap">
+  <header>
+    <h1><span>Epicycle Shell</span></h1>
+    <p>Circles turning inside circles draw a golden spiral that never stops. Zoom out from the heart of the shell as the pen climbs. The primes light up as the tip passes.</p>
+    <details class="journey"><summary><b>Our journey</b></summary>
+      <ul>
+        <li>It came from Prime Arcs: we wanted to see the spiral being drawn, not just drawn.</li>
+        <li>Euler's formula turns a complex number into a point going round a circle. Chain those circles head to tail and the tip can trace any closed path. We gave them a golden spiral.</li>
+        <li>A golden spiral looks the same at every scale, so we let the camera zoom out forever while the pen climbs, and the old centre fades. The primes light up as the tip passes them.</li>
+        <li>Built by Janus Hughes with Claude. A picture of the math, not a model of a living shell.</li>
+      </ul></details>
+  </header>
+
+  <div class="stagebox">
+    <canvas id="stage" aria-label="Rotating circles, an epicycle chain, drawing a golden spiral that tilts into a 3D nautilus shell with prime numbers as glowing dots"></canvas>
+    <div id="hud"></div>
+    <div id="hint">drag to tilt and spin &middot; space to pause</div>
+    <div id="ov"><button id="ov-play" title="Draw / pause (space)">⏸</button><button id="ov-sound" title="Sound on / off">🔇</button></div>
+    <div id="toast"></div>
+  </div>
+
+  <details class="ctl" id="heatbox"><summary>Zero-crossing heat map <small>every circle, every moment</small></summary>
+    <div style="padding:12px 14px"><canvas id="heat" style="width:100%;height:354px;display:block;border-radius:8px;background:#04040a"></canvas>
+    <p class="small" style="margin:8px 0 0">Each row is one circle, biggest on top. A cell is how far that arm points sideways at that moment: <span style="color:#ff8a8a">red</span> to the right, <span style="color:#7aa8ff">blue</span> to the left, and the pale line where it crosses zero. The white line is the pen. Every circle that turns k times crosses zero 2·|k| times in one drawing (numbers at the right). Fast small circles flicker; the big slow ones sweep.</p></div>
+  </details>
+
+  <details class="ctl" id="ctl"><summary>Controls <small>fly · fade · reach · shape · circles · turns · tilt · primes · sound</small></summary>
+  <div class="bar">
+    <div class="grp"><button id="play">⏸ Pause</button><span class="l">Draw time</span><input id="period" type="range" min="10" max="90" step="1" value="40"><span class="val" id="periodv">40 s</span></div>
+    <div class="grp"><span class="l">Circles</span><input id="kc" type="range" min="1" max="200" step="1" value="96"><span class="val" id="kcv">96</span></div>
+    <div class="grp"><span class="l">Turns</span><select id="turns"><option>2.5</option><option>3</option><option>4</option></select></div>
+    <div class="grp"><span class="l">Tilt</span><input id="tilt" type="range" min="0" max="1.3" step="0.01" value="0.39"><span class="l">Depth</span><input id="depth" type="range" min="0" max="1.5" step="0.05" value="0.55"></div>
+    <div class="grp"><span class="l">Fly</span><button id="fly" class="on">On</button><span class="l">Fade</span><input id="fade" type="range" min="3" max="40" step="1" value="12"><span class="val" id="fadev">12 s</span></div>
+    <div class="grp"><span class="l">Spin</span><button id="spin" class="on">On</button><span class="l">Circles</span><button id="showc" class="on">Shown</button><span class="l">Ideal curve</span><button id="ideal" class="on">On</button></div>
+    <div class="grp"><span class="l">Prime hops</span><button id="primes" class="on">On</button><span class="l">Reach</span><input id="reach" type="range" min="1" max="6" step="1" value="3"><span class="val" id="reachv">3</span><span class="l">Integers per 2 turns</span><input id="nint" type="range" min="30" max="200" step="10" value="80"><span class="val" id="nintv">80</span><span class="l">Hop trail</span><input id="trail" type="range" min="0.5" max="12" step="0.1" value="4"></div>
+    <div class="grp"><button id="sound">Sound: off</button><span class="l">Tone</span><span class="small">bright</span><input id="tone" type="range" min="0" max="1" step="0.01" value="0.6"><span class="small">deep</span><span class="l">Space</span><span class="small">dry</span><input id="space" type="range" min="0" max="1" step="0.01" value="0.6"><span class="small">hall</span><button id="sreset">Reset sound</button></div>
+  </div>
+  </details>
+
+  <div class="grid">
+    <div class="card"><h2>The circles</h2><p class="sub">The biggest rotating arms, ranked. k is how many turns each makes per drawing.</p><div class="kv mono" id="clist"></div></div>
+    <div class="card"><h2>Fit: how close is the shell?</h2><p class="sub">Distance between the circles' tip and the ideal curve, as a share of the shell's width.</p><canvas id="fit" height="130"></canvas><div class="small" id="fitnote" style="margin-top:8px"></div></div>
+
+    <details class="card full lesson"><summary><h2>Circles that draw anything</h2><span class="tag">Euler and the complex Fourier series</span></summary><div class="body">
+      <p>Euler's formula says e<sup>iθ</sup> = cos θ + i sin θ: raising e to an imaginary power is a point going round a circle. Put the plane's points in complex numbers and a term c·e<sup>2πikt</sup> is an arm of length |c| turning k times while t runs from 0 to 1 (negative k turns the other way). Add the terms head to tail and the tip of the last arm moves along a path. The complex Fourier series says any closed path can be written this way, with c<sub>k</sub> = the average of the path times e<sup>−2πikt</sup>.</p>
+      <p>So the page records the shape as 1,024 points, finds the arms, sorts them biggest first, and lets you choose how many to keep. With few circles you get a rounded blob; with more, the inner turns appear. The faint gold line is the exact curve for comparison.</p>
+    </div></details>
+
+    <details class="card full lesson"><summary><h2>The golden spiral and the Fibonacci shell</h2><span class="tag">φ every quarter turn</span></summary><div class="body">
+      <p>The golden ratio is φ = (1+√5)/2 ≈ 1.618. A logarithmic spiral that grows by φ every quarter turn, r = φ<sup>2θ/π</sup>, is the "golden spiral". Fibonacci numbers 1, 1, 2, 3, 5, 8, 13… have ratios that approach φ, so quarter-circles of those radii laid corner to corner make an approximation, the Fibonacci arcs. Real nautilus shells are close to a logarithmic spiral with a growth factor near 3 per turn, a little gentler than φ⁴ ≈ 6.9, so this is the idealised shape and not a measurement of a shell.</p>
+      <p>The shell look is an illusion we add: the spiral lies flat, we lift each point by an amount that grows with its distance along the path (Depth), then tilt the view. The thin ribs join each point to the same angle one whorl inside, like the walls of a chambered shell.</p>
+    </div></details>
+
+    <details class="card full lesson"><summary><h2>The prime jumps</h2><span class="tag">a choice, not a law</span></summary><div class="body">
+      <p>The spiral never ends. A log spiral looks the same at every scale: grow it by φ⁸ (two turns) and it lies on itself. So the page draws one shell with the circles, and each time the pen nears the end of that shell it carries on in the next one, which is the same shell 47 times bigger, while the camera keeps zooming out so the pen stays the same distance from the screen centre. The old centre shrinks away and fades, and the picture never returns to it. A prime lights up only when the pen's tip passes it, and its arcs then leave from the tip back toward the earlier primes (Reach sets how many). Fade sets how long things take to dissolve. We lay the whole numbers 1, 2, 3… along the spiral at equal steps of path, and light the primes. As the pen passes a prime, a hop lifts off the shell and lands on the next prime, with its length written in gold. That the hops sit on a spiral is our drawing choice. Sunflowers use a golden angle between seeds, a different thing; there are known patterns of primes along a spiral of whole numbers (the Ulam spiral shows diagonal lines), but this page does not claim a connection between primes and the golden ratio.</p>
+    </div></details>
+
+    <details class="card full lesson"><summary><h2>How it sounds</h2><span class="tag">the circles are the instrument</span></summary><div class="body">
+      <p>Each of the eight biggest circles is a pure tone at k times a base note, so the arms are literally harmonics. A circle's loudness follows how far its arm points sideways at that moment, so the sound breathes as the arms turn. Left-turning and right-turning arms sit left and right in the stereo field. Every prime the pen passes rings a soft bell, with pitches drawn from Fibonacci ratios (3/2, 5/3, 8/5, 13/8, 2). Tone moves the base note from bright to deep and Space from dry to hall.</p>
+    </div></details>
+  </div>
+  <div class="credit">Built by Janus Hughes with Claude. A picture of the math, not a model of a living shell. Everything runs in this page; nothing is sent anywhere.</div>
+</div>
+<script>
+const TAU = Math.PI * 2, PHI = (1 + Math.sqrt(5)) / 2;
+const $ = id => document.getElementById(id);
+const cv = $('stage'), ctx = cv.getContext('2d');
+const St = { fly: true, reach: 3, fade: 12, shape: 'log', period: 40, kc: 96, turns: 2.5, tilt: 0.39, depth: 0.55, spin: true, circles: true, ideal: true, primes: true, nint: 80, trail: 4, sound: false, tone: 0.6, space: 0.6, play: true, yaw: 0.5 };
+const M = 1024, TS = 0.93, J = 720, KM = 100;
+let cw = 0, ch = 0, dpr = 1;
+function resize() { dpr = Math.min(2, window.devicePixelRatio || 1); const r = cv.getBoundingClientRect(); cw = r.width; ch = r.height; cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+window.addEventListener('resize', resize);
+
+/* ---------- the shape: a closed path in the complex plane ---------- */
+let rawPt, TEFF = 2.5, NORM = { ox: 0, oy: 0, sc: 1 };
+function buildShape() {
+  if (St.shape === 'log') {
+    const b = 2 * Math.log(PHI) / Math.PI, tm = TAU * St.turns; TEFF = St.turns;
+    rawPt = s => { const th = s * tm, r = Math.exp(b * (th - tm)); return [r * Math.cos(th), r * Math.sin(th)]; };
+  } else {
+    const nq = Math.max(6, Math.round(4 * St.turns)); TEFF = nq / 4;
+    const F = [1, 1]; while (F.length < nq) F.push(F[F.length - 1] + F[F.length - 2]);
+    const per = 80, tab = []; let x = 0, y = 0, h = 0;
+    for (let q = 0; q < nq; q++) {
+      const r = F[q], nx = -Math.sin(h), ny = Math.cos(h), cx = x + r * nx, cy = y + r * ny;
+      for (let i = 0; i < per; i++) { const a = h - Math.PI / 2 + (Math.PI / 2) * i / per; tab.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+      const ae = h; x = cx + r * Math.cos(ae); y = cy + r * Math.sin(ae); h += Math.PI / 2;
+    }
+    tab.push([x, y]);
+    rawPt = s => { const f = Math.min(tab.length - 1.001, s * (tab.length - 1)), i = Math.floor(f), t = f - i; return [tab[i][0] * (1 - t) + tab[i + 1][0] * t, tab[i][1] * (1 - t) + tab[i + 1][1] * t]; };
+  }
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (let i = 0; i <= 2000; i++) { const p = rawPt(i / 2000); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
+  NORM = { ox: 0, oy: 0, sc: 1 };
+}
+const pointAt = s => { const p = rawPt(s); return [(p[0] - NORM.ox) / NORM.sc, (p[1] - NORM.oy) / NORM.sc]; };
+const sstep = t => t * t * (3 - 2 * t);
+function closedPath(tau) { // the spiral, then a smooth chord home
+  if (tau < TS) return pointAt(tau / TS);
+  const a = pointAt(1), b = pointAt(0), t = sstep((tau - TS) / (1 - TS)); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+}
+
+/* ---------- the circles: complex Fourier coefficients ---------- */
+let COEF = [], IDEAL = [], REC = [], ERR = [], MEANERR = 0;
+function buildCoef() {
+  const z = []; for (let m = 0; m < M; m++) z.push(closedPath(m / M));
+  COEF = [];
+  for (let k = -KM; k <= KM; k++) {
+    let re = 0, im = 0;
+    for (let m = 0; m < M; m++) { const a = -TAU * k * m / M, c = Math.cos(a), s = Math.sin(a); re += z[m][0] * c - z[m][1] * s; im += z[m][0] * s + z[m][1] * c; }
+    re /= M; im /= M; COEF.push({ k, re, im, amp: Math.hypot(re, im) });
+  }
+  COEF.sort((a, b) => b.amp - a.amp);
+  IDEAL = []; for (let j = 0; j <= J; j++) IDEAL.push(pointAt(j / J));
+}
+function chainAt(tau, K, out) { // sum of the first K circles; out collects centres
+  let x = 0, y = 0;
+  for (let i = 0; i < K; i++) {
+    const c = COEF[i], a = TAU * c.k * tau, ex = Math.cos(a), ey = Math.sin(a), dx = c.re * ex - c.im * ey, dy = c.re * ey + c.im * ex;
+    if (out) out.push([x, y, c.amp, dx, dy]); x += dx; y += dy;
+  }
+  return [x, y];
+}
+function buildRec() { if (heatImg !== undefined && typeof buildHeat === 'function' && $('heatbox').open) setTimeout(buildHeat, 0);
+  REC = []; ERR = []; let sum = 0;
+  for (let j = 0; j <= J; j++) { const p = chainAt(j / J * TS, St.kc); REC.push(p); const e = Math.hypot(p[0] - IDEAL[j][0], p[1] - IDEAL[j][1]) / 2; ERR.push(e); sum += e; }
+  MEANERR = sum / (J + 1); drawFit(); listCircles();
+}
+function rebuildAll() { buildShape(); buildCoef(); buildRec(); resetPen(); if ($('heatbox').open) buildHeat(); }
+
+/* ---------- endless spiral: windows of one shell, each FSC times bigger than the last ---------- */
+const JEND = Math.round(0.96 * J), NT = 2, BG = 2 * Math.log(PHI) / Math.PI;
+let SH = 0, FSC = 1, CAM = 100, RHO = 1, pk = 0, pj = 0;
+function setWin() { SH = Math.round(NT / St.turns * J); FSC = Math.pow(PHI, 4 * NT); }
+const rawRho = s => Math.exp(BG * TAU * St.turns * (s - 1));
+let pitch = St.tilt;
+const PR = [0, 0, 0];
+function proj(x, y, z) {
+  const cy_ = Math.cos(St.yaw), sy_ = Math.sin(St.yaw), x1 = x * cy_ - y * sy_, y1 = x * sy_ + y * cy_;
+  const cp = Math.cos(pitch), sp = Math.sin(pitch), ys = y1 * cp - z * sp, zs = y1 * sp + z * cp;
+  const k = 1 / (1 - 0.22 * Math.max(-3, Math.min(3, zs / RHO)));
+  PR[0] = cw / 2 + x1 * CAM * k; PR[1] = ch / 2 - ys * CAM * k + ch * 0.02; PR[2] = k; return PR;
+}
+const hueI = I => (205 + 0.09 * I) % 360;
+function recAtArr(arr, f) { f = Math.max(0, Math.min(J - 0.001, f)); const i = Math.floor(f), t = f - i; return [arr[i][0] * (1 - t) + arr[i + 1][0] * t, arr[i][1] * (1 - t) + arr[i + 1][1] * t]; }
+function relPoint(I, arr) { // the point at absolute sample I, in the current window's units
+  let kk, j; if (I <= JEND) { kk = 0; j = I; } else { kk = Math.ceil((I - JEND) / SH); j = I - kk * SH; }
+  const g = Math.pow(FSC, kk - pk), p = recAtArr(arr, j), x = p[0] * g, y = p[1] * g; return [x, y, St.depth * 0.45 * Math.hypot(x, y)];
+}
+const projP = P3 => proj(P3[0], P3[1], P3[2]);
+
+/* ---------- primes and hops ---------- */
+let PR_LIST = sieve(20000), HOPS = [], DOTS = [], lastCount = 0, flash = {}, clock = 0;
+function sieve(n) { const a = new Uint8Array(n + 1).fill(1); a[0] = a[1] = 0; for (let i = 2; i * i <= n; i++) if (a[i]) for (let j = i * i; j <= n; j += i) a[j] = 0; const r = []; for (let i = 2; i <= n; i++) if (a[i]) r.push(i); return r; }
+function resetPen() { HOPS = []; DOTS = []; lastCount = 0; flash = {}; pk = 0; pj = 0; setWin(); }
+const iOf = p => p * SH / St.nint;
+const ageA = t => Math.exp(-(clock - t) / St.fade);
+function hopPt(Ia, Ib, u, gap, lift) {
+  const I = Ia + (Ib - Ia) * u, P3 = relPoint(I, REC), r = Math.hypot(P3[0], P3[1]) || 1, L = lift * 0.045 * Math.pow(gap, 0.75) * Math.sin(Math.PI * u) * r * 0.35;
+  return proj(P3[0] + 0.55 * L * P3[0] / r, P3[1] + 0.55 * L * P3[1] / r, P3[2] + 0.9 * L * (0.4 + St.depth));
+}
+function drawHops(Ipen, span) {
+  const nAbs = Ipen * St.nint / SH; if (PR_LIST[PR_LIST.length - 1] < nAbs + 50) PR_LIST = sieve(PR_LIST[PR_LIST.length - 1] * 2);
+  const pl = PR_LIST; let count = lastCount; while (count < pl.length && pl[count] <= nAbs) count++;
+  for (let i = lastCount; i < count; i++) {
+    const p = pl[i]; DOTS.push({ p, t: clock }); flash[p] = clock; bell(i, p - (pl[i - 1] || 0));
+    for (let j = 1; j <= St.reach; j++) { if (i - j < 0) break; const a = pl[i - j]; HOPS.push({ a, b: p, j, t0: clock + (j - 1) * 0.14, dur: 0.35 + 0.05 * Math.min(p - a, 14) }); }
+  }
+  lastCount = count; ctx.globalCompositeOperation = 'lighter';
+  const rel = I => Math.max(0, 1 - (Ipen - I) / span);
+  DOTS = DOTS.filter(d => ageA(d.t) > 0.03 && iOf(d.p) > Ipen - span);
+  for (const d of DOTS) {
+    const I = iOf(d.p), pr = projP(relPoint(I, REC)), f = Math.max(0, 1 - (clock - (flash[d.p] || -9)) / 0.7), h = hueI(I), al = ageA(d.t) * Math.pow(rel(I), 1.2), R = 6 + 10 * f;
+    const g = ctx.createRadialGradient(pr[0], pr[1], 0, pr[0], pr[1], R); g.addColorStop(0, `hsla(${h},100%,88%,${(0.6 + 0.4 * f) * al})`); g.addColorStop(1, `hsla(${h},100%,70%,0)`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(pr[0], pr[1], R, 0, TAU); ctx.fill();
+    ctx.fillStyle = `rgba(255,255,255,${al})`; ctx.beginPath(); ctx.arc(pr[0], pr[1], 1.6 + f, 0, TAU); ctx.fill();
+  }
+  HOPS = HOPS.filter(h => ageA(h.t0 + h.dur) > 0.03 && iOf(h.a) > Ipen - span);
+  for (const h of HOPS) {
+    const tt = (clock - h.t0) / h.dur; if (tt < 0) continue;
+    const Ia = iOf(h.a), Ib = iOf(h.b), prog = tt >= 1 ? 1 : 1 - Math.pow(1 - tt, 2), fa = (tt < 1 ? 1 : ageA(h.t0 + h.dur)) / (1 + 0.3 * (h.j - 1)) * Math.pow(rel(Ia), 1.2);
+    const hue = (hueI(Ib) + (h.j - 1) * 16) % 360, gap = h.b - h.a, lift = 1 + 0.35 * (h.j - 1), n = 22;
+    ctx.beginPath(); let hx = 0, hy = 0;
+    for (let s = 0; s <= n; s++) { const p = hopPt(Ib, Ia, prog * s / n, gap, lift); /* launched from the tip, at the prime it just passed */ if (s) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); hx = p[0]; hy = p[1]; }
+    ctx.lineWidth = 4; ctx.strokeStyle = `hsla(${hue},95%,62%,${0.12 * fa})`; ctx.stroke();
+    ctx.lineWidth = h.j === 1 ? 1.8 : 1.1; ctx.strokeStyle = `hsla(${hue},95%,72%,${0.7 * fa})`; ctx.stroke();
+    if (tt < 1) { const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 9); g.addColorStop(0, `hsla(${hue},100%,92%,${0.95 * Math.min(1, fa * 2)})`); g.addColorStop(1, `hsla(${hue},100%,70%,0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy, 9, 0, TAU); ctx.fill(); }
+    if (h.j === 1 && prog > 0.4 && cw > 420) { const ap = hopPt(Ib, Ia, 0.5, gap, lift); ctx.globalCompositeOperation = 'source-over'; ctx.font = '600 12px ui-monospace,Menlo,monospace'; ctx.textAlign = 'center'; ctx.fillStyle = `hsla(${hue},100%,86%,${Math.min(1, (prog - 0.4) * 3) * fa})`; ctx.fillText('+' + gap, ap[0], ap[1] - 6); ctx.globalCompositeOperation = 'lighter'; }
+  }
+}
+
+/* ---------- drawing ---------- */
+function drawChain(tauC, g, alpha, out) { // the epicycle circles of one window; g = its size in current units
+  out.length = 0; const tip = chainAt(tauC, St.kc, out), diag = Math.hypot(cw, ch);
+  for (let i = 0; i < out.length; i++) {
+    const o = out[i], r = o[2] * g * CAM; if (r < 1.1) break; const big = Math.max(0.15, Math.min(1, 1.3 - r / Math.hypot(cw, ch)));
+    const pc = proj(o[0] * g, o[1] * g, 0), d = Math.hypot(pc[0] - cw / 2, pc[1] - ch / 2), a = alpha * big * Math.max(0.12, 0.6 - i * 0.012);
+    const cxs = pc[0], cys = pc[1], rv = r * Math.max(0.15, Math.cos(pitch));
+    const far = d - r > diag * 0.55 || rv - d > diag * 0.55 + 20 || r > diag * 1.2; if (r > diag * 1.6) continue;
+    if (!far) {
+      ctx.lineWidth = 1; ctx.strokeStyle = `rgba(150,170,255,${a * 0.55})`; ctx.beginPath();
+      const ns = Math.min(720, Math.max(48, Math.ceil(r / 5)));
+      for (let s = 0; s <= ns; s++) { const t = s / ns * TAU, p = proj((o[0] + o[2] * Math.cos(t)) * g, (o[1] + o[2] * Math.sin(t)) * g, 0); if (s) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }
+      ctx.stroke();
+    }
+    const pe = proj((o[0] + o[3]) * g, (o[1] + o[4]) * g, 0); ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.beginPath(); ctx.moveTo(cxs, cys); ctx.lineTo(pe[0], pe[1]); ctx.stroke();
+  }
+  return tip;
+}
+const OUTA = [], OUTB = [];
+function frame() {
+  ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#04040a'; ctx.fillRect(0, 0, cw, ch);
+  const sPen = pj / J; RHO = rawRho(sPen); CAM = Math.min(cw, ch) * 0.34 / RHO;
+  const Ipen = pk * SH + pj, Jt = Math.max(2, Math.round(J / St.turns)), span = 2.6 * Jt, i0 = Math.max(0, Math.floor(Ipen - span));
+  ctx.globalCompositeOperation = 'lighter';
+  const fadeAt = I => Math.pow(Math.max(0, 1 - (Ipen - I) / span), 1.6);
+  if (St.ideal) { ctx.lineWidth = 1; ctx.beginPath(); for (let I = i0; I <= Ipen; I += 3) { const p = projP(relPoint(I, IDEAL)); if (I === i0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); } ctx.strokeStyle = 'rgba(255,210,122,0.14)'; ctx.stroke(); }
+  for (let I = Math.max(i0, Jt); I <= Ipen; I += 4) { // ribs: each point to the same angle one whorl inside
+    const aa = fadeAt(I) * 0.22; if (aa < 0.01) continue; const a = projP(relPoint(I, REC)), ax = a[0], ay = a[1], b = projP(relPoint(I - Jt, REC));
+    ctx.strokeStyle = `hsla(${hueI(I)},80%,62%,${aa})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(b[0], b[1]); ctx.stroke();
+  }
+  let pa = projP(relPoint(i0, REC)), px = pa[0], py = pa[1];
+  for (let I = i0 + 3; I <= Ipen + 0.001; I += 3) { // the trail the tip has drawn; the old centre dissolves
+    const I2 = Math.min(I, Ipen), b = projP(relPoint(I2, REC)), h = hueI(I2), al = fadeAt(I2);
+    if (al > 0.01) { ctx.lineWidth = 5; ctx.strokeStyle = `hsla(${h},95%,60%,${0.10 * al})`; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.lineWidth = 1.9; ctx.strokeStyle = `hsla(${h},95%,72%,${0.85 * al})`; ctx.stroke(); }
+    px = b[0]; py = b[1];
+  }
+  if (St.primes) drawHops(Ipen, span);
+  const tauC = (pj / J) * TS, zs = Math.max(JEND - SH, Math.floor(0.72 * J)), zone = pj > Math.max(zs, J - SH + 0.03 * J) ? sstep(Math.min(1, (pj - Math.max(zs, J - SH + 0.03 * J)) / (JEND - Math.max(zs, J - SH + 0.03 * J)))) : 0;
+  let tip;
+  if (St.circles) {
+    tip = drawChain(tauC, 1, 1 - zone, OUTA);
+    if (zone > 0) drawChain(((pj - SH) / J) * TS, FSC, zone, OUTB);
+  } else tip = chainAt(tauC, St.kc, null);
+  const pt = proj(tip[0], tip[1], St.depth * 0.45 * Math.hypot(tip[0], tip[1])), hh = hueI(Ipen), g = ctx.createRadialGradient(pt[0], pt[1], 0, pt[0], pt[1], 16);
+  g.addColorStop(0, `hsla(${hh},100%,92%,1)`); g.addColorStop(1, `hsla(${hh},100%,70%,0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(pt[0], pt[1], 16, 0, TAU); ctx.fill();
+  $('hud').innerHTML = `<b>${Math.round(Ipen * St.nint / SH)}</b> &nbsp;${lastCount ? 'prime #' + lastCount + ' = ' + PR_LIST[lastCount - 1] : ''}<br><span class="m">zoom ×${(CAM / (Math.min(cw, ch) * 0.34)).toExponential(1)} · ${St.kc} circles</span>`;
+  padUpdate(tauC); drawHeat(tauC);
+}
+
+/* ---------- zero-crossing heat map of the circles ---------- */
+const hm = $('heat'), hctx = hm.getContext('2d'), HR = 28, HC = 360; let heatImg = null;
+function buildHeat() {
+  const w = hm.clientWidth || 600, h = HR * 12; hm.width = w * dpr; hm.height = (h + 18) * dpr; hm.style.height = (h + 18) + 'px';
+  const off = document.createElement('canvas'); off.width = HC; off.height = HR; const o = off.getContext('2d'), im = o.createImageData(HC, HR);
+  const crosses = [];
+  for (let r = 0; r < HR; r++) {
+    const c = COEF[r]; let cnt = 0, prev = null;
+    for (let x = 0; x < HC; x++) {
+      const t = x / HC, v = (c.re * Math.cos(TAU * c.k * t) - c.im * Math.sin(TAU * c.k * t)) / (c.amp || 1);
+      const j = (r * HC + x) * 4, tt = (v + 1) / 2, near = Math.abs(v) < 0.07;
+      let R, G, B; if (near) { R = 255; G = 244; B = 210; } else if (v > 0) { R = 60 + 190 * v; G = 40 + 70 * v; B = 70 - 30 * v; } else { R = 30; G = 60 - 40 * v; B = 110 - 150 * v; }
+      im.data[j] = R; im.data[j + 1] = G; im.data[j + 2] = B; im.data[j + 3] = 255;
+      if (prev !== null && (prev > 0) !== (v > 0)) cnt++; prev = v;
+    }
+    crosses.push(cnt);
+  }
+  o.putImageData(im, 0, 0); heatImg = { off, crosses };
+}
+function drawHeat(tauC) {
+  if (!$('heatbox').open || !heatImg) return;
+  const w = hm.clientWidth || 600, h = HR * 12; hctx.setTransform(dpr, 0, 0, dpr, 0, 0); hctx.clearRect(0, 0, w, h + 18);
+  hctx.imageSmoothingEnabled = false; hctx.drawImage(heatImg.off, 40, 0, w - 78, h);
+  hctx.font = '10px ui-monospace,Menlo,monospace'; hctx.fillStyle = '#9a9ab8'; hctx.textAlign = 'right';
+  for (let r = 0; r < HR; r += 2) hctx.fillText('k=' + (COEF[r].k >= 0 ? '+' : '') + COEF[r].k, 36, r * 12 + 9);
+  hctx.textAlign = 'left'; for (let r = 0; r < HR; r += 2) hctx.fillText(heatImg.crosses[r], w - 34, r * 12 + 9);
+  hctx.textAlign = 'center'; hctx.fillText('drawing time τ: 0 → 1 (the shell is drawn over the first 93%)', w / 2, h + 13);
+  const x = 40 + (w - 78) * tauC / TS * TS; hctx.strokeStyle = '#fff'; hctx.lineWidth = 1.5; hctx.beginPath(); hctx.moveTo(x, 0); hctx.lineTo(x, h); hctx.stroke();
+}
+$('heatbox').addEventListener('toggle', () => { if ($('heatbox').open) { buildHeat(); } });
+
+/* ---------- side panels ---------- */
+function listCircles() {
+  const mx = COEF[0].amp, rows = []; for (let i = 0; i < 8; i++) { const c = COEF[i]; rows.push(`<span>k = ${c.k >= 0 ? '+' : ''}${c.k}</span><span>${(c.amp / mx * 100).toFixed(0)}% ${c.k === 0 ? '(the centre)' : c.k > 0 ? 'turns left' : 'turns right'}</span>`); }
+  $('clist').innerHTML = rows.join('');
+}
+const fitc = $('fit'), fctx = fitc.getContext('2d');
+function drawFit() {
+  const w = fitc.clientWidth || 300, h = 130; fitc.width = w * dpr; fitc.height = h * dpr; fctx.setTransform(dpr, 0, 0, dpr, 0, 0); fctx.clearRect(0, 0, w, h);
+  const mx = Math.max(0.05, ...ERR); fctx.beginPath(); fctx.moveTo(0, h - 4);
+  for (let j = 0; j <= J; j += 3) fctx.lineTo(j / J * w, h - 4 - ERR[j] / mx * (h - 14)); fctx.lineTo(w, h - 4); fctx.closePath(); fctx.fillStyle = 'rgba(111,227,255,0.25)'; fctx.fill();
+  fctx.strokeStyle = '#6fe3ff'; fctx.lineWidth = 1.2; fctx.stroke(); fctx.fillStyle = '#9a9ab8'; fctx.font = '11px ui-monospace,Menlo,monospace'; fctx.fillText('start of the shell → the mouth', 4, 12);
+  $('fitnote').textContent = `Average distance from the ideal curve: ${(MEANERR * 100).toFixed(2)}% of the shell's width, with ${St.kc} circles. The inner whorls are the hardest: they are tiny next to the outer one.`;
+}
+
+/* ---------- sound: the circles are the instrument ---------- */
+let AC = null, master, dry, send, wet, lo, hi, pads = [], toastT = 0;
+const FIBR = [1, 1.5, 5 / 3, 1.6, 1.625, 2];
+const f0 = () => 220 * Math.pow(2, -2.2 * St.tone);
+function ensureAudio() {
+  if (AC) return true; const A = window.AudioContext || window.webkitAudioContext; if (!A) return false;
+  AC = new A(); master = AC.createGain(); master.gain.value = 0.9; lo = AC.createBiquadFilter(); lo.type = 'lowshelf'; lo.frequency.value = 200; hi = AC.createBiquadFilter(); hi.type = 'highshelf'; hi.frequency.value = 3000;
+  dry = AC.createGain(); send = AC.createGain(); wet = AC.createGain(); wet.gain.value = 0.8; const conv = AC.createConvolver(), len = Math.floor(AC.sampleRate * 3.2), buf = AC.createBuffer(2, len, AC.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); } conv.buffer = buf;
+  dry.connect(master); send.connect(conv); conv.connect(wet); wet.connect(master); master.connect(lo); lo.connect(hi); hi.connect(AC.destination);
+  for (let i = 0; i < 8; i++) { const o = AC.createOscillator(), g = AC.createGain(), p = AC.createStereoPanner(); o.type = 'sine'; g.gain.value = 0; o.connect(g); g.connect(p); p.connect(dry); p.connect(send); o.start(); pads.push({ o, g, p }); }
+  applyTone(); applySpace(); return true;
+}
+function applyTone() { if (!AC) return; lo.gain.value = 9 * St.tone - 2; hi.gain.value = 8 * (1 - St.tone) - 5; }
+function applySpace() { if (!AC) return; const sp = St.space; send.gain.value = sp <= 0.5 ? sp * 2 : 1 + (sp - 0.5) * 1.6; dry.gain.value = 1 - 0.4 * Math.max(0, sp - 0.5); }
+function padUpdate(t) {
+  if (!AC || !St.sound) return; const now = AC.currentTime, top = COEF.filter(c => c.k !== 0).slice(0, 8), mx = top[0].amp;
+  top.forEach((c, i) => { const P = pads[i]; let f = f0() * Math.abs(c.k); while (f > 1500) f /= 2;
+    const a = TAU * c.k * t, proj = (c.re * Math.cos(a) - c.im * Math.sin(a)) / c.amp, lv = 0.07 * Math.pow(c.amp / mx, 0.55) * (0.55 + 0.45 * (0.5 + 0.5 * proj));
+    P.o.frequency.setTargetAtTime(f, now, 0.1); P.g.gain.setTargetAtTime(St.play ? lv : 0, now, 0.15); P.p.pan.setTargetAtTime(c.k > 0 ? -0.6 : 0.6, now, 0.3); });
+}
+let lastBell = 0;
+function bell(i, gap) {
+  if (!AC || !St.sound) return; const now = AC.currentTime; if (now - lastBell < 0.06) return; lastBell = now;
+  const f = f0() * 4 * FIBR[i % 6] * (i % 12 < 6 ? 1 : 2), o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), p = AC.createStereoPanner();
+  o.type = 'sine'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2.005; const g2 = AC.createGain(); g2.gain.value = 0.25; p.pan.value = Math.sin(i * 1.7) * 0.6;
+  g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.18, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8 + Math.min(gap, 8) * 0.2);
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(p); p.connect(dry); p.connect(send); o.start(now); o2.start(now); o.stop(now + 3); o2.stop(now + 3);
+}
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+function setSound(on) {
+  if (on && !ensureAudio()) { toast('This browser has no audio'); return; }
+  St.sound = on; $('sound').textContent = 'Sound: ' + (on ? 'on' : 'off'); $('sound').classList.toggle('on', on); $('ov-sound').textContent = on ? '🔊' : '🔇';
+  if (on) { AC.resume().then(() => { toast(AC.state === 'running' ? 'Sound on: the circles are the instrument' : 'Your browser blocked audio. Click the page, then try again.'); bell(0, 4); }); }
+  else if (AC) pads.forEach(P => P.g.gain.setTargetAtTime(0, AC.currentTime, 0.1));
+}
+
+/* ---------- controls ---------- */
+function setPlay(on) { St.play = on; $('play').textContent = on ? '⏸ Pause' : '▶ Draw'; $('ov-play').textContent = on ? '⏸' : '▶'; }
+const tog = (id, key, on, off) => { $(id).onclick = () => { St[key] = !St[key]; $(id).textContent = St[key] ? on : off; $(id).classList.toggle('on', St[key]); }; };
+tog('spin', 'spin', 'On', 'Off');  tog('showc', 'circles', 'Shown', 'Hidden'); tog('ideal', 'ideal', 'On', 'Off');
+$('primes').onclick = () => { St.primes = !St.primes; $('primes').textContent = St.primes ? 'On' : 'Off'; $('primes').classList.toggle('on', St.primes); };
+tog('fly', 'fly', 'On', 'Off');
+$('reach').oninput = e => { St.reach = +e.target.value; $('reachv').textContent = St.reach; };
+$('fade').oninput = e => { St.fade = +e.target.value; $('fadev').textContent = St.fade + ' s'; };
+$('play').onclick = () => setPlay(!St.play); $('ov-play').onclick = () => setPlay(!St.play); $('ov-sound').onclick = () => setSound(!St.sound); $('sound').onclick = () => setSound(!St.sound);
+$('period').oninput = e => { St.period = +e.target.value; $('periodv').textContent = St.period + ' s'; };
+$('kc').oninput = e => { St.kc = +e.target.value; $('kcv').textContent = St.kc; buildRec(); };
+$('turns').onchange = e => { St.turns = +e.target.value; rebuildAll(); };
+$('tilt').oninput = e => { St.tilt = +e.target.value; };
+$('depth').oninput = e => { St.depth = +e.target.value; };
+$('nint').oninput = e => { St.nint = +e.target.value; $('nintv').textContent = St.nint; resetPen(); };
+$('trail').oninput = e => { St.trail = +e.target.value; };
+$('tone').oninput = e => { St.tone = +e.target.value; applyTone(); }; $('space').oninput = e => { St.space = +e.target.value; applySpace(); };
+$('sreset').onclick = () => { St.tone = 0.6; St.space = 0.6; $('tone').value = 0.6; $('space').value = 0.6; applyTone(); applySpace(); };
+window.addEventListener('resize', () => { if ($('heatbox').open) buildHeat(); });
+let drag = null;
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; cv.classList.add('drag'); cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => { if (!drag) return; St.yaw += (e.clientX - drag.x) * 0.008; St.tilt = Math.max(0, Math.min(1.3, St.tilt + (e.clientY - drag.y) * 0.006)); $('tilt').value = St.tilt; drag.x = e.clientX; drag.y = e.clientY; });
+cv.addEventListener('pointerup', () => { drag = null; cv.classList.remove('drag'); });
+window.addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|SELECT|BUTTON|SUMMARY/.test((e.target.tagName || ''))) { e.preventDefault(); setPlay(!St.play); } });
+
+/* ---------- loop ---------- */
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (St.play) { clock += dt; pj += dt * J / St.period; while (pj >= JEND) { pj -= SH; pk++; } if (St.spin) St.yaw += dt * (St.fly ? 0.2 : 0.12); }
+  pitch = Math.max(0, Math.min(1.35, St.tilt + (St.fly ? 0.24 * Math.sin(clock * 0.19) : 0)));
+  frame(); requestAnimationFrame(loop);
+}
+resize(); rebuildAll(); setPlay(true); requestAnimationFrame(loop);
+</script>
+</body>
+</html>
