@@ -1,0 +1,26 @@
+{
+  "id": "epicycle-shell",
+  "version": 1,
+  "title": "Epicycle Shell: circles that draw a golden spiral",
+  "summary": "Rotating circles draw a golden spiral that zooms out forever, with the primes lighting up as the pen passes. Our journey in making it.",
+  "track": "discovery",
+  "kind": "interactive",
+  "status": "published",
+  "approvedBy": "Janus Hughes",
+  "approvedAt": "2026-12-14",
+  "sources": [
+    {
+      "claim": "Euler's formula and the complex Fourier series (epicycles); coefficients computed in the page"
+    },
+    {
+      "claim": "Golden ratio φ = (1+√5)/2; a logarithmic spiral growing by φ each quarter turn is self-similar"
+    },
+    {
+      "claim": "Primes below 20,000 by sieve; placing integers along the spiral is a drawing choice, not a claim about primes"
+    },
+    {
+      "claim": "Real nautilus shells grow about 3 times per turn, less than the golden spiral; this is the idealised shape"
+    }
+  ],
+  "url": "https://janussanders.github.io/bamm-installers/learn/epicycle-shell/"
+}
