@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="bamm-artifact" content="prime-arcs@1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Arcs · B.A.M.M! Learn</title>
+<meta name="claude:search" content="An interactive 3D flight along the number line where the first 1,229 primes are glowing dots joined by rainbow arcs, coloured by their remainder mod 30. Fly, orbit and zoom, switch to a wheel view that shows primes avoiding most residues, compare against random impostor primes, test Euclid's proof, and watch the prime counting error that the Riemann hypothesis is about. Also called prime gap arcs, prime visualization, number theory art.">
+<style>
+  :root{--bg:#05050b;--panel:#0b0b16;--line:#21213a;--tx:#ececf8;--mute:#9a9ab8;--gold:#ffd27a;--cy:#6fe3ff;--mg:#ff7ad9;--vi:#a78bfa}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 16px 70px}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:10px}
+  h1{font-size:28px;margin:0;letter-spacing:.3px;font-weight:700}
+  h1 span{background:linear-gradient(90deg,var(--cy),var(--vi),var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{margin:0;color:var(--mute);font-size:14px;font-style:italic}
+  .stagebox{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#04040a;box-shadow:0 0 60px rgba(120,100,255,.08)}
+  #stage{display:block;width:100%;height:min(66vh,640px);min-height:340px;cursor:grab;touch-action:none}
+  #stage.drag{cursor:grabbing}
+  #hud{position:absolute;left:14px;top:12px;pointer-events:none;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfd0ee;text-shadow:0 0 8px #000}
+  #hud b{color:#fff;font-size:20px;font-weight:600}
+  #hud .m{color:var(--gold)}
+  #hint{position:absolute;right:14px;top:12px;font-size:12px;color:#7c7ca0;pointer-events:none;text-align:right}
+  .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+  .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .grp>span.l{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.8px}
+  button,select{background:#14142a;color:var(--tx);border:1px solid #32325a;border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+  button:hover,select:hover{border-color:var(--cy)}
+  button.on{background:linear-gradient(180deg,#232359,#171740);border-color:var(--vi);color:#fff}
+  input[type=range]{accent-color:var(--vi);width:150px}
+  input.pos{width:min(420px,70vw)}
+  .val{font-variant-numeric:tabular-nums;min-width:3.2ch;display:inline-block;color:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips button{font-size:12px;padding:4px 10px;border-radius:999px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card h2{margin:0 0 2px;font-size:16px}
+  .card .sub{color:var(--mute);font-size:13px;margin:0 0 8px}
+  .card canvas{width:100%;display:block;border-radius:8px;background:#04040a}
+  .small{font-size:13px;color:var(--mute)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:13.5px;margin-top:8px}
+  .kv span:nth-child(odd){color:var(--mute)}
+  .full{grid-column:1/-1}
+  .pchip{min-width:40px}
+  .out{margin-top:10px;padding:10px 12px;background:#07070f;border:1px solid var(--line);border-radius:8px;font-size:14px;overflow-wrap:anywhere}
+  .out .new{color:var(--gold);font-weight:600}
+  .ok{color:#7dffb0}
+  details{border-top:1px solid var(--line);padding:8px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;color:#e6e6ff;font-weight:600}
+  details p{margin:6px 0 2px;color:#c3c3de;font-size:14px}
+  details p em{color:var(--gold);font-style:normal}
+  details.ctl{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:0}
+  details.ctl>summary{padding:10px 14px;cursor:pointer;font-weight:600;color:#fff}
+  details.ctl>summary small{color:var(--mute);font-weight:400;margin-left:10px}
+  details.ctl[open]>summary{border-bottom:1px solid var(--line)}
+  details.ctl .bar{border:0;border-radius:0;margin:0;background:transparent}
+  details.lesson{padding:0}
+  details.lesson>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px}
+  details.lesson>summary::-webkit-details-marker,details.ctl>summary::-webkit-details-marker{display:none}
+  details.lesson>summary h2{margin:0;font-size:16px}
+  details.lesson>summary .tag{color:var(--mute);font-size:13px}
+  details.lesson>summary::after{content:'+';margin-left:auto;color:var(--mute);font-size:20px;line-height:1}
+  details.lesson[open]>summary::after{content:'–'}
+  details.lesson[open]>summary{border-bottom:1px solid var(--line)}
+  details.lesson>.body{padding:12px 16px 14px}
+  #ov{position:absolute;left:12px;bottom:12px;display:flex;gap:8px}
+  #ov button{padding:6px 11px;background:rgba(14,14,30,.72);border-color:#3a3a66;font-size:15px}
+  #toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(14,14,30,.88);border:1px solid #3a3a66;border-radius:999px;padding:6px 14px;font-size:13px;color:#dfe0ff;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+  #toast.on{opacity:1}
+  .credit{margin-top:22px;color:#6f6f92;font-size:12.5px;text-align:center}
+  .ems{max-height:210px;overflow:auto;font-size:12.5px}
+  .journey{margin:12px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--mute);font-size:14px;max-width:880px}.journey b{color:var(--vi)}.journey ul{margin:6px 0 0;padding-left:18px}.journey li{margin:3px 0}
+</style>
+</head>
+<body>
+<style>.testus{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:12px 16px;margin:0;background:oklch(0.145 0 0);border-bottom:1px solid oklch(1 0 0 / 0.1);font:600 15px/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.testus strong{color:oklch(0.985 0 0);font-size:16px;margin-right:4px}.testus a.brand{border:0;background:none;padding:0 4px;margin-right:12px;font-size:20px;font-weight:800;letter-spacing:-0.02em}.testus a.brand em{font-style:normal;color:oklch(0.646 0.222 280)}@media(max-width:560px){.testus a.brand{flex-basis:100%;justify-content:center;margin:0;min-height:32px}}.testus a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid oklch(1 0 0 / 0.2);color:oklch(0.985 0 0);text-decoration:none}.testus a:hover{border-color:oklch(0.646 0.222 280);background:oklch(0.646 0.222 280 / 0.18)}.testus a[aria-current="page"]{background:oklch(0.646 0.222 280);border-color:oklch(0.646 0.222 280)}.testus a:focus-visible{outline:3px solid oklch(0.76 0.15 285);outline-offset:2px}</style>
+<nav class="testus" aria-label="Test Us"><a class="brand" href="https://janussanders.github.io/bamm-installers/learn/">B.A.M.M<em>!</em></a><strong>Learn:</strong><a href="https://janussanders.github.io/bamm-installers/learn/prime-arcs/" aria-current="page">Prime Arcs</a><a href="https://janussanders.github.io/bamm-installers/learn/the-bridge/">The Bridge</a><a href="https://janussanders.github.io/bamm-installers/learn/">All of Learn</a></nav>
+<div class="wrap">
+  <header>
+    <h1><span>Prime Arcs</span></h1>
+    <p>Fly along the number line. Each arc is a hop from one prime to the next, and it leans toward the angle of its remainder.</p>
+    <div class="journey"><b>Our journey</b>
+      <ul>
+        <li>It began with a short video about Euclid’s proof that the primes never end: dots on a line, a rainbow arc for every hop.</li>
+        <li>We rebuilt it so you can fly along it, then added a wheel view and a zeta lens, where the Riemann zeros add up to the primes’ ripples.</li>
+        <li>Then sound (every prime rings a bell, in its own octave), hops you can watch being made, the zero waves inside each hop, and a dial for each zero.</li>
+        <li>Built by Janus Hughes with Claude. The zeros here are a picture of a known formula. Whether the Riemann hypothesis is true is still open, and nothing on this page shows the zeros are physical frequencies.</li>
+      </ul></div>
+  </header>
+
+  <div class="stagebox">
+    <canvas id="stage" aria-label="3D flight along the number line: primes as glowing dots joined by rainbow arcs"></canvas>
+    <div id="hud"></div>
+    <div id="hint">drag to orbit &middot; scroll to zoom &middot; space to fly</div>
+    <div id="ov"><button id="ov-play" title="Fly / pause (space)">⏸</button><button id="ov-sound" title="Sound on / off">🔇</button></div>
+    <div id="toast"></div>
+  </div>
+
+  <details class="ctl" id="ctl"><summary>Controls <small>lens · fly · sound · zeros · reach · wheel · universe · jump</small></summary>
+  <div class="bar">
+    <div class="grp"><span class="l">Lens</span>
+      <button id="lens-fly" class="on">Fly</button>
+      <button id="lens-wheel">Wheel</button>
+      <button id="lens-whole">Whole sky</button>
+      <button id="lens-zeta">Zeta zeros</button>
+    </div>
+    <div class="grp">
+      <button id="play">▶ Fly</button>
+      <span class="l">Speed</span><input id="speed" type="range" min="0.2" max="4" step="0.1" value="1">
+      <button id="sound">Sound: off</button>
+    </div>
+    <div class="grp"><span class="l">Position</span><input id="pos" class="pos" type="range" min="2" max="9973" step="1" value="2"><span class="val mono" id="posv">2</span></div>
+  </div>
+  <div class="bar">
+    <div class="grp"><span class="l">Zeros</span><input id="zk" type="range" min="0" max="150" step="1" value="0"><span class="val" id="zkv">0</span><button id="zplay">▶ Add zeros</button></div>
+    <div class="grp"><span class="l">Tone</span><span class="small">bright</span><input id="tone" type="range" min="0" max="1" step="0.01" value="0.66"><span class="small">deep</span></div>
+    <div class="grp"><span class="l">Space</span><span class="small">dry</span><input id="space" type="range" min="0" max="1" step="0.01" value="0.5"><span class="small">hall</span><button id="sreset" title="Restore the default tone and space">Reset sound</button></div>
+    <div class="grp"><span class="l">Hops</span><button id="hops" class="on">On</button><span class="l">Trail</span><input id="trail" type="range" min="0.5" max="12" step="0.1" value="2.5"><span class="l">Hop time</span><input id="hopt" type="range" min="0.4" max="3" step="0.05" value="1"></div>
+    <div class="grp"><span class="l">Harmonics</span><button id="harm" class="on">On</button><span class="l">Zeros in tail</span><input id="hn" type="range" min="0" max="12" step="1" value="6"><span class="val" id="hnv">6</span><span class="l">Tail</span><input id="ftail" type="range" min="0.15" max="1" step="0.01" value="1"><span class="l">Spread</span><input id="fspread" type="range" min="0.3" max="2.5" step="0.05" value="1"></div>
+    <div class="grp"><span class="l">Drawbars (zero 1–12)</span><span id="hbars" style="display:inline-flex;gap:3px"></span></div>
+    <div class="grp"><span class="l">Phase dials</span><button id="dials" class="on">On</button><button id="dmode" title="Hop: how far each zero's phase turns across the current jump. Fingerprint: the angle each zero gives this prime.">Hop</button></div>
+    <div class="grp"><span class="l">Reach</span><input id="reach" type="range" min="1" max="8" step="1" value="4"><span class="val" id="reachv">4</span></div>
+    <div class="grp"><span class="l">Lift</span><input id="lift" type="range" min="0.4" max="2.2" step="0.1" value="1"></div>
+    <div class="grp"><span class="l">Zoom</span><input id="zoom" type="range" min="0.4" max="4" step="0.05" value="1"></div>
+    <div class="grp"><span class="l">Wheel (mod)</span>
+      <select id="mod"><option value="4">4</option><option value="6">6</option><option value="12">12</option><option value="30" selected>30</option><option value="210">210</option></select>
+    </div>
+    <div class="grp"><span class="l">Universe</span>
+      <button id="real" class="on">Real primes</button>
+      <button id="imp">Impostors</button>
+      <button id="reroll" title="Roll new impostors">↻</button>
+    </div>
+  </div>
+  <div class="bar"><div class="grp"><span class="l">Jump to</span><div class="chips" id="jumps"></div></div></div>
+  </details>
+
+  <div class="grid">
+    <div class="card">
+      <h2>The wheel: who is allowed to be prime?</h2>
+      <p class="sub">Primes up to your position, sorted by remainder mod <span id="modv">30</span>. Same colours as the arcs.</p>
+      <canvas id="bars" height="150"></canvas>
+      <div class="small" id="barnote" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h2>Counting: the error Riemann is about</h2>
+      <p class="sub">π(x) minus Li(x), as x grows. The dashed band is what the Riemann hypothesis would guarantee.</p>
+      <canvas id="err" height="150"></canvas>
+      <div class="kv mono" id="cnt"></div>
+    </div>
+
+    <details class="card full lesson"><summary><h2>The zeros: waves inside the primes</h2><span class="tag">the zeta lens, explained</span></summary><div class="body">
+      <p class="sub">Open the <b>Zeta zeros</b> lens and add zeros. <span style="color:var(--gold)">Gold</span> is the true prime staircase ψ(x) − x (each prime power p<sup>k</sup> lifts it by ln p, then it drifts down at slope −1). <span style="color:var(--cy)">Cyan</span> rebuilds it from the first K zeros of zeta, one wave per zero. In impostor mode the gold line follows the impostors and the cyan one does not.</p>
+      <div class="kv mono" id="zinfo"></div>
+      <div class="small" style="margin-top:8px">A zero ρ = ½ + iγ is a wave √x·cos(γ ln x + phase) / |ρ|. It repeats each time x grows by a factor of e<sup>2π/γ</sup>. These are frequencies in ln x of how the primes fluctuate.</div>
+    </div></details>
+
+    <details class="card full lesson"><summary><h2>Euclid's machine: why the sky never ends</h2><span class="tag">why the sky never ends</span></summary><div class="body">
+      <p class="sub">Pick any finite list of primes. Multiply them, add 1. Every prime on your list leaves remainder 1, so the number is either a new prime or it has a prime factor you missed.</p>
+      <div class="chips" id="echips"></div>
+      <div class="out" id="eout">Pick some primes above.</div>
+      <p class="sub" style="margin-top:12px">Or let it run: always add the smallest prime factor of (product + 1). The Euclid–Mullin sequence jumps wildly: 2, 3, 7, 43, 13, 53, 5, 6221671, ... Each step below is checked live with big-integer arithmetic.</p>
+      <button id="em">Run Euclid–Mullin ×27</button>
+      <div class="out ems mono" id="emout" style="display:none"></div>
+    </div></details>
+
+    <details class="card full lesson"><summary><h2>Notes from the math</h2><span class="tag">proofs, limits, what is real</span></summary><div class="body">
+      <details><summary>What the arcs are, exactly</summary>
+        <p>Each prime p is a dot on the line. An arc leaves p toward its next primes (Reach sets how many), is as tall as the gap raised to the power 0.9, and swings out at an angle set by p mod M. Colour is the same remainder. The line and the arcs carry real data; the glow does not.</p></details>
+      <details><summary>Why only a few colours appear (Wheel lens)</summary>
+        <p>Beyond 2, 3 and 5, every prime sits in one of 8 of the 30 remainders mod 30, since anything else is divisible by 2, 3 or 5. Dirichlet (1837) proved each allowed class gets an equal share in the long run. Look at mod 4: for every x anyone has checked, primes ≡ 3 lead those ≡ 1 more often than not (Chebyshev's bias). Here up to 10,000: <em>609 are 1 mod 4, 619 are 3 mod 4</em>.</p></details>
+      <details><summary>The impostors: structure versus randomness</summary>
+        <p>Cramér's model keeps each number n with probability 1/ln n, by coin flip. It matches the density of primes and many statistics, so at a glance an impostor sky looks right. The Wheel gives it away: impostors land in every remainder, even ones no prime can occupy. A pattern you can see is where thinking starts. It is not the proof.</p></details>
+      <details><summary>The zeta lens, exactly</summary>
+        <p>Chebyshev's ψ(x) adds ln p for every prime power p<sup>k</sup> ≤ x. The explicit formula (Riemann 1859, von Mangoldt 1895) says ψ(x) = x − Σ<sub>ρ</sub> x<sup>ρ</sup>/ρ − ln 2π − ½ ln(1 − x<sup>−2</sup>), summed over the non-trivial zeros ρ. Pairing each zero with its conjugate gives the real waves drawn here. Cutting the sum at K zeros leaves ringing (Gibbs) and blurs steps narrower than about 2πx/γ<sub>K</sub>, so at x = 100 with all 150 zeros the individual steps are only just resolved.</p>
+        <p><em>Why the line ½ matters:</em> a zero with real part β would give a wave of size x<sup>β</sup>. The Riemann hypothesis says every β is ½, so no wave outgrows √x. Why the zeros are the music of the primes is a theorem. Whether they are frequencies of anything physical is not, and nothing on this page suggests it.</p></details>
+      <details><summary>How it sounds</summary>
+        <p>The sound is a mapping I chose, not data from nature. <em>Pitch class</em> comes from the prime's remainder (the same one that sets its colour), laid on a Lydian scale. <em>Octave</em> comes from a golden-ratio walk over the prime's index, so neighbouring primes rarely share one. The Space slider runs from dry to a long dark hall, and Reset sound restores the defaults. The Tone slider moves the whole voice from bright (a glassy A3 root) to deep (down to about E1); the default sits near D2. A bell tone adds a droplet of falling pitch, body harmonics (so small speakers still imply the low fundamental), a soft sub-octave and a dark hall. Pan follows the remainder's angle, and the note rings longer after a longer gap. Twin primes (gap 2) answer with a fifth. Mersenne primes ring as a wide chord.</p></details>
+      <details><summary>Phase dials</summary>
+        <p>Each zero γ is a wave in ln x, so across a hop from p to q it turns through γ·ln(q/p) radians. Hop mode draws that sweep on one dial per zero: the grey needle is the phase at p, the bright needle at q, and the label is the sweep in half-turns, about the number of zero crossings. Fingerprint mode shows the angle γ·ln p each zero gives the prime itself: in the dual (Weil) form of the explicit formula a prime is a set of rotating phasors, one per zero, and this is where they point. A picture of the formula, not a claim about physics. The dials show as many zeros as fit the width, up to twelve.</p>
+      </details>
+      <details><summary>Harmonics in the tail</summary>
+        <p>Behind the comet of each one-step hop run up to twelve thin filaments, one per Riemann zero. Each is that zero's own wave, ψ-ripple −cos(γ ln x − arctan 2γ), laid sideways along the hop at the heights x really takes. A filament stops where its wave first crosses zero, and a ring marks the crossing. At small x the high zeros cross inside a hop; past x of a few hundred none of the first twelve do, and the filaments run the whole hop. That is the same resolution limit the zeta lens shows, seen from inside one jump. This is a picture of the explicit formula, not a claim that the zeros are physical frequencies.</p>
+      </details>
+      <details><summary>Reading the hops</summary>
+        <p>When the traveller reaches a prime, a bright comet leaves it along each arc to the next primes (Reach sets how many). The brightest arc goes to the very next prime and its length is printed above it as +gap. The faint ghosts ahead show where hops are about to land. After landing a hop fades over the Trail time, counted in flight time, so pausing holds the picture. The bars at the lower right are the last 14 gaps, coloured by the remainder of the prime each one started from, so you can watch how the jumps relate: after 3 every gap is even, they vary without a rule anyone knows, and on average they grow like ln p.</p></details>
+      <details><summary>Gaps</summary>
+        <p>Typical gaps grow like ln n (the prime number theorem). Yet gaps of 2 (twin primes) have not stopped appearing in any search, and nobody has proved they never stop. What is proved: gaps of at most 246 happen infinitely often (Zhang 2013, then the Maynard–Tao and Polymath work). The longest gap below 10,000 is <em>36</em>, after 9551.</p></details>
+      <details><summary>Counting and the Riemann hypothesis</summary>
+        <p>The right-hand chart plots π(x) − Li(x). It sits below zero, about −√x/ln x, because of the zeta-zero term and the prime-powers term in the explicit formula. Littlewood proved the sign flips infinitely often, though nobody has computed a flip. The Riemann hypothesis is equivalent to the error staying within a √x · ln x band. Verified so far: billions of zeros on the line. Proved: nothing yet.</p></details>
+      <details><summary>The largest prime in the reel</summary>
+        <p>M136279841 = 2^136279841 − 1 has <em>41,024,320 digits</em> (computed here: ⌊136279841·log₁₀2⌋ + 1). It is the largest known prime of the type found by the GIMPS project. Euclid's argument says that however far it gets, another prime lies beyond it. It does not say where.</p></details>
+      <details><summary>What this does and does not say about reason</summary>
+        <p>It says: a compact argument can show a truth that no amount of looking could (infinitely many primes), and looking can still mislead (impostors pass a glance test). It does not say the primes are frequencies of the universe, or that these arcs predict anything. The honest wonder is already enough.</p></details>
+    </div></details>
+  </div>
+  <div class="credit">Original build. Inspired by the reel “Is There a Last Prime?” by azmuth3.14; no part of its animation was reused. Primes to 10,000 are computed in the page.</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const N = 10000, TAU = Math.PI * 2;
+const ZEROS = [14.134725, 21.02204, 25.010858, 30.424876, 32.935062, 37.586178, 40.918719, 43.327073, 48.005151, 49.773832, 52.970321, 56.446248, 59.347044, 60.831779, 65.112544, 67.079811, 69.546402, 72.067158, 75.704691, 77.14484, 79.337375, 82.910381, 84.735493, 87.425275, 88.809111, 92.491899, 94.651344, 95.870634, 98.831194, 101.317851, 103.725538, 105.446623, 107.168611, 111.029536, 111.874659, 114.320221, 116.22668, 118.790783, 121.370125, 122.946829, 124.256819, 127.516684, 129.578704, 131.087689, 133.497737, 134.75651, 138.116042, 139.736209, 141.123707, 143.111846, 146.000982, 147.422765, 150.05352, 150.925258, 153.024694, 156.112909, 157.597592, 158.849988, 161.188964, 163.03071, 165.537069, 167.18444, 169.094515, 169.911976, 173.411537, 174.754192, 176.441434, 178.377408, 179.916484, 182.207078, 184.874468, 185.598784, 187.228923, 189.416159, 192.026656, 193.079727, 195.265397, 196.876482, 198.01531, 201.264752, 202.493595, 204.189672, 205.394697, 207.906259, 209.57651, 211.690863, 213.347919, 214.547045, 216.169539, 219.067596, 220.714919, 221.430706, 224.007, 224.983325, 227.421444, 229.337413, 231.250189, 231.987235, 233.693404, 236.52423, 237.76982, 239.555478, 241.049158, 242.823272, 244.070898, 247.13699, 248.10199, 249.57369, 251.014948, 253.069987, 255.306256, 256.380714, 258.610439, 259.874407, 260.805085, 263.573894, 265.557852, 266.614974, 267.921915, 269.970449, 271.494056, 273.459609, 275.587493, 276.45205, 278.250744, 279.229251, 282.465115, 283.211186, 284.835964, 286.667445, 287.911921, 289.579855, 291.846291, 293.558434, 294.96537, 295.573255, 297.979277, 299.840326, 301.649325, 302.69675, 304.864371, 305.728913, 307.219496, 310.109463, 311.165142, 312.427801, 313.985286, 315.475616, 317.734806, 318.853104];
+const cv = $('stage'), ctx = cv.getContext('2d');
+
+/* ---------- data ---------- */
+const sv = new Uint8Array(N + 1); const REAL = [];
+for (let i = 2; i <= N; i++) if (!sv[i]) { REAL.push(i); for (let j = i * i; j <= N; j += i) sv[j] = 1; }
+const MERS = new Map([[3, 2], [7, 3], [31, 5], [127, 7], [8191, 13]]);
+const LiArr = new Float64Array(N + 1);
+(() => { const f = t => 1 / Math.log(t); let a = 0; for (let n = 3; n <= N; n++) { a += (f(n - 1) + 4 * f(n - .5) + f(n)) / 6; LiArr[n] = a; } })();
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function makeImpostors(seed) { const r = mulberry(seed), out = []; for (let n = 2; n <= N; n++) if (r() < 1 / Math.log(n + 0.5)) out.push(n); return out; }
+function errSeries(list) { const e = new Float32Array(N + 1); let c = 0, k = 0; for (let n = 2; n <= N; n++) { while (k < list.length && list[k] <= n) { c++; k++; } e[n] = c - LiArr[n]; } return e; }
+
+function buildPsi(list, powers) {
+  const lam = new Float64Array(N + 1);
+  for (const p of list) { if (powers) { for (let q = p; q <= N; q *= p) lam[q] = Math.log(p); } else lam[p] = Math.log(p); }
+  const ps = new Float64Array(N + 1); for (let n = 1; n <= N; n++) ps[n] = ps[n - 1] + lam[n]; return ps;
+}
+let PSI = buildPsi(REAL, true);
+function zWave(x, k) { const g = ZEROS[k], lx = Math.log(x); return -2 * Math.sqrt(x) * (0.5 * Math.cos(g * lx) + g * Math.sin(g * lx)) / (0.25 + g * g); }
+function zRecon(x, K) { let s = -Math.log(TAU) - 0.5 * Math.log(1 - 1 / (x * x)); for (let k = 0; k < K; k++) s += zWave(x, k); return s; }
+
+/* ---------- state ---------- */
+const St = { hops: true, trail: 2.5, hopT: 1, tone: 0.66, space: 0.5, K: 0, zAnim: false, lens: 'fly', pos: 2, flying: false, speed: 1, reach: 4, lift: 1, zoom: 1, M: 30, imp: false, sound: false, seed: 1, dials: true, dmode: 'hop', harm: true, hn: 6, ftail: 1, fspread: 1, G: new Array(12).fill(1) };
+let P = REAL, ERR_REAL = errSeries(REAL), ERR_IMP = null;
+const LENS = {
+  fly:   { yaw: -0.42, pitch: 0.24, dMul: 1.0,  back: 0.32, fwd: 0.88 },
+  wheel: { yaw: -1.18, pitch: 0.16, dMul: 0.75, back: 0.16, fwd: 1.0 },
+  whole: { yaw: -0.30, pitch: 0.55, dMul: 1.0,  back: 0.5,  fwd: 0.5 },
+  zeta:  { yaw: -0.22, pitch: 0.16, dMul: 1.0,  back: 0.32, fwd: 0.88 }
+};
+const cur = { yaw: -0.42, pitch: 0.24, dMul: 1, back: 0.32, fwd: 0.88, c: 2, S: 50 };
+const tgt = { yaw: -0.42, pitch: 0.24 };
+let wheelOnly = false;
+
+function baseSpan(pos) { return Math.max(40, 21 * Math.log(pos + 3)) / St.zoom; }
+function hueOf(r, M) { return (210 + 360 * r / M) % 360; }
+function lowerBound(arr, x) { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m] < x) lo = m + 1; else hi = m; } return lo; }
+
+/* ---------- stars ---------- */
+let stars;
+function makeStars(w, h) {
+  stars = document.createElement('canvas'); stars.width = w; stars.height = h; const g = stars.getContext('2d');
+  const r = mulberry(7);
+  const grad = g.createRadialGradient(w * .5, h * .5, 0, w * .5, h * .5, Math.max(w, h) * .7);
+  grad.addColorStop(0, '#0d0d24'); grad.addColorStop(1, '#03030a'); g.fillStyle = grad; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 260; i++) { const a = r() * .6 + .1; g.fillStyle = `rgba(190,200,255,${a})`; const s = r() < .08 ? 1.6 : .8; g.fillRect(r() * w, r() * h, s, s); }
+}
+let cw = 0, ch = 0, dpr = 1;
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cw = cv.clientWidth; ch = cv.clientHeight;
+  cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+  makeStars(cv.width, cv.height);
+  drawBars(); drawErr();
+}
+
+/* ---------- projection ---------- */
+let cY = 1, sY = 0, cP = 1, sP = 0, D = 100, F = 800, CX = 0, CY = 0, CC = 0;
+function setCam() {
+  cY = Math.cos(cur.yaw); sY = Math.sin(cur.yaw); cP = Math.cos(cur.pitch); sP = Math.sin(cur.pitch);
+  D = cur.dMul * cur.S; F = Math.min(cw * 1.15, ch * 1.9); CX = cw / 2; CY = ch / 2; CC = cur.c;
+}
+const PR = [0, 0, 0];
+function proj(x, y, z) {
+  x -= CC;
+  const x1 = x * cY + z * sY, z1 = -x * sY + z * cY;
+  const y1 = y * cP - z1 * sP, z2 = y * sP + z1 * cP;
+  const zz = z2 + D; if (zz < D * 0.08) return null;
+  const k = F / zz; PR[0] = CX + x1 * k; PR[1] = CY - y1 * k; PR[2] = k; return PR;
+}
+function sm(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+
+/* ---------- render ---------- */
+let lastIdx = 0, hudT = 0;
+/* ---------- hops: each jump is made, then fades ---------- */
+const HOPS = new Map(), FLASH = new Map(); let hopClock = 0, fadeClock = 0, lastHopIdx = -2;
+function triggerHops(i0, i1) {
+  const R = St.reach, from = Math.max(0, i0, i1 - 11);
+  for (let i = from, k = 0; i <= i1; i++, k++) for (let j = 1; j <= R; j++) {
+    const q = P[i + j]; if (q === undefined) break; const gap = q - P[i];
+    HOPS.set(i * 16 + j, { t0: hopClock + k * 0.14 + (j - 1) * 0.08, tf0: fadeClock, dur: (0.5 + 0.04 * Math.min(gap, 30)) * St.hopT });
+  }
+}
+const ARC = new Float32Array(64); let arcN = 0;
+function traceArc(p, q, prog, hs, wheelView, M, WR) {
+  const gap = q - p, r = p % M, phi = TAU * r / M, cphi = Math.cos(phi), sphi = Math.sin(phi);
+  const Hh = St.lift * 0.8 * Math.pow(gap, 0.9) * hs, nseg = Math.max(10, Math.min(26, Math.round(gap * 1.6)));
+  let dphi = TAU * (((q % M) - r) / M); dphi = ((dphi + Math.PI) % TAU + TAU) % TAU - Math.PI;
+  const n = Math.max(1, Math.round(nseg * prog));
+  for (let s = 0; s <= n; s++) {
+    const u = prog * s / n; let py, pz;
+    if (wheelView) { const ang = phi + dphi * u, rad = WR * St.lift + 0.45 * St.lift * Math.pow(gap, 0.75) * Math.sin(Math.PI * u); py = rad * Math.cos(ang); pz = rad * Math.sin(ang); }
+    else { const rad = Hh * Math.sin(Math.PI * u); py = rad * cphi; pz = rad * sphi; }
+    const pr = proj(p + gap * u, py, pz);
+    if (!pr) { ARC[2 * s] = NaN; ARC[2 * s + 1] = NaN; } else { ARC[2 * s] = pr[0]; ARC[2 * s + 1] = pr[1]; }
+  }
+  arcN = n + 1; return { Hh, cphi, sphi };
+}
+function strokeArc(a, b) {
+  ctx.beginPath(); let pen = false;
+  for (let s = a; s < b; s++) { const x = ARC[2 * s], y = ARC[2 * s + 1]; if (x !== x) { pen = false; continue; } if (!pen) { ctx.moveTo(x, y); pen = true; } else ctx.lineTo(x, y); }
+  ctx.stroke();
+}
+function drawHops(xmin, xmax, fade, wheelView, WR, R, M) {
+  // upcoming hops: a faint ghost of where the traveller will jump next
+  for (let i = Math.max(0, lowerBound(P, St.pos)); i < P.length; i++) {
+    const p = P[i]; if (p > xmax) break;
+    for (let j = 1; j <= R; j++) {
+      const q = P[i + j]; if (q === undefined) break; if (HOPS.has(i * 16 + j)) continue;
+      const f = fade((p + q) / 2); if (f <= 0.01) continue;
+      traceArc(p, q, 1, 1, wheelView, M, WR); ctx.lineWidth = 1; ctx.strokeStyle = `hsla(${hueOf(p % M, M)},80%,70%,${0.06 * f / (1 + 0.3 * (j - 1))})`; strokeArc(0, arcN);
+    }
+  }
+  // hops in flight or fading
+  for (const [key, h] of HOPS) {
+    const i = key >> 4, j = key & 15, p = P[i], q = P[i + j];
+    if (q === undefined || j > R) { if (q === undefined) HOPS.delete(key); continue; }
+    if (q < xmin - 5) { HOPS.delete(key); continue; }
+    const tt = (hopClock - h.t0) / h.dur; if (tt < 0) continue;
+    const prog = tt >= 1 ? 1 : 1 - Math.pow(1 - tt, 2);
+    const fa = tt < 1 ? 1 : Math.exp(-Math.max(0, fadeClock - h.tf0 - h.dur * 0.5) / St.trail);
+    if (fa < 0.02) { HOPS.delete(key); continue; }
+    const f = fade((p + q) / 2); if (f <= 0.01) continue;
+    const gap = q - p, hue = hueOf(p % M, M), a = fa * f / (1 + 0.3 * (j - 1)), light = 58 + 6 * j;
+    const g = traceArc(p, q, prog, 1, wheelView, M, WR);
+    ctx.lineWidth = 3.6; ctx.strokeStyle = `hsla(${hue},95%,${light}%,${0.12 * a})`; strokeArc(0, arcN);
+    ctx.lineWidth = j === 1 ? 1.9 : 1.1; ctx.strokeStyle = `hsla(${hue},95%,${light + 8}%,${0.66 * a})`; strokeArc(0, arcN);
+    if (j === 1) { // flashes at the start and landing primes
+      const age = hopClock - h.t0, land = hopClock - (h.t0 + h.dur);
+      if (age >= 0 && age < 0.5) FLASH.set(i, Math.max(FLASH.get(i) || 0, 1 - age / 0.5));
+      if (land >= 0 && land < 0.5) FLASH.set(i + 1, Math.max(FLASH.get(i + 1) || 0, 1 - land / 0.5));
+    }
+    if (j === 1) drawFilaments(p, q, prog, hue, a, wheelView, M, WR);
+    if (tt < 1 && arcN >= 2) { // the comet: the head of the hop being made
+      const k0 = Math.max(0, arcN - 1 - Math.ceil(arcN * 0.45));
+      ctx.lineWidth = 2.8; ctx.strokeStyle = `hsla(${hue},100%,84%,${0.9 * a})`; strokeArc(k0, arcN);
+      const hx = ARC[2 * (arcN - 1)], hy = ARC[2 * (arcN - 1) + 1];
+      if (hx === hx) { const gr = ctx.createRadialGradient(hx, hy, 0, hx, hy, 14); gr.addColorStop(0, `hsla(${hue},100%,90%,${0.95 * a})`); gr.addColorStop(1, `hsla(${hue},100%,70%,0)`); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(hx, hy, 14, 0, TAU); ctx.fill(); }
+    }
+    if (j === 1 && !wheelView && prog > 0.35 && cur.S < 320) { // the length of this jump, named
+      const ap = proj(p + gap / 2, g.Hh * g.cphi * 1.12, g.Hh * g.sphi * 1.12);
+      if (ap) { ctx.globalCompositeOperation = 'source-over'; ctx.font = '600 12px ui-monospace,Menlo,monospace'; ctx.textAlign = 'center'; ctx.fillStyle = `hsla(${hue},100%,86%,${Math.min(1, (prog - 0.35) * 3) * a})`; ctx.fillText('+' + gap, ap[0], ap[1]); ctx.globalCompositeOperation = 'lighter'; }
+    }
+  }
+}
+
+/* ---------- harmonic tails: zero waves, each ending at its next zero crossing ---------- */
+const FW = (x, g) => -Math.cos(g * Math.log(x) - Math.atan(2 * g));   // unit paired wave of one zero
+const FAMP = ZEROS.map(g => Math.sqrt(Math.hypot(0.5, ZEROS[0]) / Math.hypot(0.5, g)));
+const FIL = new Float32Array(160); let filN = 0;
+function traceFil(p, q, prog, k, wheelView, M, WR) {
+  const gap = q - p, g = ZEROS[k], r = p % M, phi = TAU * r / M, cphi = Math.cos(phi), sphi = Math.sin(phi);
+  const Hh = St.lift * 0.8 * Math.pow(gap, 0.9);
+  let dphi = TAU * (((q % M) - r) / M); dphi = ((dphi + Math.PI) % TAU + TAU) % TAU - Math.PI;
+  const amp = St.fspread * St.lift * (0.35 + 0.1 * Math.min(gap, 20)) * FAMP[k] * St.G[k];
+  const NS = 40, w0 = FW(p, g); let uc = 1, crossed = false;
+  const u1 = Math.min(1, prog), pts = [];
+  for (let s = 0; s <= NS; s++) {
+    const u = s / NS, w = FW(p + gap * u, g);
+    if (!crossed && s > 0 && (w > 0) !== (w0 > 0)) { const wp = FW(p + gap * (s - 1) / NS, g); uc = ((s - 1) + wp / (wp - w)) / NS; crossed = true; }
+  }
+  const uEnd = Math.min(u1, uc), uStart = Math.max(0, uEnd - St.ftail);
+  const n = Math.max(2, Math.round(NS * (uEnd - uStart))); filN = 0;
+  for (let s = 0; s <= n; s++) {
+    const u = uStart + (uEnd - uStart) * s / n, w = FW(p + gap * u, g), env = Math.pow(Math.sin(Math.PI * Math.min(1, u)), 0.6), off = amp * w * env;
+    let py, pz;
+    if (wheelView) { const ang = phi + dphi * u, rad = WR * St.lift + 0.45 * St.lift * Math.pow(gap, 0.75) * Math.sin(Math.PI * u) + off; py = rad * Math.cos(ang); pz = rad * Math.sin(ang); }
+    else { const rad = Hh * Math.sin(Math.PI * u); py = rad * cphi - off * sphi; pz = rad * sphi + off * cphi; }
+    const pr = proj(p + gap * u, py, pz);
+    FIL[2 * s] = pr ? pr[0] : NaN; FIL[2 * s + 1] = pr ? pr[1] : NaN;
+  }
+  filN = n + 1;
+  if (crossed && u1 >= uc) { // the ring where this wave crosses zero
+    const pr = proj(p + gap * uc, wheelView ? 0 : Hh * Math.sin(Math.PI * uc) * cphi, wheelView ? 0 : Hh * Math.sin(Math.PI * uc) * sphi);
+    if (!wheelView && pr) return pr; 
+  }
+  return null;
+}
+function drawFilaments(p, q, prog, hue, a, wheelView, M, WR) {
+  if (!St.harm || St.hn <= 0) return;
+  for (let k = 0; k < St.hn; k++) {
+    if (St.G[k] <= 0.01) continue;
+    const ring = traceFil(p, q, prog, k, wheelView, M, WR), h2 = (hue + 24 + k * 19) % 360;
+    ctx.lineWidth = 1.2; ctx.strokeStyle = `hsla(${h2},100%,${72 - k}%,${0.55 * a})`;
+    ctx.beginPath(); let pen = false;
+    for (let s = 0; s < filN; s++) { const x = FIL[2 * s], y = FIL[2 * s + 1]; if (x !== x) { pen = false; continue; } if (!pen) { ctx.moveTo(x, y); pen = true; } else ctx.lineTo(x, y); }
+    ctx.stroke();
+    const ex = FIL[2 * (filN - 1)], ey = FIL[2 * (filN - 1) + 1];
+    if (ex === ex && filN > 1) { ctx.lineWidth = 1; ctx.strokeStyle = `hsla(${h2},100%,85%,${0.8 * a})`; ctx.beginPath(); ctx.arc(ex, ey, 2.4 + 0.15 * (12 - k), 0, TAU); ctx.stroke(); }
+  }
+}
+
+/* ---------- phase dials: one per zero, for the current hop or the prime's fingerprint ---------- */
+function drawDials() {
+  if (!St.dials || St.lens === 'whole') return;
+  const i = idxAt(St.pos), p = P[i], q = P[i + 1]; if (q === undefined) return;
+  const n = Math.max(0, Math.min(12, Math.floor((cw - 400) / 36))); if (!n) return;
+  const rad = 14, y = ch - 44, x0 = 110, fp = St.dmode === 'fp';
+  ctx.save(); ctx.globalCompositeOperation = 'source-over';
+  ctx.font = '10px ui-monospace,Menlo,monospace'; ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(190,200,230,0.55)'; ctx.textAlign = 'left';
+  ctx.fillText(fp ? 'fingerprint of ' + p + ' · angle γ·ln p' : 'phase turned across ' + p + '→' + q + ' · γ·ln(q/p)', x0 - 14, y - rad - 8);
+  ctx.textAlign = 'center';
+  for (let k = 0; k < n; k++) {
+    const g = ZEROS[k], cx = x0 + k * 36, hue = (200 + k * 19) % 360;
+    ctx.strokeStyle = 'rgba(160,175,220,0.28)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, y, rad, 0, TAU); ctx.stroke();
+    const top = -Math.PI / 2;
+    if (fp) {
+      const a = top - g * Math.log(p);
+      ctx.strokeStyle = `hsla(${hue},95%,72%,0.95)`; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, y); ctx.lineTo(cx + rad * Math.cos(a), y + rad * Math.sin(a)); ctx.stroke();
+      ctx.fillStyle = `hsla(${hue},100%,85%,1)`; ctx.beginPath(); ctx.arc(cx + rad * Math.cos(a), y + rad * Math.sin(a), 2.2, 0, TAU); ctx.fill();
+      ctx.fillStyle = 'rgba(190,200,230,0.5)'; ctx.fillText(String(k + 1), cx, y + rad + 11);
+    } else {
+      const ph0 = g * Math.log(p) - Math.atan(2 * g), dph = g * Math.log(q / p), a0 = top - ph0, a1 = top - ph0 - dph;
+      ctx.strokeStyle = `hsla(${hue},95%,65%,0.75)`; ctx.lineWidth = 3;
+      ctx.beginPath(); if (dph >= TAU) ctx.arc(cx, y, rad - 3, 0, TAU); else ctx.arc(cx, y, rad - 3, a1, a0, false); ctx.stroke();
+      ctx.strokeStyle = 'rgba(190,200,230,0.45)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx, y); ctx.lineTo(cx + rad * Math.cos(a0), y + rad * Math.sin(a0)); ctx.stroke();
+      ctx.strokeStyle = `hsla(${hue},100%,85%,1)`; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, y); ctx.lineTo(cx + rad * Math.cos(a1), y + rad * Math.sin(a1)); ctx.stroke();
+      ctx.fillStyle = 'rgba(190,200,230,0.6)'; ctx.fillText('×' + (dph / Math.PI).toFixed(dph / Math.PI < 10 ? 2 : 1), cx, y + rad + 11);
+    }
+  }
+  ctx.restore();
+}
+function drawGapStrip(M) {
+  const idx = idxAt(St.pos), n = 14, bw = 13, sp = 4, x1 = cw - 14, y1 = ch - 16;
+  const gaps = []; for (let k = n - 1; k >= 0; k--) { const a = idx - k; if (a >= 1) gaps.push([P[a] - P[a - 1], P[a - 1], k === 0]); }
+  if (!gaps.length) return;
+  let mx = 10; for (const g of gaps) mx = Math.max(mx, g[0]);
+  ctx.save(); ctx.globalCompositeOperation = 'source-over'; ctx.textAlign = 'center';
+  const x0 = x1 - gaps.length * (bw + sp) + sp;
+  ctx.font = '10px system-ui'; ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(160,160,200,.7)'; ctx.fillText('recent jumps (gaps)', x0, y1 - 62);
+  ctx.textAlign = 'center';
+  gaps.forEach((g, k) => {
+    const h = Math.max(3, g[0] / mx * 42), x = x0 + k * (bw + sp), hue = hueOf(g[1] % M, M);
+    ctx.fillStyle = `hsla(${hue},85%,62%,${g[2] ? 1 : 0.55})`; ctx.fillRect(x, y1 - h, bw, h);
+    if (g[2]) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.strokeRect(x - .5, y1 - h - .5, bw + 1, h + 1); }
+    ctx.fillStyle = g[2] ? '#fff' : 'rgba(200,200,230,.75)'; ctx.font = '9px ui-monospace,Menlo,monospace'; ctx.fillText(g[0], x + bw / 2, y1 - h - 3);
+  });
+  ctx.restore();
+}
+
+function render(dt) {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(stars, 0, 0, cw, ch);
+  setCam();
+  const M = St.M, whole = St.lens === 'whole';
+  const xmin = cur.c - cur.back * cur.S, xmax = cur.c + cur.fwd * cur.S;
+  const zeta = St.lens === 'zeta', R = (whole || zeta) ? 1 : St.reach, hopMode = St.hops && !whole;
+  FLASH.clear();
+  let lo = Math.max(0, lowerBound(P, xmin) - R - 1);
+  ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const fade = x => { const t = (x - xmin) / (xmax - xmin); return Math.min(1, t / 0.14, (1 - t) / 0.30); };
+  const wheelView = St.lens === 'wheel', WR = 10;
+  if (wheelView) { // the allowed tracks of the wheel
+    for (let r = 0; r < M; r++) {
+      if (gcd(r, M) !== 1) continue; const a = TAU * r / M, hue = hueOf(r, M);
+      ctx.beginPath(); let pen = false;
+      for (let s = 0; s <= 12; s++) { const x = xmin + (xmax - xmin) * s / 12, pr = proj(x, WR * St.lift * Math.cos(a), WR * St.lift * Math.sin(a)); if (!pr) { pen = false; continue; } const f = fade(x); ctx.strokeStyle = `hsla(${hue},90%,60%,${0.10 * f})`; if (!pen) { ctx.moveTo(pr[0], pr[1]); pen = true; } else ctx.lineTo(pr[0], pr[1]); }
+      ctx.lineWidth = 1; ctx.stroke();
+    }
+  }
+  if (hopMode) drawHops(xmin, xmax, fade, wheelView, WR, R, M); else for (let i = lo; i < P.length; i++) {
+    const p = P[i]; if (p > xmax) break;
+    const r = ((p % M) + M) % M, phi = TAU * r / M, cphi = Math.cos(phi), sphi = Math.sin(phi), hue = hueOf(r, M);
+    for (let j = 1; j <= R; j++) {
+      const q = P[i + j]; if (q === undefined) break;
+      const mid = (p + q) / 2, f = fade(mid); if (f <= 0.01) continue;
+      const gap = q - p, hs = whole ? cur.S / 85 : 1, Hh = St.lift * 0.8 * Math.pow(gap, 0.9) * hs;
+      const nseg = whole ? 10 : Math.max(10, Math.min(26, Math.round(gap * 1.6)));
+      let dphi = TAU * ((((q % M) - (p % M)) / M)); dphi = ((dphi + Math.PI) % TAU + TAU) % TAU - Math.PI;
+      ctx.beginPath(); let pen = false;
+      for (let s = 0; s <= nseg; s++) {
+        const u = s / nseg; let py, pz;
+        if (wheelView) { const ang = phi + dphi * u, rad = WR * St.lift + 0.45 * St.lift * Math.pow(gap, 0.75) * Math.sin(Math.PI * u); py = rad * Math.cos(ang); pz = rad * Math.sin(ang); }
+        else { const rad = Hh * Math.sin(Math.PI * u); py = rad * cphi; pz = rad * sphi; }
+        const pr = proj(p + gap * u, py, pz);
+        if (!pr) { pen = false; continue; }
+        if (!pen) { ctx.moveTo(pr[0], pr[1]); pen = true; } else ctx.lineTo(pr[0], pr[1]);
+      }
+      const a = f * (whole ? 0.55 : zeta ? 0.3 : 1) / (1 + 0.3 * (j - 1));
+      const light = 58 + 6 * j;
+      if (!whole) { ctx.lineWidth = 3.4; ctx.strokeStyle = `hsla(${hue},95%,${light}%,${0.10 * a})`; ctx.stroke(); }
+      ctx.lineWidth = whole ? 0.8 : 1.15; ctx.strokeStyle = `hsla(${hue},95%,${light + 8}%,${0.62 * a})`; ctx.stroke();
+    }
+  }
+  if (zeta) drawZeta(xmin, xmax, fade);
+  // dots, labels
+  const showLabels = (St.lens === 'fly' || zeta) && cur.S < 280;
+  for (let i = lo; i < P.length; i++) {
+    const p = P[i]; if (p > xmax) break; if (p < xmin - 2) continue;
+    const f = fade(p); if (f <= .01) continue;
+    const ph = TAU * (p % M) / M, pr = wheelView ? proj(p, WR * St.lift * Math.cos(ph), WR * St.lift * Math.sin(ph)) : proj(p, 0, 0); if (!pr) continue;
+    const x = pr[0], y = pr[1], k = pr[2];
+    const real = !St.imp, mers = real && MERS.has(p);
+    const fl = FLASH.get(i) || 0, rad = (whole ? 0.8 : Math.max(1.4, Math.min(7, k * 0.2))) * (1 + 1.2 * fl);
+    const col = mers ? '255,210,122' : '235,240,255';
+    if (!whole) {
+      const gr = ctx.createRadialGradient(x, y, 0, x, y, rad * 4.2);
+      gr.addColorStop(0, `rgba(${col},${0.55 * f})`); gr.addColorStop(1, `rgba(${col},0)`);
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, rad * 4.2, 0, TAU); ctx.fill();
+    }
+    ctx.fillStyle = `rgba(${col},${(whole ? 0.4 : 0.95) * f})`; ctx.beginPath(); ctx.arc(x, y, rad, 0, TAU); ctx.fill();
+    if (mers && !whole) { ctx.strokeStyle = `rgba(255,210,122,${0.8 * f})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, rad * 2.6, 0, TAU); ctx.stroke(); }
+    if (showLabels && k > 6) {
+      const fs = Math.max(9, Math.min(17, k * 0.34));
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.font = `${fs}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'center';
+      ctx.fillStyle = mers ? `rgba(255,210,122,${f})` : `rgba(220,225,255,${0.8 * f})`;
+      ctx.fillText(mers ? `${p} = 2^${MERS.get(p)}−1` : String(p), x, y + rad * 3.2 + fs);
+      ctx.globalCompositeOperation = 'lighter';
+    }
+  }
+  // you-are-here marker
+  { const pr = proj(St.pos, 0, 0); if (pr) { ctx.strokeStyle = 'rgba(167,139,250,.55)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(pr[0], pr[1], whole ? 5 : 10, 0, TAU); ctx.stroke(); } }
+  ctx.globalCompositeOperation = 'source-over';
+  drawGapStrip(M);
+  drawDials();
+}
+
+function drawZeta(xmin, xmax, fade) {
+  const K = Math.floor(St.K), ysc = 2.2 * St.lift * Math.min(1, 18 / Math.sqrt(St.pos + 1));
+  const x0 = Math.max(1.5, xmin), x1 = Math.min(N - 1, xmax);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // true staircase minus x (sawtooth)
+  for (let m0 = Math.max(1, Math.floor(x0)); m0 <= Math.floor(x1); m0 += 6) {
+    const mEnd = Math.min(Math.floor(x1), m0 + 5), f = fade(m0 + 3); if (f <= .01) continue;
+    ctx.beginPath(); let pen = false;
+    for (let m = m0; m <= mEnd; m++) {
+      const a = proj(m, (PSI[m] - m) * ysc, 0), b = proj(m + 1, (PSI[m] - (m + 1)) * ysc, 0), c = proj(m + 1, (PSI[m + 1] - (m + 1)) * ysc, 0);
+      if (!a || !b || !c) { pen = false; continue; }
+      if (!pen) { ctx.moveTo(a[0], a[1]); pen = true; }
+      ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]);
+    }
+    ctx.lineWidth = 3.2; ctx.strokeStyle = `rgba(255,210,122,${0.10 * f})`; ctx.stroke();
+    ctx.lineWidth = 1.4; ctx.strokeStyle = `rgba(255,210,122,${0.85 * f})`; ctx.stroke();
+  }
+  // individual waves (first six zeros), stacked behind
+  const nw = Math.min(K, 6), step = Math.max(0.12, (x1 - x0) / 420);
+  for (let i = 0; i < nw; i++) {
+    ctx.beginPath(); let pen = false;
+    for (let x = x0; x <= x1; x += step) { const pr = proj(x, zWave(x, i) * ysc, -(i + 1) * 8 * St.lift); if (!pr) { pen = false; continue; } if (!pen) { ctx.moveTo(pr[0], pr[1]); pen = true; } else ctx.lineTo(pr[0], pr[1]); }
+    ctx.lineWidth = 1; ctx.strokeStyle = `hsla(${200 + i * 26},90%,65%,0.32)`; ctx.stroke();
+  }
+  // reconstruction from K zeros
+  const chunk = 24; let xs = x0;
+  while (xs < x1) {
+    const xe = Math.min(x1, xs + chunk * step), f = fade((xs + xe) / 2);
+    if (f > .01) {
+      ctx.beginPath(); let pen = false;
+      for (let x = xs; x <= xe + step * 0.5; x += step) { const pr = proj(x, zRecon(x, K) * ysc, 0); if (!pr) { pen = false; continue; } if (!pen) { ctx.moveTo(pr[0], pr[1]); pen = true; } else ctx.lineTo(pr[0], pr[1]); }
+      ctx.lineWidth = 4; ctx.strokeStyle = `rgba(111,227,255,${0.12 * f})`; ctx.stroke();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = `rgba(150,240,255,${0.95 * f})`; ctx.stroke();
+    }
+    xs = xe;
+  }
+}
+
+/* ---------- audio ---------- */
+let toneLow = null, toneHi = null, echoLP = null, rvbLP = null, echoFB = null, dryBus = null;
+let ac = null, master = null, rvbSend = null, noiseBuf = null, lastPing = 0, rankCache = { M: 0, arr: null };
+function ensureAudio() {
+  try {
+    if (!ac) {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      master = ac.createGain(); master.gain.value = 0.6; dryBus = ac.createGain(); dryBus.connect(master);
+      toneLow = ac.createBiquadFilter(); toneLow.type = 'lowshelf'; toneLow.frequency.value = 240;
+      toneHi = ac.createBiquadFilter(); toneHi.type = 'highshelf'; toneHi.frequency.value = 2800;
+      master.connect(toneLow); toneLow.connect(toneHi); toneHi.connect(ac.destination);
+      // a long, dark hall built from decaying noise
+      rvbSend = ac.createGain(); rvbSend.gain.value = 1;
+      const conv = ac.createConvolver(), len = Math.floor(ac.sampleRate * 4.2), ir = ac.createBuffer(2, len, ac.sampleRate);
+      for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let lp = 0; for (let i = 0; i < len; i++) { lp += ((Math.random() * 2 - 1) - lp) * 0.4; d[i] = lp * Math.pow(1 - i / len, 2.6); } }
+      conv.buffer = ir;
+      const wet = ac.createGain(); wet.gain.value = 0.9; rvbLP = ac.createBiquadFilter(); rvbLP.type = 'lowpass'; rvbSend.connect(rvbLP); rvbLP.connect(conv); conv.connect(wet); wet.connect(master);
+      // a drifting echo that feeds the hall
+      const dl = ac.createDelay(1.0); dl.delayTime.value = 0.37;
+      const fb = echoFB = ac.createGain(); fb.gain.value = 0.4; const lpf = echoLP = ac.createBiquadFilter(); lpf.type = 'lowpass';
+      rvbSend.connect(dl); dl.connect(lpf); lpf.connect(fb); fb.connect(dl); lpf.connect(master); lpf.connect(conv);
+      noiseBuf = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.6), ac.sampleRate);
+      const nd = noiseBuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+      applyTone(true); applySpace(true);
+    }
+    if (ac.state === 'suspended') ac.resume();
+    return true;
+  } catch (e) { return false; }
+}
+function applyTone(now0) {
+  if (!ac || !toneLow) return; const t = St.tone, T0 = ac.currentTime, k = now0 ? 0.001 : 0.06;
+  toneLow.gain.setTargetAtTime(-2 + 13.6 * t, T0, k); toneHi.gain.setTargetAtTime(4 - 19.7 * t, T0, k);
+  echoLP.frequency.setTargetAtTime(2600 - 2000 * t, T0, k); rvbLP.frequency.setTargetAtTime(9000 - 8000 * t, T0, k);
+}
+function applySpace(now0) {
+  if (!ac || !dryBus) return; const sp = St.space, T0 = ac.currentTime, k = now0 ? 0.001 : 0.06;
+  rvbSend.gain.setTargetAtTime(sp <= 0.5 ? sp * 2 : 1 + (sp - 0.5) * 1.6, T0, k);   // 0.5 is the default hall
+  echoFB.gain.setTargetAtTime(0.1 + 0.6 * sp, T0, k);
+  dryBus.gain.setTargetAtTime(1 - 0.4 * Math.max(0, sp - 0.5), T0, k);
+}
+function baseHz() { return 220 * Math.pow(2, -2.4 * St.tone); }   // A3 when bright, about E1 at the deep end
+const LYD = [0, 2, 4, 6, 7, 9, 11];           // Lydian: the raised fourth gives the floating colour
+function rankOf(r) {
+  const M = St.M; if (rankCache.M !== M) { const arr = new Int16Array(M).fill(-1); let k = 0; for (let x = 0; x < M; x++) if (gcd(x, M) === 1) arr[x] = k++; rankCache = { M, arr }; }
+  const v = rankCache.arr[r]; return v >= 0 ? v : Math.floor(r * 7 / M);
+}
+function bell(t, f, dur, vel, pan) {
+  const T = St.tone, out = ac.createGain(); let node = out;
+  if (ac.createStereoPanner) { const sp = ac.createStereoPanner(); sp.pan.value = pan; out.connect(sp); node = sp; }
+  node.connect(dryBus); node.connect(rvbSend);
+  const end = t + dur * 1.7 + 0.1, stop = o => { o.start(t); o.stop(end); };
+  // glass bell: FM with an inharmonic ratio and a droplet of pitch falling into place
+  const c = ac.createOscillator(), cg = ac.createGain(), m = ac.createOscillator(), mg = ac.createGain();
+  c.type = 'sine'; c.frequency.setValueAtTime(f * 1.34, t); c.frequency.exponentialRampToValueAtTime(f, t + 0.09);
+  m.type = 'sine'; m.frequency.value = f * (3.5 - 2.3 * T); mg.gain.setValueAtTime(f * (1.7 - 1.2 * T), t); mg.gain.exponentialRampToValueAtTime(f * 0.02, t + dur * 0.5);
+  m.connect(mg); mg.connect(c.frequency);
+  cg.gain.setValueAtTime(0, t); cg.gain.linearRampToValueAtTime(vel, t + 0.004); cg.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  c.connect(cg); cg.connect(out); stop(c); stop(m);
+  // body: the 2nd and 3rd harmonics let small speakers imply the low fundamental
+  for (const [h, gv] of [[2, 0.1 + 0.37 * T], [3, 0.05 + 0.136 * T]]) {
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f * h;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel * gv, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.8);
+    o.connect(g); g.connect(out); stop(o);
+  }
+  // bloom: two slightly detuned voices an octave up that swell after the strike
+  for (const dt of [-0.0035, 0.0035]) {
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f * 2 * (1 + dt);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel * (0.16 - 0.1 * T), t + 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 1.6);
+    o.connect(g); g.connect(out); stop(o);
+  }
+  // sub octave: a soft floor under the bell
+  const sb = ac.createOscillator(), sg = ac.createGain(); sb.type = 'sine'; sb.frequency.value = f / 2;
+  sg.gain.setValueAtTime(0, t); sg.gain.linearRampToValueAtTime(vel * (0.1 + 0.6 * T), t + 0.015); sg.gain.exponentialRampToValueAtTime(0.0001, t + 0.5 + 1.36 * T);
+  sb.connect(sg); sg.connect(out); stop(sb);
+}
+function sparkle(t, vel, pan) {
+  const n = ac.createBufferSource(); n.buffer = noiseBuf; const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 5;
+  bp.frequency.setValueAtTime(8000 - 7600 * St.tone, t); bp.frequency.exponentialRampToValueAtTime(900 - 970 * St.tone + 60, t + 0.5);
+  const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+  let node = g; if (ac.createStereoPanner) { const sp = ac.createStereoPanner(); sp.pan.value = -pan; g.connect(sp); node = sp; }
+  n.connect(bp); bp.connect(g); node.connect(dryBus); node.connect(rvbSend); n.start(t); n.stop(t + 0.6);
+}
+function ping(p, gap) {
+  if (!ac || !noiseBuf) return;
+  const t = ac.currentTime; if (t - lastPing < 0.06) return; lastPing = t;
+  const idx = lowerBound(P, p), r = p % St.M;
+  // pitch class from the remainder (same one that sets the colour); octave from a golden-ratio walk over the prime's index, so neighbours rarely share one
+  const deg = rankOf(r) % 7, oct = Math.floor(((idx * 0.6180339887) % 1) * 4);
+  const semi = LYD[deg] + 12 * oct, f = baseHz() * Math.pow(2, semi / 12);
+  const T = St.tone, pan = Math.sin(TAU * r / St.M) * 0.85, dur = 1.3 + 0.9 * T + Math.min(gap, 36) * (0.07 + 0.02 * T);
+  const mers = !St.imp && MERS.has(p);
+  bell(t, f, dur, 0.42, pan);
+  bell(t + 0.012, f * 2, dur * 0.6, 0.07, -pan);                     // the octave above, from the opposite ear
+  if (oct > 0) bell(t + 0.02, f / 2, dur * 0.5, 0.08, 0);             // and the octave below, centred
+  sparkle(t, (0.06 - 0.04 * T) + Math.min(gap, 20) * 0.002, pan);
+  if (gap === 2) bell(t + 0.11, f * 1.5, 1.2, 0.16, -pan * 0.5);      // twin primes answer with a fifth
+  if (mers) { bell(t + 0.04, f * 1.5, dur * 1.8, 0.24, -0.4); bell(t + 0.09, f * 2, dur * 2, 0.16, 0.4); bell(t + 0.14, f * 3, dur * 2.2, 0.09, 0); }
+}
+
+/* ---------- HUD, panels ---------- */
+function idxAt(pos) { return Math.max(0, lowerBound(P, pos + 0.5) - 1); }
+function updateHud() {
+  const i = idxAt(St.pos), p = P[i], nx = P[i + 1];
+  const mers = !St.imp && MERS.has(p);
+  $('hud').innerHTML = `<b>${p}</b> &nbsp;${St.imp ? 'impostor' : 'prime'} #${i + 1}<br>next in ${nx ? nx - p : '–'}${mers ? ` &nbsp;<span class="m">Mersenne: 2<sup>${MERS.get(p)}</sup>−1</span>` : ''}<br><span style="color:#7c7ca0">${St.imp ? 'coin-flip universe' : 'the real universe'} · mod ${St.M}</span>`;
+  $('posv').textContent = Math.round(St.pos);
+  const Kn = Math.floor(St.K); $('zkv').textContent = Kn; if (document.activeElement !== $('zk')) $('zk').value = Kn;
+  const gK = Kn ? ZEROS[Kn - 1] : 0, xx = Math.max(2, St.pos);
+  const per = g => Math.exp(TAU / g).toFixed(2);
+  $('zinfo').innerHTML = `<span>zeros used</span><span>${Kn} of 150</span>` +
+    `<span>newest zero</span><span>${Kn ? 'γ = ' + gK.toFixed(3) + ', repeats every ×' + per(gK) + ' in x' : 'none yet'}</span>` +
+    `<span>first zero</span><span>γ = ${ZEROS[0].toFixed(3)}, repeats every ×${per(ZEROS[0])} in x</span>` +
+    `<span>blur at x = ${Math.round(xx)}</span><span>${Kn ? 'steps narrower than about ' + (TAU * xx / gK).toFixed(1) + ' are smeared' : 'everything (only the smooth trend remains)'}</span>`;
+  if (document.activeElement !== $('pos')) $('pos').value = Math.min(9973, St.pos);
+}
+const bars = $('bars'), bctx = bars.getContext('2d'), errc = $('err'), ectx = errc.getContext('2d');
+function sizeSmall(c) { const d = Math.min(window.devicePixelRatio || 1, 2), w = c.clientWidth, h = 150; c.width = w * d; c.height = h * d; const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return { g, w, h }; }
+function drawBars() {
+  const { g, w, h } = sizeSmall(bars), M = St.M; g.clearRect(0, 0, w, h);
+  const cnt = new Int32Array(M); const lim = idxAt(St.pos);
+  for (let i = 0; i <= lim; i++) cnt[P[i] % M]++;
+  let mx = 1; for (let r = 0; r < M; r++) mx = Math.max(mx, cnt[r]);
+  const bw = (w - 8) / M, base = h - 22;
+  let allowed = 0, forbiddenHit = 0;
+  for (let r = 0; r < M; r++) {
+    const ok = gcd(r, M) === 1; if (ok) allowed++;
+    const bh = cnt[r] / mx * (base - 14), x = 4 + r * bw;
+    if (cnt[r] === 0) { g.fillStyle = ok ? '#2a2a46' : '#14142a'; g.fillRect(x + .5, base - 2, Math.max(1, bw - 1), 2); }
+    else { g.fillStyle = `hsl(${hueOf(r, M)},85%,62%)`; g.fillRect(x + .5, base - bh, Math.max(1, bw - 1), bh); if (!ok) forbiddenHit += cnt[r]; }
+    if (M <= 30 && (ok || cnt[r])) { g.fillStyle = '#8b8bb0'; g.font = '10px ui-monospace,Menlo,monospace'; g.textAlign = 'center'; g.fillText(r, x + bw / 2, h - 8); }
+  }
+  g.fillStyle = '#8b8bb0'; g.font = '11px system-ui'; g.textAlign = 'left'; g.fillText('count', 4, 11);
+  $('modv').textContent = M;
+  const tot = lim + 1;
+  $('barnote').innerHTML = St.imp
+    ? `Impostors fill <b style="color:#fff">every</b> remainder, including the ${M - allowed} that no prime can use (beyond the few primes dividing ${M}).`
+    : `Only <b style="color:#fff">${allowed} of ${M}</b> remainders are open to primes. The ${tot} primes so far put ${forbiddenHit} in the closed ones: just the primes that divide ${M}.`;
+}
+function drawErr() {
+  const { g, w, h } = sizeSmall(errc); g.clearRect(0, 0, w, h);
+  const L = 34, T = 8, B = 18, X1 = N, ymin = -45, ymax = 45;
+  const px = x => L + (x / X1) * (w - L - 6), py = y => T + (ymax - y) / (ymax - ymin) * (h - T - B);
+  g.strokeStyle = '#1d1d34'; g.lineWidth = 1; g.fillStyle = '#7b7ba0'; g.font = '10px system-ui'; g.textAlign = 'right';
+  for (const y of [-40, -20, 0, 20, 40]) { g.beginPath(); g.moveTo(L, py(y)); g.lineTo(w - 6, py(y)); g.stroke(); g.fillText(y, L - 4, py(y) + 3); }
+  g.textAlign = 'center'; for (const x of [2500, 5000, 7500, 10000]) g.fillText(x, px(x), h - 4);
+  g.setLineDash([4, 3]); g.strokeStyle = 'rgba(255,210,122,.7)';
+  for (const sgn of [1, -1]) { g.beginPath(); for (let x = 2657; x <= N; x += 40) { const b = sgn * Math.sqrt(x) * Math.log(x) / (8 * Math.PI); x === 2657 ? g.moveTo(px(x), py(b)) : g.lineTo(px(x), py(b)); } g.stroke(); }
+  g.setLineDash([]);
+  const line = (e, col) => { g.strokeStyle = col; g.lineWidth = 1.4; g.beginPath(); for (let x = 2; x <= N; x += 5) { const y = Math.max(ymin, Math.min(ymax, e[x])); x === 2 ? g.moveTo(px(x), py(y)) : g.lineTo(px(x), py(y)); } g.stroke(); };
+  if (St.imp) { line(ERR_REAL, 'rgba(111,227,255,.35)'); line(ERR_IMP, '#ff7ad9'); } else line(ERR_REAL, '#6fe3ff');
+  const xx = px(Math.min(N, St.pos)); g.strokeStyle = 'rgba(167,139,250,.8)'; g.lineWidth = 1; g.beginPath(); g.moveTo(xx, T); g.lineTo(xx, h - B); g.stroke();
+  const x = Math.max(2, Math.floor(St.pos)), i = idxAt(St.pos);
+  $('cnt').innerHTML = `<span>x</span><span>${x}</span><span>π(x)</span><span>${i + 1}${St.imp ? ' (impostor count)' : ''}</span><span>x / ln x</span><span>${(x / Math.log(x)).toFixed(1)}</span><span>Li(x)</span><span>${LiArr[x].toFixed(1)}</span><span>π(x) − Li(x)</span><span>${(i + 1 - LiArr[x]).toFixed(1)}</span>`;
+}
+
+/* ---------- interaction ---------- */
+function setLens(name) {
+  St.lens = name; const L = LENS[name]; tgt.yaw = L.yaw; tgt.pitch = L.pitch;
+  for (const n of ['fly', 'wheel', 'whole', 'zeta']) $('lens-' + n).classList.toggle('on', n === name);
+}
+['fly', 'wheel', 'whole', 'zeta'].forEach(n => $('lens-' + n).onclick = () => { setLens(n); if (n === 'zeta' && St.K === 0) setZAnim(true); });
+function setZAnim(on) { St.zAnim = on; $('zplay').textContent = on ? '⏸ Pause' : '▶ Add zeros'; $('zplay').classList.toggle('on', on); }
+$('zplay').onclick = () => { if (!St.zAnim && St.K >= 150) St.K = 0; setZAnim(!St.zAnim); };
+$('zk').oninput = e => { St.K = +e.target.value; setZAnim(false); };
+function setFly(on) { St.flying = on; $('play').textContent = on ? '⏸ Pause' : '▶ Fly'; $('play').classList.toggle('on', on); $('ov-play').textContent = on ? '⏸' : '▶'; }
+$('ov-play').onclick = () => setFly(!St.flying);
+$('play').onclick = () => setFly(!St.flying);
+$('speed').oninput = e => St.speed = +e.target.value;
+$('pos').oninput = e => { St.pos = +e.target.value; refreshPanels(); if (St.sound) { const i = idxAt(St.pos); if (i !== lastIdx) { ping(P[i], P[i] - (P[i - 1] || 0)); lastIdx = i; } } };
+$('harm').onclick = () => { St.harm = !St.harm; $('harm').textContent = St.harm ? 'On' : 'Off'; $('harm').classList.toggle('on', St.harm); };
+$('dials').onclick = () => { St.dials = !St.dials; $('dials').textContent = St.dials ? 'On' : 'Off'; $('dials').classList.toggle('on', St.dials); };
+$('dmode').onclick = () => { St.dmode = St.dmode === 'hop' ? 'fp' : 'hop'; $('dmode').textContent = St.dmode === 'hop' ? 'Hop' : 'Fingerprint'; };
+$('hn').oninput = e => { St.hn = +e.target.value; $('hnv').textContent = St.hn; };
+$('ftail').oninput = e => { St.ftail = +e.target.value; };
+$('fspread').oninput = e => { St.fspread = +e.target.value; };
+{ const box = $('hbars'); for (let k = 0; k < 12; k++) { const b = document.createElement('input'); b.type = 'range'; b.min = 0; b.max = 1; b.step = 0.05; b.value = 1; b.style.width = '34px'; b.title = 'zero ' + (k + 1) + '  (γ = ' + ZEROS[k].toFixed(3) + ')'; b.oninput = () => { St.G[k] = +b.value; }; box.appendChild(b); } }
+$('reach').oninput = e => { St.reach = +e.target.value; $('reachv').textContent = St.reach; HOPS.clear(); lastHopIdx = -2; };
+$('hops').onclick = () => { St.hops = !St.hops; $('hops').textContent = St.hops ? 'On' : 'Off'; $('hops').classList.toggle('on', St.hops); HOPS.clear(); lastHopIdx = -2; };
+$('trail').oninput = e => St.trail = +e.target.value;
+$('hopt').oninput = e => St.hopT = +e.target.value;
+$('lift').oninput = e => St.lift = +e.target.value;
+$('zoom').oninput = e => St.zoom = +e.target.value;
+$('mod').onchange = e => { St.M = +e.target.value; refreshPanels(); };
+let toneT = 0;
+function previewNote() {
+  if (!St.sound) { toast('Turn sound on to hear this'); return; }
+  const now = performance.now(); if (now - toneT < 260) return; toneT = now;
+  const i = idxAt(St.pos); lastPing = 0; ping(P[i], P[i] - (P[i - 1] || 0) || 4);
+}
+$('tone').oninput = e => { St.tone = +e.target.value; applyTone(); previewNote(); };
+$('space').oninput = e => { St.space = +e.target.value; applySpace(); previewNote(); };
+$('sreset').onclick = () => {
+  St.tone = 0.66; St.space = 0.5; $('tone').value = 0.66; $('space').value = 0.5; applyTone(); applySpace();
+  if (St.sound) { toneT = 0; previewNote(); toast('Sound reset to the default'); } else toast('Sound reset to the default (sound is off)');
+};
+let toastT = null;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); }
+function paintSound() { $('sound').textContent = 'Sound: ' + (St.sound ? 'on' : 'off'); $('sound').classList.toggle('on', St.sound); $('ov-sound').textContent = St.sound ? '🔊' : '🔇'; }
+function toggleSound() {
+  St.sound = !St.sound;
+  if (St.sound) {
+    if (!ensureAudio()) { St.sound = false; toast('This browser would not start audio.'); paintSound(); return; }
+    paintSound();
+    ping(2, 6); setTimeout(() => ping(5, 4), 120); setTimeout(() => ping(11, 4), 240);
+    Promise.resolve(ac.resume()).then(() => {
+      if (ac.state !== 'running') toast('Audio is blocked in this frame. Try opening the page in its own tab.');
+      else toast(St.flying ? 'Sound on: each prime you pass plays a note' : 'Sound on: press ▶ to fly, notes play as you pass primes');
+    }).catch(() => toast('Audio is blocked in this frame.'));
+  } else { paintSound(); toast('Sound off'); }
+}
+$('sound').onclick = toggleSound; $('ov-sound').onclick = toggleSound;
+function setUniverse(imp) {
+  St.imp = imp; $('real').classList.toggle('on', !imp); $('imp').classList.toggle('on', imp);
+  if (imp) { const L = makeImpostors(St.seed); P = L; ERR_IMP = errSeries(L); PSI = buildPsi(L, false); } else { P = REAL; PSI = buildPsi(REAL, true); }
+  lastIdx = idxAt(St.pos); HOPS.clear(); lastHopIdx = -2; refreshPanels();
+}
+$('real').onclick = () => setUniverse(false);
+$('imp').onclick = () => setUniverse(true);
+$('reroll').onclick = () => { St.seed = (St.seed * 7919 + 13) % 100003; setUniverse(true); };
+function refreshPanels() { drawBars(); drawErr(); updateHud(); }
+
+let drag = null;
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); });
+cv.addEventListener('pointermove', e => {
+  if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+  tgt.yaw += dx * 0.006; tgt.pitch = Math.max(-1.3, Math.min(1.3, tgt.pitch + dy * 0.006));
+});
+const endDrag = () => { drag = null; cv.classList.remove('drag'); };
+cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+cv.addEventListener('wheel', e => { e.preventDefault(); St.zoom = Math.max(0.4, Math.min(4, St.zoom * Math.exp(-e.deltaY * 0.001))); $('zoom').value = St.zoom; }, { passive: false });
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (e.code === 'Space') { e.preventDefault(); setFly(!St.flying); }
+  if (e.code === 'ArrowRight') { St.pos = Math.min(9973, St.pos + cur.S * 0.1); refreshPanels(); }
+  if (e.code === 'ArrowLeft') { St.pos = Math.max(2, St.pos - cur.S * 0.1); refreshPanels(); }
+});
+
+/* jumps */
+(() => {
+  let g = 0, at = 0; for (let i = 1; i < REAL.length; i++) if (REAL[i] - REAL[i - 1] > g) { g = REAL[i] - REAL[i - 1]; at = REAL[i - 1]; }
+  const J = [['Start · 2', 2], ['2⁵−1 = 31', 31], ['Twins 1019 · 1021', 1019], ['2⁷−1 = 127', 127], ['Longest gap 36', at - 8], ['2¹³−1 = 8191', 8191]];
+  for (const [label, n] of J) { const b = document.createElement('button'); b.textContent = label; b.onclick = () => { setUniverse(false); St.pos = n; setFly(false); refreshPanels(); if (St.sound) { const i = idxAt(n); ping(P[i], P[i] - (P[i - 1] || 0)); } }; $('jumps').appendChild(b); }
+})();
+
+/* ---------- Euclid ---------- */
+const EP = REAL.slice(0, 13), picked = new Set();
+function factorN(n) { const f = []; for (let p = 2; p * p <= n; p += (p === 2 ? 1 : 2)) while (n % p === 0) { f.push(p); n /= p; } if (n > 1) f.push(n); return f; }
+EP.forEach(p => { const b = document.createElement('button'); b.className = 'pchip'; b.textContent = p; b.onclick = () => { picked.has(p) ? picked.delete(p) : picked.add(p); b.classList.toggle('on', picked.has(p)); euclid(); }; $('echips').appendChild(b); });
+function euclid() {
+  const L = [...picked].sort((a, b) => a - b), out = $('eout'); if (!L.length) { out.textContent = 'Pick some primes above.'; return; }
+  const prod = L.reduce((a, b) => a * b, 1), n = prod + 1, f = factorN(n);
+  const uniq = [...new Set(f)], isPrimeN = f.length === 1;
+  out.innerHTML = `<div class="mono">${L.join(' × ')} + 1 = <b style="color:#fff">${n.toLocaleString('en-US')}</b></div>
+    <div>Remainder on division by each of your primes: ${L.map(p => `<span class="mono">${n % p}</span>`).join(', ')} <span class="ok">(all 1)</span></div>
+    <div>${isPrimeN ? `It is itself prime: <span class="new">${n.toLocaleString('en-US')}</span>, and it is <b>not</b> on your list.` : `It factors as ${uniq.map(p => `<span class="new">${p.toLocaleString('en-US')}</span>${f.filter(x => x === p).length > 1 ? '<sup>' + f.filter(x => x === p).length + '</sup>' : ''}`).join(' × ')}. Every one of those primes is missing from your list.`}</div>`;
+}
+const EM = [2n, 3n, 7n, 43n, 13n, 53n, 5n, 6221671n, 38709183810571n, 139n, 2801n, 11n, 17n, 5471n, 52662739n, 23003n, 30693651606209n, 37n, 1741n, 1313797957n, 887n, 71n, 7127n, 109n, 23n, 97n, 159227n];
+$('em').onclick = () => {
+  const o = $('emout'); o.style.display = 'block'; let P0 = 1n, html = '';
+  EM.forEach((t, k) => {
+    const q = P0 + 1n, divOk = q % t === 0n, prevOk = EM.slice(0, k).every(e => q % e === 1n);
+    const dig = q.toString().length;
+    html += `<div>${String(k + 1).padStart(2, ' ')}. add <b style="color:var(--gold)">${t.toLocaleString('en-US')}</b> &nbsp; product+1 has ${dig} digit${dig > 1 ? 's' : ''} &nbsp; ${t} divides it: <span class="${divOk ? 'ok' : ''}">${divOk ? '✓' : '✗'}</span> &nbsp; earlier terms leave remainder 1: <span class="${prevOk ? 'ok' : ''}">${prevOk ? '✓' : '✗'}</span></div>`;
+    P0 *= t;
+  });
+  html += `<div style="margin-top:6px;color:#9a9ab8">After 27 steps the product has ${P0.toString().length} digits. The list never closes.</div>`;
+  o.innerHTML = html;
+};
+
+/* ---------- loop ---------- */
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (St.zAnim) { St.K = Math.min(150, St.K + 9 * dt); if (St.K >= 150) setZAnim(false); }
+  if (St.flying) { St.pos += St.speed * 0.13 * cur.S * dt; if (St.pos > 9973) St.pos = 2; }
+  const L = LENS[St.lens], k = 1 - Math.exp(-dt * 4.5), whole = St.lens === 'whole';
+  const sway = St.lens === 'fly' && !drag ? Math.sin(now / 4200) * 0.05 : 0;
+  cur.yaw += (tgt.yaw + sway - cur.yaw) * k; cur.pitch += (tgt.pitch - cur.pitch) * k;
+  for (const key of ['dMul', 'back', 'fwd']) cur[key] += (L[key] - cur[key]) * k;
+  const tc = whole ? N / 2 : St.pos, tS = whole ? N * 1.05 : baseSpan(St.pos);
+  cur.c += (tc - cur.c) * (whole ? k : Math.min(1, k * 3)); cur.S += (tS - cur.S) * k;
+  hopClock += dt; if (St.flying) fadeClock += dt;
+  const hidx = idxAt(St.pos);
+  if (hidx !== lastHopIdx) {
+    if (St.hops && St.lens !== 'whole') { if (lastHopIdx < 0) triggerHops(hidx - 3, hidx); else if (hidx > lastHopIdx) triggerHops(lastHopIdx + 1, hidx); else triggerHops(hidx - 2, hidx); }
+    lastHopIdx = hidx;
+  }
+  render(dt);
+  const idx = idxAt(St.pos);
+  if (idx !== lastIdx) {
+    if (St.sound && St.flying && idx > lastIdx) for (let j = lastIdx + 1, c = 0; j <= idx && c < 3; j++, c++) ping(P[j], P[j] - P[j - 1]);
+    lastIdx = idx;
+  }
+  hudT += dt; if (hudT > 0.12) { hudT = 0; updateHud(); drawBarsThrottled(); }
+  requestAnimationFrame(loop);
+}
+let lastBarIdx = -1, lastErrPos = -1;
+function drawBarsThrottled() { const i = idxAt(St.pos); if (i !== lastBarIdx) { lastBarIdx = i; drawBars(); } if (Math.abs(St.pos - lastErrPos) > 3) { lastErrPos = St.pos; drawErr(); } }
+
+window.addEventListener('resize', resize);
+resize(); setLens('fly'); setFly(true); paintSound(); updateHud(); drawBars(); drawErr();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

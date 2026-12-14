@@ -1,0 +1,26 @@
+{
+  "id": "prime-arcs",
+  "version": 1,
+  "title": "Prime Arcs: a playground for the primes",
+  "summary": "Fly along the number line, watch every hop between primes being made, and see the Riemann zeros as waves in each hop. Our journey in building it.",
+  "track": "discovery",
+  "kind": "interactive",
+  "status": "published",
+  "approvedBy": "Janus Hughes",
+  "approvedAt": "2026-12-14",
+  "sources": [
+    {
+      "claim": "Euclid's proof that there are infinitely many primes; Euclid–Mullin terms checked by computation"
+    },
+    {
+      "claim": "Riemann explicit formula; first 150 zeros computed with mpmath"
+    },
+    {
+      "claim": "M136279841 has 41,024,320 digits; primes below 10,000 counted by sieve (1,229)"
+    },
+    {
+      "claim": "Zeros are shown as waves of a formula, not as physical frequencies; the Riemann hypothesis is unproven"
+    }
+  ],
+  "url": "https://janussanders.github.io/bamm-installers/learn/prime-arcs/"
+}
