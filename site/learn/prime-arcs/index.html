@@ -74,23 +74,23 @@
   #toast.on{opacity:1}
   .credit{margin-top:22px;color:#6f6f92;font-size:12.5px;text-align:center}
   .ems{max-height:210px;overflow:auto;font-size:12.5px}
-  .journey{margin:12px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--mute);font-size:14px;max-width:880px}.journey b{color:var(--vi)}.journey ul{margin:6px 0 0;padding-left:18px}.journey li{margin:3px 0}
+  .journey{margin:12px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--mute);font-size:14px;max-width:880px}.journey summary{cursor:pointer}.journey b{color:var(--vi)}.journey ul{margin:6px 0 0;padding-left:18px}.journey li{margin:3px 0}
 </style>
 </head>
 <body>
 <style>.testus{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:12px 16px;margin:0;background:oklch(0.145 0 0);border-bottom:1px solid oklch(1 0 0 / 0.1);font:600 15px/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.testus strong{color:oklch(0.985 0 0);font-size:16px;margin-right:4px}.testus a.brand{border:0;background:none;padding:0 4px;margin-right:12px;font-size:20px;font-weight:800;letter-spacing:-0.02em}.testus a.brand em{font-style:normal;color:oklch(0.646 0.222 280)}@media(max-width:560px){.testus a.brand{flex-basis:100%;justify-content:center;margin:0;min-height:32px}}.testus a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid oklch(1 0 0 / 0.2);color:oklch(0.985 0 0);text-decoration:none}.testus a:hover{border-color:oklch(0.646 0.222 280);background:oklch(0.646 0.222 280 / 0.18)}.testus a[aria-current="page"]{background:oklch(0.646 0.222 280);border-color:oklch(0.646 0.222 280)}.testus a:focus-visible{outline:3px solid oklch(0.76 0.15 285);outline-offset:2px}</style>
-<nav class="testus" aria-label="Test Us"><a class="brand" href="https://janussanders.github.io/bamm-installers/learn/">B.A.M.M<em>!</em></a><strong>Learn:</strong><a href="https://janussanders.github.io/bamm-installers/learn/prime-arcs/" aria-current="page">Prime Arcs</a><a href="https://janussanders.github.io/bamm-installers/learn/the-bridge/">The Bridge</a><a href="https://janussanders.github.io/bamm-installers/learn/">All of Learn</a></nav>
+<nav class="testus" aria-label="Test Us"><a class="brand" href="https://janussanders.github.io/bamm-installers/learn/">B.A.M.M<em>!</em></a><strong>Learn:</strong><a href="https://janussanders.github.io/bamm-installers/learn/the-bridge/">The Bridge</a><a href="https://janussanders.github.io/bamm-installers/learn/">Discovery</a></nav>
 <div class="wrap">
   <header>
     <h1><span>Prime Arcs</span></h1>
     <p>Fly along the number line. Each arc is a hop from one prime to the next, and it leans toward the angle of its remainder.</p>
-    <div class="journey"><b>Our journey</b>
+    <details class="journey"><summary><b>Our journey</b></summary>
       <ul>
         <li>It began with a short video about Euclid’s proof that the primes never end: dots on a line, a rainbow arc for every hop.</li>
         <li>We rebuilt it so you can fly along it, then added a wheel view and a zeta lens, where the Riemann zeros add up to the primes’ ripples.</li>
         <li>Then sound (every prime rings a bell, in its own octave), hops you can watch being made, the zero waves inside each hop, and a dial for each zero.</li>
         <li>Built by Janus Hughes with Claude. The zeros here are a picture of a known formula. Whether the Riemann hypothesis is true is still open, and nothing on this page shows the zeros are physical frequencies.</li>
-      </ul></div>
+      </ul></details>
   </header>
 
   <div class="stagebox">
